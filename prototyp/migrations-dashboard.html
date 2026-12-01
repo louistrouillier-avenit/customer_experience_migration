@@ -125,6 +125,26 @@ button{font:inherit;color:inherit}
 .arrow-link:hover .av-arrow{background:var(--av-black);color:var(--av-white)}
 .arrow-link:hover .av-arrow svg{transform:translateX(.1875rem)}
 .arrow-link .av-arrow{--size:2.75rem}
+.arrow-link--sm{font-size:var(--av-text-sm)}
+.arrow-link--sm .av-arrow{--size:2.25rem;border-width:2px}
+.tile .arrow-link{margin-top:var(--av-space-3);justify-self:start}
+.why .arrow-link,.section .arrow-link{justify-self:start}
+.section__foot{display:flex;justify-content:flex-end}
+.pager{display:flex;flex-wrap:wrap;gap:var(--av-space-4) var(--av-space-7);align-items:center}
+.pager .arrow-link:first-child{font-size:var(--av-text-body)}
+/* Interne Ansicht: Meilensteine pflegen */
+.page-head .facts{margin-left:0;max-width:40rem}
+.ms-list{display:grid;gap:var(--av-space-3)}
+.ms{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--av-space-2) var(--av-space-5);align-items:start;background:var(--av-grey-50);padding:var(--inset)}
+.ms.is-next{box-shadow:inset 0 0 0 2px var(--av-black)}
+.ms__cb{width:1.5rem;height:1.5rem;margin:.1rem 0 0;accent-color:var(--av-black);cursor:pointer}
+.ms__body{display:grid;gap:var(--av-space-2);min-width:0}
+.ms__title{display:flex;gap:.625rem;font-weight:700;cursor:pointer;line-height:1.35}
+.ms__n{color:var(--av-muted);font-weight:600}
+.ms__crit{font-size:var(--av-text-sm);line-height:1.55;max-width:44rem}
+.ms__cust{font-size:var(--av-text-sm);color:var(--av-muted);max-width:44rem}
+.ms__state{display:flex;flex-direction:column;align-items:flex-end;gap:var(--av-space-2)}
+@container main (max-width:599px){.ms{grid-template-columns:auto minmax(0,1fr)}.ms__state{grid-column:2;align-items:flex-start}}
 .textlink{font-weight:600;font-size:var(--av-text-sm);text-underline-offset:.25rem;text-decoration-thickness:2px;display:inline-flex;align-items:center;min-height:2.75rem}
 .av-tag{display:inline-flex;align-items:center;min-height:2rem;padding:0 .875rem;border-radius:999px;background:var(--av-navy);color:var(--av-white);font-size:var(--av-text-meta);font-weight:600;white-space:nowrap}
 .av-tag--light{background:var(--av-white);color:var(--av-black);box-shadow:inset 0 0 0 1.5px var(--av-black)}
@@ -447,7 +467,7 @@ html.anim .hero__field.rv{transform:none}
       <span class="header-project">Migration TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14</span>
     </div>
     <a class="av-header__logo" href="#uebersicht" aria-label="avenit – zur Übersicht"><svg viewBox="0 0 346.5 285.5" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0,145.3v6.3c0,78.9,47.8,134,140.9,134h21.2V0h-21.2C54.8,0,0,54.6,0,145.3Z"/><path d="M189.8,0h-.3v152.4c0,85.6,35.6,133.2,127.8,133.2h29.3V0h-156.8Z"/></svg></a>
-    <div class="av-header__end"><span>CeramTec</span><span class="view-tag">Kundenansicht</span></div>
+    <div class="av-header__end"><span>CeramTec</span><span class="view-tag" id="viewTag">Kundenansicht</span></div>
   </div>
 </header>
 
@@ -475,7 +495,12 @@ html.anim .hero__field.rv{transform:none}
       <label><input type="radio" name="phase" id="ph-customer" value="customer"> Wartet auf Kundentest</label>
       <label><input type="radio" name="phase" id="ph-live" value="live"> Live und Abschluss</label>
     </fieldset>
-    <button class="av-btn" id="simBtn" type="button">Update simulieren</button>
+    <fieldset>
+      <legend>Ansicht</legend>
+      <label><input type="radio" name="view" id="v-kunde" value="kunde" checked> Kundenansicht</label>
+      <label><input type="radio" name="view" id="v-intern" value="intern"> Interne Ansicht (avenit)</label>
+    </fieldset>
+    <button class="av-btn" id="simBtn" type="button">Nächsten Meilenstein erreichen</button>
   </div>
 </details>
 
@@ -493,11 +518,27 @@ const I = {
 };
 
 /* ---------- Daten (Beispielmigration CeramTec, Spezifikation Abschnitt 3, 5, 11) ---------- */
-const HOURS = {be:60, fe:48, qa:16};
-const PRESET = {
-  info:{be:0,fe:0,qa:0}, migration:{be:100,fe:50,qa:0}, customer:{be:100,fe:100,qa:40}, live:{be:100,fe:100,qa:100}
-};
-const S = { phase:'migration', pct:{...PRESET.migration}, extraFeed:[], requested:{}, feedFilter:'alle' };
+/* Meilensteine der Migrationsphase (Spezifikation 3.3), abgeleitet aus der realen Struktur HAE-260. Gewicht = geschätzte Stunden */
+const MS = [
+  {id:'m1', n:'M1', t:'Projekt aufgesetzt', area:'be', h:4, crit:'Repository, Composer und Entwicklungsumgebung stehen auf TYPO3 14.', tickets:'Projektsetup & Infrastruktur', cust:'Die Arbeitsumgebung für Ihr TYPO3 14 steht.', date:'07.10.2026'},
+  {id:'m2', n:'M2', t:'TYPO3 14 lauffähig', area:'be', h:24, crit:'Das System startet auf TYPO3 14: Pakete, Site Sets, TypoScript, TCA und PHP-Code sind migriert.', tickets:'Extensions & Pakete, Site Sets & TypoScript, TCA & Flexforms, PHP-Code & Events', cust:'Ihre Website läuft technisch auf TYPO3 14.', date:'28.10.2026'},
+  {id:'m3', n:'M3', t:'Funktionen & Schnittstellen migriert', area:'be', h:19, crit:'Plugins, Importe, Scheduler und Commands funktionieren.', tickets:'Plugins (projektspezifisch), Commands, Scheduler & Import', cust:'Produktdaten, Importe und Sonderfunktionen laufen wieder.', date:'09.11.2026'},
+  {id:'m4', n:'M4', t:'Inhalte & Redaktion migriert', area:'be', h:18, crit:'Inhaltselemente, Fluid-Templates und Texteditor (RTE) sind umgestellt.', tickets:'Inhaltselemente, Fluid & RTE, RTE-Konfiguration', cust:'Alle Inhaltselemente und der Texteditor sind umgestellt.', date:'28.11.2026'},
+  {id:'m5', n:'M5', t:'Frontend modernisiert', area:'fe', h:34.5, crit:'Toolchain, jQuery-Ausbau, Sicherheitsupdates und Template-Umbau sind erledigt.', tickets:'FE-Toolchain, Ausbau jQuery, Sicherheitsupdates, Templates', cust:'Ihre Seiten sind technisch erneuert und laden schneller.', date:'01.12.2026'},
+  {id:'m6', n:'M6', t:'Testmigration mit echten Daten', area:'be', h:3, crit:'Der Migrationsserver mit aktuellem Datenstand ist erreichbar.', tickets:'Setup Migrationsserver & Testmigration', cust:'Ihre neue Website ist mit Ihren echten Inhalten aufgebaut.', date:'15.12.2026'},
+  {id:'m7', n:'M7', t:'Interne Qualitätssicherung abgeschlossen', area:'qa', h:22, crit:'Code-Prüfung, Log-Analyse und QS-Timeboxes Backend und Frontend sind durch.', tickets:'Code Quality & Log-Analyse, Error-Log-Scraper, QS-Timeboxes', cust:'Wir haben alles intern geprüft.', date:'08.01.2027'},
+  {id:'m8', n:'M8', t:'Übergabe zum Kundentest', area:'qa', h:0, crit:'Testzugang und Testleitfaden sind beim Kunden.', tickets:'Ereignis (Projektleitung)', cust:'Sie sind dran: Bitte testen Sie die neue Website.', date:'12.01.2027', customer:true},
+  {id:'m9', n:'M9', t:'Rückmeldungen umgesetzt, Livegang freigegeben', area:'qa', h:5, crit:'Die QA-Schleife ist abgeschlossen und der Kunde hat den Livegang freigegeben.', tickets:'QA-Schleife', cust:'Ihre Rückmeldungen sind umgesetzt.', date:'22.01.2027'},
+  {id:'m10', n:'M10', t:'Livegang', area:'go', h:8, crit:'Die Live-Migration ist erfolgt, die neue Website ist live.', tickets:'Livemigration, Livegang', cust:'Ihre neue Website ist live.', date:'26.01.2027'}
+];
+MS.forEach(m=>m.plan=m.date);
+const AREA_LABEL={be:'Backend',fe:'Frontend',qa:'QA & Kundentest',go:'Go-live'};
+const HOURS={}; ['be','fe','qa'].forEach(a=>HOURS[a]=MS.filter(m=>m.area===a).reduce((x,m)=>x+m.h,0));
+const PRESET_DONE={info:0, migration:5, customer:8, live:10};
+function pctFromMilestones(){ const r={}; ['be','fe','qa'].forEach(a=>{ const all=MS.filter(m=>m.area===a); const tot=all.reduce((x,m)=>x+m.h,0); const d=all.filter(m=>m.done).reduce((x,m)=>x+m.h,0); r[a]=tot?Math.round(d/tot*100):0; }); return r; }
+function applyPreset(ph){ MS.forEach((m,i)=>{ m.done=i<PRESET_DONE[ph]; m.date=m.done?m.plan:null; }); }
+applyPreset('migration');
+const S = { phase:'migration', view:'kunde', pct:pctFromMilestones(), extraFeed:[], requested:{}, feedFilter:'alle' };
 const prev = { overall:null, pct:null };
 
 const WHY = [
@@ -536,6 +577,7 @@ const STAGE_INFO = {
   info:'Wir zeigen Ihnen, warum ein Update jetzt sinnvoll ist, wie lange Ihre Version gepflegt wird und wie aufwendig der Umstieg wird.',
   order:'Nach Ihrer Freigabe legen wir Starttermin, geplanten Go-live und Ihre Ansprechpartner fest.',
   ana:'Wir prüfen Inhaltselemente, Erweiterungen und Altlasten. Daraus ergibt sich der genaue Umfang der Migration.',
+  impl:'Backend und Frontend werden parallel umgestellt: Inhaltselemente, Funktionen, Schnittstellen und Seitenvorlagen. Jeder erreichte Meilenstein erscheint in den Updates.',
   be:'Wir heben Inhaltselemente und Eingabemasken auf TYPO3 14 und entfernen dabei Felder, die nichts bewirken.',
   fe:'Seitenvorlagen, Skripte und Styles werden umgestellt. Dabei entfernen wir Ballast wie jQuery, damit Seiten schneller laden.',
   qa:'Erst testen wir intern, dann prüfen Sie die neue Website mit unserem Leitfaden. Gefundene Punkte beheben wir vor dem Go-live.',
@@ -545,22 +587,23 @@ const STAGE_INFO = {
 
 /* ---------- Ableitungen (Abschnitt 10) ---------- */
 function overall(p){ const h=HOURS; return Math.round((h.be*p.be + h.fe*p.fe + h.qa*p.qa)/(h.be+h.fe+h.qa)); }
+function implPct(p){ const h=HOURS; return Math.round((h.be*p.be + h.fe*p.fe)/(h.be+h.fe)); }
 
 function stages(){
   const p=S.pct, ph=S.phase;
-  const L=[['info','Information'],['order','Beauftragung'],['ana','Analyse'],['be','Backend'],['fe','Frontend'],['qa','QA & Kundentest'],['go','Go-live'],['end','Abschluss']];
+  const L=[['info','Information'],['order','Beauftragung'],['ana','Analyse'],['impl','Umsetzung'],['qa','QA & Kundentest'],['go','Go-live'],['end','Abschluss']];
   const st={};
   if(ph==='info'){
     st.info={s:'current',t:'läuft'}; st.order={s:'planned',t:'nach Ihrer Freigabe'};
-    ['ana','be','fe','qa','go','end'].forEach(k=>st[k]={s:'planned',t:''});
+    ['ana','impl','qa','go','end'].forEach(k=>st[k]={s:'planned',t:''});
     st.ana.t='ca. 2 Wochen'; st.go.t='empfohlen bis Q2 2027'; st.go.s='recommended';
   } else {
     ['info','order','ana'].forEach(k=>st[k]={s:'done'});
-    st.be = p.be>=100?{s:'done'}:{s:'current',t:'läuft · '+p.be+' %'};
-    st.fe = p.fe>=100?{s:'done'}:(p.be>=100?{s:'current',t:'läuft · '+p.fe+' %'}:{s:'planned',t:'ab 16.11.'});
+    const implDone=p.be>=100&&p.fe>=100;
+    st.impl = implDone?{s:'done'}:{s:'current',t:'läuft · '+implPct(p)+' %'};
     if(p.qa>=100) st.qa={s:'done'};
     else if(ph==='customer') st.qa={s:'waiting',t:'wartet auf Sie'};
-    else if(p.fe>=100) st.qa={s:'current',t:'läuft · '+p.qa+' %'};
+    else if(implDone) st.qa={s:'current',t:'läuft · '+p.qa+' %'};
     else st.qa={s:'planned',t:'ab 12.01.'};
     st.go = ph==='live'?{s:'done'}:{s:'planned',t:'26.01.2027'};
     st.end = ph==='live'?{s:'current',t:'läuft'}:{s:'planned',t:'Februar 2027'};
@@ -570,20 +613,24 @@ function stages(){
 
 function routesVisible(){
   const ph=S.phase;
-  const r = {uebersicht:true, roadmap:true, updates:ph!=='info', backend:true, frontend:true, seo:false, 'vorher-nachher':ph==='live', 'naechste-schritte':ph==='live'};
+  const r = {uebersicht:true, roadmap:true, updates:ph!=='info', backend:true, frontend:true, seo:false, 'vorher-nachher':ph==='live', 'naechste-schritte':ph==='live', meilensteine:S.view==='intern'&&ph!=='info'};
   return r;
 }
 
 /* ---------- Bausteine ---------- */
 const MR = (...items)=>'<span class="mrow">'+items.filter(Boolean).map((t,i)=>'<span>'+(i?'<span class="sr-only">, </span>':'')+t+'</span>').join('')+'</span>';
 const sep = s=>MR(...String(s).split(' · '));
+/* Verweise auf Teilbereiche (für alle, die die Seitenleiste nicht nutzen) */
+const go=(href,label,size)=>'<a class="arrow-link'+(size?' arrow-link--'+size:'')+'" href="'+href+'">'+label+'<span class="av-arrow" aria-hidden="true">'+I.arrow+'</span></a>';
+const PAGER={uebersicht:[['roadmap','Roadmap & Phasen'],['backend','Was sich verbessert']],roadmap:[['uebersicht','Zur Übersicht'],['backend','Was sich für die Redaktion ändert']],updates:[['uebersicht','Zur Übersicht'],['backend','Was sich verbessert']],backend:[['frontend','Weiter: Frontend & Performance'],['uebersicht','Zur Übersicht']],frontend:[['vorher-nachher','Weiter: Vorher / Nachher'],['uebersicht','Zur Übersicht']],'vorher-nachher':[['naechste-schritte','Weiter: Nächste Schritte'],['uebersicht','Zur Übersicht']],'naechste-schritte':[['uebersicht','Zur Übersicht']],meilensteine:[['uebersicht','Kundenansicht der Übersicht']]};
+function pager(route){ const vis=routesVisible(); const its=(PAGER[route]||[]).filter(x=>vis[x[0]]&&x[0]!==route); if(!its.length) return ''; return '<nav class="pager" aria-label="Weiter zu">'+its.map(x=>go('#'+x[0],x[1])).join('')+'</nav>'; }
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function body3d(){
-  const st = stages(); const map={ana:'ana',be:'be',fe:'fe',qa:'qa',go:'go'};
+  const st = stages(); const map={ana:'ana',be:'impl',fe:'impl',qa:'qa',go:'go'};
   const keys=['ana','be','fe','qa','go'];
   const p=S.pct;
-  const frac = {ana: S.phase==='info'?0:1, be:p.be/100, fe:p.fe/100, qa:p.qa/100, go:S.phase==='live'?1:0};
+  const frac = {ana: S.phase==='info'?0:1, be:p.be/100, fe:p.fe/100, qa:p.qa/100, go:MS.find(m=>m.id==='m10').done?1:0};
   const faces = '<div class="face top"></div><div class="face back"></div><div class="face left"></div><div class="face front"></div><div class="face right"></div>';
   return '<div class="stage3d" aria-hidden="true"><div class="body3d" id="body3d">'+keys.map((k,i)=>{
     const s = st.find(x=>x.k===map[k]); const f=frac[k];
@@ -609,21 +656,21 @@ function stepper(){
     const sr = {done:'erledigt',current:'aktuell',planned:'geplant',waiting:'wartet auf Sie',recommended:'empfohlen'}[s.s];
     return '<li class="step '+s.s+'"'+cur+'><span class="step__head"><span class="step__label">'+(s.s==='done'?I.check:'')+esc(s.l)+'<span class="sr-only">, '+sr+'</span></span>'+
       '<span class="tipwrap"><button type="button" class="info" aria-label="Mehr zu '+esc(s.l)+'" aria-describedby="tip-'+s.k+'" aria-expanded="false">'+I.info+'</button><span role="tooltip" id="tip-'+s.k+'" class="tip">'+STAGE_INFO[s.k]+'</span></span></span>'+(s.t?'<span class="step__status">'+(s.s==='current'?sep(esc(s.t)).replace(/(\d+) %/,'<span class="cnt num" data-to="$1">$1</span>&nbsp;%'):sep(esc(s.t)))+'</span>':'')+'</li>';
-  }).join('')+'</ol></section>';
+  }).join('')+'</ol>'+(currentRoute()!=='roadmap'?'<div class="section__foot">'+go('#roadmap','Alle Phasen und die Roadmap ansehen','sm')+'</div>':'')+'</section>';
 }
 
 function progressTiles(){
   const p=S.pct, pv=prev.pct||p;
   const T=[
-    {k:'be',t:'Backend',ctx:p.be>=100?'23 von 23 Inhaltselementen migriert':Math.round(23*p.be/100)+' von 23 Inhaltselementen migriert'},
-    {k:'fe',t:'Frontend',ctx:Math.round(20*p.fe/100)+' von 20 Seitenvorlagen umgesetzt'},
-    {k:'qa',t:'QA & Kundentest',ctx:p.qa===0?'startet am 12. Januar':(p.qa>=100?'alle 42 Testpunkte geprüft':Math.round(42*p.qa/100)+' von 42 Testpunkten geprüft')}
-  ];
+    {k:'be',t:'Backend'},{k:'fe',t:'Frontend'},{k:'qa',t:'QA & Kundentest'}
+  ].map(x=>{ const ms=MS.filter(m=>m.area===x.k), d=ms.filter(m=>m.done).length, nx=ms.find(m=>!m.done);
+    x.ctx=d+' von '+ms.length+' Meilenstein'+(ms.length>1?'en':'')+' erreicht'+(nx?'<br><span class="meta">Als Nächstes: '+esc(nx.t)+'</span>':''); return x; });
+  const TL={be:['#backend','Was sich für die Redaktion ändert'],fe:['#frontend','Was im Frontend besser wird']};
   return '<section class="section" aria-labelledby="progH"><div class="section__head"><h2 id="progH">Fortschritt je Bereich</h2><p class="meta">'+sep('Stand 01.12.2026 · wird zu geeigneten Zeitpunkten aktualisiert, etwa nach Meilensteinen')+'</p></div><div class="band" style="--band:var(--av-himmelblau)">'+T.map(x=>
     '<div class="tile"><h3 class="tile__title">'+(p[x.k]>=100?I.check:'')+x.t+'</h3>'+
     '<p class="stat num"><span data-count data-from="'+pv[x.k]+'" data-to="'+p[x.k]+'">'+pv[x.k]+'</span><small>%</small></p>'+
     '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p[x.k]+'" aria-valuetext="'+p[x.k]+' Prozent, '+x.t+'"><span style="--p:'+pv[x.k]+'%" data-p="'+p[x.k]+'%"></span></div>'+
-    '<p class="tile__ctx">'+x.ctx+'</p></div>').join('')+'</div></section>';
+    '<p class="tile__ctx">'+x.ctx+'</p>'+(TL[x.k]&&routesVisible()[TL[x.k][0].slice(1)]?go(TL[x.k][0],TL[x.k][1],'sm'):'')+'</div>').join('')+'</div></section>';
 }
 
 function whyBox(keys, title, opts){
@@ -631,11 +678,11 @@ function whyBox(keys, title, opts){
   const items = WHY.filter(w=>keys.includes(w.k));
   return '<section class="why" aria-labelledby="whyH"><h2 id="whyH">'+title+'</h2><ul class="why__list">'+items.map(w=>
     '<li class="why__item">'+I.check+'<h3>'+w.t+'</h3><p>'+w.s+(w.proof&&routesVisible()['vorher-nachher']?' <a href="#vorher-nachher">Vorher/Nachher ansehen</a>':'')+'</p></li>').join('')+'</ul>'+
-    (opts.link?'<a class="textlink" href="'+opts.link[0]+'">'+opts.link[1]+'</a>':'')+'</section>';
+    (opts.link?go(opts.link[0],opts.link[1],'sm'):'')+'</section>';
 }
 
 function whyGrouped(areas){
-  return '<section class="why" aria-labelledby="whyH"><h2 id="whyH">Warum Ihr TYPO3 besser ist als Standard-TYPO3</h2>'+areas.map(a=>
+  return '<section class="why" aria-labelledby="whyH"><h2 id="whyH">Was Ihr TYPO3 besser macht als Standard-TYPO3</h2>'+areas.map(a=>
     '<div class="why__group"><h3 class="group">'+a+'</h3><ul class="why__list">'+WHY.filter(w=>w.area===a).map(w=>
       '<li class="why__item">'+I.check+'<h3>'+w.t+'</h3><p>'+w.s+(w.proof&&routesVisible()['vorher-nachher']?' <a href="#vorher-nachher">Vorher/Nachher ansehen</a>':'')+'</p></li>').join('')+'</ul></div>').join('')+'</section>';
 }
@@ -686,8 +733,8 @@ const SCREENS = {
       blocks += progressTiles();
       const fl = feedList().slice(0,3);
       blocks += '<div class="split21">'+
-        '<section class="section" aria-labelledby="feedH"><div class="section__head"><h2 id="feedH">Letzte Updates</h2></div><ul class="feed">'+fl.map(f=>feedItem(f,true)).join('')+'</ul><a class="textlink" href="#updates">Alle Updates</a></section>'+
-        whyBox(WHY_TOP,'Warum Ihr TYPO3 besser ist',{link:['#backend','Alle Verbesserungen ansehen']})+'</div>';
+        '<section class="section" aria-labelledby="feedH"><div class="section__head"><h2 id="feedH">Letzte Updates</h2></div><ul class="feed">'+fl.map(f=>feedItem(f,true)).join('')+'</ul>'+go('#updates','Alle Updates','sm')+'</section>'+
+        whyBox(WHY_TOP,'Was Ihr TYPO3 besser macht',{link:['#backend','Alle Verbesserungen ansehen']})+'</div>';
     }
     return h+blocks;
   },
@@ -740,6 +787,22 @@ const SCREENS = {
       '<section class="band-2" aria-label="Stimme und nächster Schritt">'+
       '<figure class="story on-black"><blockquote><span class="q">„</span>Unsere Redaktion findet sich schneller zurecht, und die Seite fühlt sich einfach flotter an.<span class="q">“</span></blockquote><footer><b>Julia H.</b>Online-Redaktion, CeramTec</footer></figure>'+
       auditTeaser('h2')+'</section>';
+  },
+
+  meilensteine(){
+    const p=S.pct, nx=MS.find(m=>!m.done);
+    const areas=['be','fe','qa','go'];
+    return '<div class="page-head"><p class="meta">'+sep('Intern · nur für avenit sichtbar')+'</p><h1 id="h1">Meilensteine <span class="av-hl">pflegen.</span></h1>'+
+      '<p>Haken setzen, sobald ein Meilenstein erreicht ist. Fortschritt, Stepper und 3D-Körper der Kundenansicht rechnen sich daraus neu. Zusätzlich entsteht ein Feed-Eintrag, der zur Freigabe in die Review-Queue geht.</p>'+
+      '<div class="facts-wrap"><dl class="facts" aria-label="Fortschritt aus Meilensteinen"><div><dt>Backend</dt><dd>'+p.be+' %</dd></div><div><dt>Frontend</dt><dd>'+p.fe+' %</dd></div><div><dt>QA &amp; Kundentest</dt><dd>'+p.qa+' %</dd></div><div><dt>Gesamt</dt><dd>'+overall(p)+' %</dd></div></dl></div></div>'+
+      areas.map(a=>{ const ms=MS.filter(m=>m.area===a), d=ms.filter(m=>m.done).length, h=ms.reduce((x,m)=>x+m.h,0);
+        return '<section class="section" aria-labelledby="msh-'+a+'"><div class="section__head"><h2 id="msh-'+a+'">'+AREA_LABEL[a]+'</h2><p class="meta">'+sep(d+' von '+ms.length+' erreicht · '+String(h).replace('.',',')+' h geschätzt')+'</p></div><ul class="ms-list">'+
+        ms.map(m=>'<li class="ms'+(m.done?' is-done':'')+(m===nx?' is-next':'')+'"><input type="checkbox" class="ms__cb" id="cb-'+m.id+'" data-ms="'+m.id+'"'+(m.done?' checked':'')+' aria-describedby="crit-'+m.id+'">'+
+          '<div class="ms__body"><label class="ms__title" for="cb-'+m.id+'"><span class="ms__n">'+m.n+'</span>'+esc(m.t)+'</label>'+
+          '<p class="ms__crit" id="crit-'+m.id+'">Erreicht, wenn: '+esc(m.crit)+'</p>'+
+          '<p class="meta">'+sep('Tickets: '+esc(m.tickets)+' · Schätzung '+String(m.h).replace('.',',')+' h'+(m.done?' · erreicht am '+m.date:' · geplant '+m.plan))+'</p>'+
+          '<p class="ms__cust">Text für den Kunden: „'+esc(m.cust)+'“</p></div>'+
+          '<div class="ms__state">'+(m.done?(m.date==='Heute'?'<span class="av-tag av-tag--ice">Feed-Eintrag in Review</span>':'<span class="av-tag av-tag--light">Im Feed veröffentlicht</span>'):(m===nx?'<span class="av-tag av-tag--ice">Als Nächstes</span>':''))+(m.customer?'<span class="av-tag av-tag--ice">Kunde aktiv</span>':'')+'</div></li>').join('')+'</ul></section>'; }).join('');
   },
 
   'naechste-schritte'(){
@@ -807,7 +870,8 @@ function roadmapBlock(){
 const NAV=[
   {label:'',aria:'Migration',items:[['uebersicht','Übersicht'],['roadmap','Roadmap & Phasen'],['updates','Updates']]},
   {label:'Was sich verbessert',items:[['backend','Backend & Redaktion'],['frontend','Frontend & Performance'],['seo','SEO / GEO']]},
-  {label:'Ergebnis',items:[['vorher-nachher','Vorher / Nachher'],['naechste-schritte','Nächste Schritte']]}
+  {label:'Ergebnis',items:[['vorher-nachher','Vorher / Nachher'],['naechste-schritte','Nächste Schritte']]},
+  {label:'Intern',items:[['meilensteine','Meilensteine pflegen']]}
 ];
 const PROTO=document.getElementById('proto');
 function renderNav(route){
@@ -833,8 +897,9 @@ function render(opts){
   const route=currentRoute();
   renderNav(route);
   const main=document.getElementById('main');
-  main.innerHTML='<div class="page">'+SCREENS[route]()+'</div>';
-  const titles={uebersicht:'Übersicht',roadmap:'Roadmap & Phasen',updates:'Updates',backend:'Backend & Redaktion',frontend:'Frontend & Performance','vorher-nachher':'Vorher / Nachher','naechste-schritte':'Nächste Schritte'};
+  main.innerHTML='<div class="page">'+SCREENS[route]()+pager(route)+'</div>';
+  const titles={uebersicht:'Übersicht',roadmap:'Roadmap & Phasen',updates:'Updates',backend:'Backend & Redaktion',frontend:'Frontend & Performance','vorher-nachher':'Vorher / Nachher','naechste-schritte':'Nächste Schritte',meilensteine:'Meilensteine pflegen'};
+  document.getElementById('viewTag').textContent = S.view==='intern'?'Interne Ansicht':'Kundenansicht';
   document.title = titles[route]+' | Migrations-Dashboard CeramTec';
   if(lastRoute!==null && lastRoute!==route && !opts.keepFocus){ main.focus({preventScroll:true}); window.scrollTo(0,0); }
   lastRoute=route;
@@ -873,7 +938,7 @@ function playIntro(root){
 }
 
 /* ---------- Gestaffeltes Einblenden ---------- */
-const RV_SEL=['.hero__content > *','.section__head','.page-head > *','.band > .tile','.band-meta','.feed > li','.why > h2','.why__list > li','.why__group > h3','.why > .textlink','.features > .feature','.offers > .offer','.compare > figure','.band-2 > *','.reco > *','.legend','.roadmap-wrap','.notice','.page > .audit','.filters','.split21 > .section > .textlink'].join(',');
+const RV_SEL=['.hero__content > *','.section__head','.page-head > *','.band > .tile','.band-meta','.feed > li','.why > h2','.why__list > li','.why__group > h3','.why > .textlink','.features > .feature','.offers > .offer','.compare > figure','.band-2 > *','.reco > *','.legend','.roadmap-wrap','.notice','.page > .audit','.filters','.pager','.section__foot','.ms-list > li','.tile .arrow-link'].join(',');
 let rvObserver=null;
 function reveal(root){
   if(rvObserver){ rvObserver.disconnect(); rvObserver=null; }
@@ -955,6 +1020,11 @@ function wire(){
     say('Anfrage vorgemerkt. Ihre Projektleitung meldet sich.');
     const again=document.querySelector('[data-req="'+k+'"]')||document.getElementById('h1'); again&&again.focus&&again.focus();
   }));
+  document.querySelectorAll('[data-ms]').forEach(cb=>cb.addEventListener('change',()=>{
+    const m=MS.find(x=>x.id===cb.dataset.ms); setMilestone(m,cb.checked);
+    render({keepFocus:true}); const again=document.getElementById('cb-'+m.id); again&&again.focus();
+    say(m.n+' '+m.t+(m.done?' erreicht':' zurückgesetzt')+'. Gesamtfortschritt '+overall(S.pct)+' Prozent.');
+  }));
   const tbtn=document.getElementById('termBtn');
   if(tbtn) tbtn.addEventListener('click',e=>{e.preventDefault();tbtn.textContent='Terminwunsch gesendet';say('Terminwunsch an die Projektleitung gesendet.');});
 }
@@ -986,22 +1056,28 @@ ov.addEventListener('click',closeMenu);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sb.classList.contains('open')){closeMenu();mb.focus();} });
 
 /* Prototyp-Steuerung */
+function setMilestone(m,done){
+  m.done=done; m.date=done?'Heute':null;
+  S.extraFeed=S.extraFeed.filter(f=>f.ms!==m.id);
+  if(done){ const area={be:'Backend',fe:'Frontend'}[m.area]||'Projekt'; S.extraFeed.push({id:'x'+m.id,ms:m.id,date:'Gerade eben',area,who:{be:'Backend-Entwicklung',fe:'Frontend-Entwicklung'}[m.area]||'Projektleitung',text:m.cust,milestone:true,isNew:true}); }
+  S.pct=pctFromMilestones();
+}
+document.querySelectorAll('input[name="view"]').forEach(r=>r.addEventListener('change',()=>{
+  S.view=r.value; if(S.view==='intern'&&S.phase==='info'){ document.getElementById('ph-migration').click(); }
+  if(S.view==='intern') location.hash='meilensteine'; else if(currentRoute()==='meilensteine'||location.hash==='#meilensteine') location.hash='uebersicht';
+  render({keepFocus:true}); say('Ansicht: '+r.parentElement.textContent.trim());
+}));
 document.querySelectorAll('input[name="phase"]').forEach(r=>r.addEventListener('change',()=>{
-  S.phase=r.value; S.pct={...PRESET[r.value]}; S.extraFeed=[]; prev.overall=null; prev.pct=null;
+  S.phase=r.value; applyPreset(r.value); S.pct=pctFromMilestones(); S.extraFeed=[]; prev.overall=null; prev.pct=null;
   render({keepFocus:true}); say('Ansicht: '+r.parentElement.textContent.trim());
 }));
 document.getElementById('simBtn').addEventListener('click',()=>{
   if(S.phase==='info'){ document.getElementById('ph-migration').click(); return; }
-  const p=S.pct;
-  if(p.be<100) p.be=Math.min(100,p.be+20);
-  else if(p.fe<100) p.fe=Math.min(100,p.fe+15);
-  else if(p.qa<100) p.qa=Math.min(100,p.qa+30);
-  const area = p.fe<100||(p.fe===100&&p.qa===0)?'Frontend':'Projekt';
-  const msgs = {Frontend:'Weitere Seitenvorlagen sind auf TYPO3 14 umgestellt. Schriften laden jetzt ohne Layout-Sprünge.',Projekt:'Weitere Testpunkte geprüft. Kleinere Auffälligkeiten haben wir direkt behoben.'};
-  S.extraFeed.push({id:'x'+S.extraFeed.length,date:'Gerade eben',area,who:area==='Frontend'?'Frontend-Entwicklung':'Projektleitung',text:msgs[area],isNew:true});
-  if(location.hash && currentRoute()!=='uebersicht' && currentRoute()!=='updates'){ location.hash='uebersicht'; }
+  const m=MS.find(x=>!x.done); if(!m){ say('Alle Meilensteine sind erreicht.'); return; }
+  setMilestone(m,true);
+  if(location.hash && !['uebersicht','updates','meilensteine'].includes(currentRoute())){ location.hash='uebersicht'; }
   render({keepFocus:true});
-  say('Fortschritt aktualisiert: '+overall(S.pct)+' Prozent fertig.');
+  say(m.n+' '+m.t+' erreicht. Fortschritt '+overall(S.pct)+' Prozent.');
 });
 
 window.addEventListener('hashchange',()=>render());
