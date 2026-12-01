@@ -714,9 +714,9 @@ const Tower=(function(){
     g.add(seg(br,C.black,.7));
     jib=new THREE.Group(); jib.position.y=h; g.add(jib);
     const arm=new THREE.BoxGeometry(7.5,.3,.3); const a=new THREE.Mesh(arm,mb(C.white)); a.position.x=-2.6; jib.add(a); const al=lines(arm,C.black,1); al.position.x=-2.6; jib.add(al);
-    const cw=new THREE.BoxGeometry(.8,.6,.6); const w=new THREE.Mesh(cw,mb(C.black)); w.position.set(1.15,-.15,0); jib.add(w);
-    const cab=new THREE.BoxGeometry(.5,.45,.5); const cb=new THREE.Mesh(cab,mb(C.white)); cb.position.set(0,-.38,0); jib.add(cb); const cbl=lines(cab,C.black,1); cbl.position.copy(cb.position); jib.add(cbl);
-    const top=seg([[0,.15,0],[0,1.1,0],[0,1.1,0],[-5.5,.15,0],[0,1.1,0],[1.5,.15,0]],C.black,1); jib.add(top);
+    const cw=new THREE.BoxGeometry(.8,.6,.6); const w=new THREE.Mesh(cw,mb(C.black)); w.position.set(1.5,-.27,0); jib.add(w); /* hängt unter dem Armende: keine gemeinsamen Flächen mit dem Ausleger (sonst Flackern) */
+    const cab=new THREE.BoxGeometry(.5,.45,.5); const cb=new THREE.Mesh(cab,mb(C.white)); cb.position.set(0,-.44,0); jib.add(cb); const cbl=lines(cab,C.black,1); cbl.position.copy(cb.position); jib.add(cbl);
+    const top=seg([[0,.16,0],[0,1.1,0],[0,1.1,0],[-5.5,.16,0],[0,1.1,0],[1.3,.16,0]],C.black,1); jib.add(top);
     hook=new THREE.Group(); hook.position.x=-4.3; jib.add(hook);
     const ln=seg([[-4.3,0,0],[-4.3,-2,0]],C.black,1); jib.add(ln); hook.userData.line=ln;
     load=new THREE.Mesh(new THREE.BoxGeometry(1.6,.14,.16),mb(C.teal)); hook.add(load);
