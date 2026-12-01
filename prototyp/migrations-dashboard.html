@@ -138,6 +138,8 @@ button{font:inherit;color:inherit}
 .hero h1{font-size:clamp(2rem,1.1rem + 3cqi,var(--avd-text-h1));line-height:1.05;letter-spacing:-.045em;max-width:16ch}
 .hero__next{max-width:38rem;font-size:var(--av-text-body)}
 .hero__next strong{font-weight:700}
+/* Pfeil sitzt auf der Mittellinie von Versalien und Ziffern (Versalhöhe ≈ 0,7 em) */
+.arr{display:inline-block;width:.95em;height:.66em;vertical-align:0;margin-inline:.05em;overflow:visible}
 .client-logo{align-self:flex-start;display:inline-grid;place-items:center;width:10rem;height:3.5rem;border:1px dashed var(--av-grey-300);color:var(--av-muted);font-size:var(--av-text-meta);font-weight:500}
 .facts-wrap{container:facts / inline-size;margin-top:var(--av-space-2)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--av-space-4) var(--av-space-5);margin:0 0 0 calc(-1 * var(--inset));padding:var(--av-space-4) var(--inset);background:var(--av-grey-50);max-width:calc(40rem + var(--inset))}
@@ -439,7 +441,7 @@ html.anim .hero__field.rv{transform:none}
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">
         <svg class="ic-open" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" shape-rendering="crispEdges"><path d="M1 3.5h30M1 10.5h30M1 17.5h30"/></svg><svg class="ic-closed" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M13.5 5V1.5H1.5V18.5H13.5V15"/><path d="M7.5 10H30"/><path d="M25 5L30 10L25 15"/></svg>MENU
       </button>
-      <span class="header-project">Migration TYPO3 12 → 14</span>
+      <span class="header-project">Migration TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14</span>
     </div>
     <a class="av-header__logo" href="#uebersicht" aria-label="avenit – zur Übersicht"><svg viewBox="0 0 346.5 285.5" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0,145.3v6.3c0,78.9,47.8,134,140.9,134h21.2V0h-21.2C54.8,0,0,54.6,0,145.3Z"/><path d="M189.8,0h-.3v152.4c0,85.6,35.6,133.2,127.8,133.2h29.3V0h-156.8Z"/></svg></a>
     <div class="av-header__end"><span>CeramTec</span><span class="view-tag">Kundenansicht</span></div>
@@ -669,10 +671,10 @@ const SCREENS = {
     const ph=S.phase, o=overall(S.pct), po=prev.overall==null?o:prev.overall;
     const pctSpan = '<span class="av-hl num"><span data-count data-from="'+po+'" data-to="'+o+'">'+po+'</span> %</span>';
     let h;
-    if(ph==='info') h=hero({field:'info',facts:[['Phase','Information'],['Version','TYPO3 12 → 14'],['Aufwand','M, mittel'],['Empfohlen bis','Q2 2027']],h1:'Zeit für TYPO3 <span class="av-hl">14.</span>',next:'<strong>Als Nächstes:</strong> Wir besprechen gemeinsam Zeitraum und Umfang. Damit Ihre Website sicher bleibt und Updates günstig bleiben.',action:'<a class="av-btn" href="#roadmap">Termin vereinbaren</a>'});
-    else if(ph==='customer') h=hero({field:'migration',visual:body3d(),facts:[['Phase','Migration'],['Version','TYPO3 12 → 14'],['Start','05.10.2026'],['Go-live','26.01.2027']],h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Sie testen die neue Website bis 19. Januar. Der Leitfaden führt Sie in rund 20 Minuten durch alle wichtigen Seiten.',action:'<a class="av-btn" href="#updates">Zum Testleitfaden</a>'});
-    else if(ph==='live') h=hero({field:'done',visual:body3d(),facts:[['Phase','Abschluss'],['Version','TYPO3 12 → 14'],['Go-live','26.01.2027'],['Abschlussgespräch','09.02.2027']],h1:'Live seit <span class="av-hl">26.01.2027.</span>',next:'<strong>Als Nächstes:</strong> Im Abschlussgespräch am 9. Februar schauen wir auf die Ergebnisse und die nächsten Schritte.',action:'<a class="av-btn" href="#vorher-nachher">Ergebnisse ansehen</a>'});
-    else h=hero({field:'migration',visual:body3d(),facts:[['Phase','Migration'],['Version','TYPO3 12 → 14'],['Start','05.10.2026'],['Go-live','26.01.2027']],h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Ab 12. Januar testen Sie die neue Website. Den Testleitfaden bekommen Sie eine Woche vorher.'});
+    if(ph==='info') h=hero({field:'info',facts:[['Phase','Information'],['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Aufwand','M, mittel'],['Empfohlen bis','Q2 2027']],h1:'Zeit für TYPO3 <span class="av-hl">14.</span>',next:'<strong>Als Nächstes:</strong> Wir besprechen gemeinsam Zeitraum und Umfang. Damit Ihre Website sicher bleibt und Updates günstig bleiben.',action:'<a class="av-btn" href="#roadmap">Termin vereinbaren</a>'});
+    else if(ph==='customer') h=hero({field:'migration',visual:body3d(),facts:[['Phase','Migration'],['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Start','05.10.2026'],['Go-live','26.01.2027']],h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Sie testen die neue Website bis 19. Januar. Der Leitfaden führt Sie in rund 20 Minuten durch alle wichtigen Seiten.',action:'<a class="av-btn" href="#updates">Zum Testleitfaden</a>'});
+    else if(ph==='live') h=hero({field:'done',visual:body3d(),facts:[['Phase','Abschluss'],['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Go-live','26.01.2027'],['Abschlussgespräch','09.02.2027']],h1:'Live seit <span class="av-hl">26.01.2027.</span>',next:'<strong>Als Nächstes:</strong> Im Abschlussgespräch am 9. Februar schauen wir auf die Ergebnisse und die nächsten Schritte.',action:'<a class="av-btn" href="#vorher-nachher">Ergebnisse ansehen</a>'});
+    else h=hero({field:'migration',visual:body3d(),facts:[['Phase','Migration'],['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Start','05.10.2026'],['Go-live','26.01.2027']],h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Ab 12. Januar testen Sie die neue Website. Den Testleitfaden bekommen Sie eine Woche vorher.'});
     let blocks = stepper();
     if(ph==='info'){
       blocks += '<div class="split21">'+whyBox(WHY_TOP,'Was mit TYPO3 14 besser wird',{link:['#backend','Alle Verbesserungen ansehen']})+
@@ -704,7 +706,7 @@ const SCREENS = {
     const list = feedList();
     const areas=['alle','Backend','Frontend','Projekt'];
     const f=S.feedFilter;
-    return '<div class="page-head"><p class="meta">Migration TYPO3 12 → 14</p><h1 id="h1">Was zuletzt <span class="av-hl">passiert</span> ist.</h1></div>'+
+    return '<div class="page-head"><p class="meta">Migration TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14</p><h1 id="h1">Was zuletzt <span class="av-hl">passiert</span> ist.</h1></div>'+
       '<section class="section" aria-labelledby="h1"><div class="filters" role="group" aria-label="Updates filtern">'+areas.map(a=>'<button type="button" class="chip" data-filter="'+a+'" aria-pressed="'+(f===a)+'">'+(a==='alle'?'Alle':a)+'</button>').join('')+'</div>'+
       '<ul class="feed">'+list.filter(x=>f==='alle'||x.area===f).map(x=>feedItem(x,true)).join('')+'</ul></section>';
   },
@@ -755,7 +757,7 @@ const SCREENS = {
 };
 
 function effort(){
-  return '<div class="effort"><p class="meta">Aufwands-Einschätzung</p><p class="stat" aria-label="Aufwand M, mittel">M</p><p style="font-weight:600;font-size:var(--av-text-sm)">Mittlerer Aufwand, weil:</p><ul><li>23 eigene Inhaltselemente</li><li>3 eigene Erweiterungen</li><li>jQuery-Abhängigkeiten im Frontend</li><li>Sprung über zwei Versionen (12 → 14)</li></ul></div>';
+  return '<div class="effort"><p class="meta">Aufwands-Einschätzung</p><p class="stat" aria-label="Aufwand M, mittel">M</p><p style="font-weight:600;font-size:var(--av-text-sm)">Mittlerer Aufwand, weil:</p><ul><li>23 eigene Inhaltselemente</li><li>3 eigene Erweiterungen</li><li>jQuery-Abhängigkeiten im Frontend</li><li>Sprung über zwei Versionen (12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14)</li></ul></div>';
 }
 
 function kpiBand(){
