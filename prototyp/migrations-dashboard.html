@@ -212,7 +212,7 @@ button{font:inherit;color:inherit}
 .face.right{left:100%;top:0;width:var(--H);height:100%;transform-origin:left;transform:rotateY(-90deg);background:var(--c2)}
 .box.done{--c1:var(--av-black);--c2:var(--av-grey-700)}
 .box.current{--c1:var(--av-teal-text);--c2:var(--av-teal-text)}
-.box.ghost .face{background:transparent;border:2px dashed rgb(0 0 0 / 45%)}
+.box.ghost .face{background:color-mix(in srgb,var(--field,#fff) 78%,transparent);border:2px dashed rgb(0 0 0 / 45%)}
 .box.ghost.waiting .face{border-color:var(--av-black)}
 .box[data-zero] {visibility:hidden}
 
@@ -650,16 +650,18 @@ const go=(href,label,size)=>'<a class="arrow-link'+(size?' arrow-link--'+size:''
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function body3d(){
-  const st = stages(); const map={ana:'ana',be:'impl',fe:'impl',qa:'qa',go:'go'};
-  const keys=['ana','be','fe','qa','go'];
-  const p=S.pct;
-  const frac = {ana: S.phase==='info'?0:1, be:p.be/100, fe:p.fe/100, qa:p.qa/100, go:MS.find(m=>m.id==='m10').done?1:0};
-  const faces = '<div class="face top"></div><div class="face back"></div><div class="face left"></div><div class="face front"></div><div class="face right"></div>';
+  /* Eine Schicht je Stufe der Migrationsphase (wie im Stepper): Analyse, Umsetzung, QA & Kundentest, Go-live.
+     Die Geister-Schicht deckt nur den offenen Rest ab, damit sich keine Flächen überlagern (sonst flackern Linien durch). */
+  const st = stages(); const p=S.pct;
+  const keys=['ana','impl','qa','go'];
+  const frac = {ana: S.phase==='info'?0:1, impl: implPct(p)/100, qa: p.qa/100, go: MS.find(m=>m.id==='m10').done?1:0};
+  const F=(names)=>names.map(n=>'<div class="face '+n+'"></div>').join('');
+  const solidFaces=F(['top','back','left','front','right']);
   return '<div class="stage3d" aria-hidden="true"><div class="body3d" id="body3d">'+keys.map((k,i)=>{
-    const s = st.find(x=>x.k===map[k]); const f=frac[k];
+    const s = st.find(x=>x.k===k)||{}; const f=Math.max(0,Math.min(1,frac[k]));
     const cls = f>=1?'done':'current';
-    const ghost = f<1 ? '<div class="box ghost'+(s.s==='waiting'?' waiting':'')+'" style="--f:1">'+faces+'</div>' : '';
-    return '<div class="slab" style="--i:'+i+'">'+ghost+'<div class="box '+cls+'" data-k="'+k+'" style="--f:'+f+'"'+(f<=0?' data-zero':'')+'>'+faces+'</div></div>';
+    const ghost = f<1 ? '<div class="box ghost'+(s.s==='waiting'?' waiting':'')+'" style="--f:1;left:calc(var(--W) * '+f+');width:calc(var(--W) * '+(1-f).toFixed(4)+')">'+F(f>0?['top','front']:['top','left','front'])+'</div>' : '';
+    return '<div class="slab" style="--i:'+i+'">'+ghost+'<div class="box '+cls+'" data-k="'+k+'" style="--f:'+f+'"'+(f<=0?' data-zero':'')+'>'+solidFaces+'</div></div>';
   }).join('')+'</div></div>';
 }
 
