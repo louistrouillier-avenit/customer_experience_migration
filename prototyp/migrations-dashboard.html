@@ -253,11 +253,12 @@ button{font:inherit;color:inherit}
 
 /* ---------- K-08 Feed ---------- */
 .feed{display:grid;gap:var(--av-space-3)}
-.feed__item{display:grid;gap:var(--av-space-2);background:var(--av-grey-50);padding:var(--inset);margin-inline:calc(-1 * var(--inset))}
+.feed__item{display:grid;gap:var(--av-space-2);background:var(--av-grey-50);padding:var(--inset)}
+.feed__item>p{max-width:44rem}
 .feed__item p{font-size:var(--av-text-sm);line-height:1.6}
 .feed__item.milestone p:not(.meta){font-weight:700;display:flex;gap:.5rem}
 .feed__item.milestone svg{flex:none;width:1.15rem;height:1.15rem;margin-top:.2rem}
-.feed__item.yourturn{background:var(--av-eiscyan);padding:var(--inset);margin-inline:calc(-1 * var(--inset))}
+.feed__item.yourturn{background:var(--av-eiscyan)}
 .feed__item.yourturn .meta{color:var(--av-black)}
 .new{display:inline-flex;align-items:center;gap:.35rem;color:var(--av-black);font-weight:700}
 .new::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--av-teal-text)}
@@ -704,7 +705,7 @@ const SCREENS = {
     const f=S.feedFilter;
     return '<div class="page-head"><p class="meta">Migration TYPO3 12 → 14</p><h1 id="h1">Was zuletzt <span class="av-hl">passiert</span> ist.</h1></div>'+
       '<section class="section" aria-labelledby="h1"><div class="filters" role="group" aria-label="Updates filtern">'+areas.map(a=>'<button type="button" class="chip" data-filter="'+a+'" aria-pressed="'+(f===a)+'">'+(a==='alle'?'Alle':a)+'</button>').join('')+'</div>'+
-      '<ul class="feed" style="max-width:44rem">'+list.filter(x=>f==='alle'||x.area===f).map(x=>feedItem(x,true)).join('')+'</ul></section>';
+      '<ul class="feed">'+list.filter(x=>f==='alle'||x.area===f).map(x=>feedItem(x,true)).join('')+'</ul></section>';
   },
 
   backend(){
