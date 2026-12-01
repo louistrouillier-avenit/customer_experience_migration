@@ -345,6 +345,7 @@ Für alle interaktiven Komponenten gelten die DS-Zustände: Fokus `outline: 3px 
 | K-16 | Basis: Button, Pfeil-Button, Tag | `.av-btn`, `.av-arrow`, `.av-tag` | – |
 | K-17 | Leer-, Lade-, Fehlerzustand | `.av-meta`, `.av-error` | Datenlage |
 | K-18 | Eingabe-Panel (intern) | `.av-field`, `.av-input`, `.av-textarea`, `.av-select` | – |
+| K-19 | Kontakt-Modal Projektleitung | Dialog, `.av-btn`, `.av-input` | Ansprechpartner der Migration |
 
 ### K-01 App-Shell
 - **Header:** schwarz, sticky, Höhe `--av-header-h` (5rem). Bildmarke **mittig** (DS-Standard) oder oben rechts (`.av-header--logo-right`), **nie links**. Links „MENU“-Toggle, rechts Ansichtsmodus/Kundenname als Text. Kein Kundenlogo im Header (offene Frage 17.7).
@@ -433,7 +434,7 @@ Für alle interaktiven Komponenten gelten die DS-Zustände: Fokus `outline: 3px 
 ### K-14 Folgemaßnahmen-Kachel
 - Kachel mit Titel, Nutzen in einem Satz und Pfeil-Button „Anfragen“ (kein gefüllter Button je Kachel, M-2). Höchstens drei Kacheln pro Screen (M-5). Die eine primäre Aktion auf S-11 ist der Audit-Teaser (K-15).
 - Status (intern sichtbar, Kunde sieht nur „offen“ oder „angefragt“): offen, angeboten, angefragt (Kunde hat geklickt), beauftragt, abgelehnt (ausgeblendet).
-- Klick auf „Anfragen“ in v1: öffnet Mail an PL mit vorbefülltem Betreff (offene Frage 17.9).
+- Klick auf „Anfragen“ öffnet das Kontakt-Modal K-19 mit dem Thema der Kachel (offene Frage 17.9).
 
 ### K-15 Audit-Teaser / SEO-GEO-Ergebnis
 - Vor dem Audit: Teaser-Kachel (Fläche Lavendel, Tinte Dunkelviolett) „Nächster Schritt: SEO/GEO-Audit“ mit Begründung und Button.
@@ -461,6 +462,14 @@ Auf Flächen Schwarz/Navy/Kapitel-Verlauf wird `.av-btn` weiß mit schwarzem Tex
 - DS-Formular: `.av-input`/`.av-textarea`/`.av-select`, 2px schwarzer Rahmen, Radius 0, min-height 3.25rem, Label 600 über dem Feld, Hinweis `.av-hint`, Fehler `.av-error` unter dem Feld und `aria-invalid`.
 - Felder für ein Update: Rolle (vorbelegt), Bereich, Text, Bilder (Drag & Drop, Alt-Text Pflicht), Sichtbarkeit (intern/Kunde), „zur Freigabe senden“.
 - Alternative: Freitext-Feld „Erzähl kurz, was passiert ist“, KI strukturiert daraus einen Eintrag im Format aus Abschnitt 9 und zeigt ihn zur Bestätigung.
+
+---
+
+### K-19 Kontakt-Modal Projektleitung
+- Öffnet sich bei jeder Kontakt-Aktion: „können wir aktivieren“ (K-10), „Anfragen“ (K-14), Audit-Teaser (K-15). Zeigt das Anliegen (Thema der auslösenden Kachel), Name und Rolle der Projektleitung mit Initialen-Kreis, die E-Mail-Adresse als markierbaren Text mit „Adresse kopieren“ und „E-Mail-Programm öffnen“ (Betreff vorbefüllt), ein optionales Nachrichtenfeld und die primäre Aktion „Anfrage senden“.
+- Danach: Bestätigung im Modal („Ihre Anfrage ist vorgemerkt …“), die Kachel zeigt „angefragt“ (K-14-Status).
+- **Datenquelle Ansprechpartner:** standardmäßig automatisch aus Jira (verantwortliche Person des Migrations-Epics, z. B. HAE-260). avenit kann den Ansprechpartner intern manuell überschreiben (Quelle `manuell`); dann werden Jira-Änderungen ignoriert, bis „Wieder aus Jira übernehmen“ gewählt wird. Der Bearbeitungsbereich ist nur in der internen Ansicht sichtbar.
+- Zugänglichkeit: echtes `dialog`-Element, Fokus beim Öffnen auf „Schließen“, Escape schließt, Fokus kehrt zum Auslöser zurück; E-Mail-Adresse immer als Text sichtbar (Mail-Links funktionieren nicht in jeder Umgebung).
 
 ---
 
@@ -603,7 +612,7 @@ migrations-dashboard/
 
 | Entität | Wichtige Felder | Pflegt (verantwortlich) | Prüft / gibt frei |
 |---|---|---|---|
-| **Migration** | kunde, von_version, nach_version, phase, start, golive_geplant, ansprechpartner, link_token | PL | PL |
+| **Migration** | kunde, von_version, nach_version, phase, start, golive_geplant, ansprechpartner {name, rolle, email, quelle: jira \| manuell, jira_epic}, link_token | PL | PL |
 | **Phase/Stufe** | id, label, status, datum, sichtbar | PL | PL |
 | **Meilenstein** | id (M1…), titel, kriterium, bereich (BE/FE/QA/Go-live), gewicht_h, stories[] (Jira-Keys), kundentext, erreicht (ja/nein), datum, kunde_aktiv | BE, FE, PL | PL (Feed-Eintrag über Review-Queue) |
 | **Aufgabe** | bereich (BE/FE/QA/Content), titel, aufwand_h, status, jira_key | BE, FE, PL | PL |
@@ -884,7 +893,7 @@ Prompt-Bausteine, die im Projekt hinterlegt werden sollten: „Erstelle ein Upda
 6. ~~**Ansprache:** Du-Form wie auf avenit.de auch für Bestandskunden, die bisher gesiezt werden?~~ Entschieden: Kundenansicht siezt (Abschnitt 5.3).
 7. **Co-Branding:** Darf das Kundenlogo erscheinen, und wo, wenn der Header nach DS nur die avenit-Bildmarke trägt?
 8. **Freigabe-Verantwortung:** Gibt immer die PL frei, oder je nach Inhalt Fachrolle + UX?
-9. **Folgemaßnahmen-Anfrage:** Mail an PL, Formular oder direkte Jira-Story?
+9. **Folgemaßnahmen-Anfrage:** Im Prototyp gelöst über das Kontakt-Modal K-19 (E-Mail-Adresse + Nachricht an die PL). Offen: Wohin geht „Anfrage senden“ technisch (Mail an PL, Jira-Story oder beides)?
 10. **Success Stories extern:** Dürfen Zitate und Kennzahlen eines Kunden in der Informationsphase anderer Kunden gezeigt werden?
 11. **LTS-Daten:** Wer pflegt `typo3-versionen.yaml` und wie oft wird sie gegen die [TYPO3-Roadmap](https://typo3.com/typo3-cms/development-roadmap/roadmap) abgeglichen? Sollen Partner-ELTS-Zeiträume dem Kunden überhaupt gezeigt werden?
 12. **Dashboard-Typoskala und Status-Tokens:** Die verdichtete App-Skala und Status-Farben (Abschnitt 8.3/8.4) sind Ableitungen; braucht das Designsystem eine offizielle „App/Dashboard“-Erweiterung?

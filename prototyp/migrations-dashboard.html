@@ -133,6 +133,23 @@ button{font:inherit;color:inherit}
 .pager{display:flex;flex-wrap:wrap;gap:var(--av-space-4) var(--av-space-7);align-items:center}
 .pager .arrow-link:first-child{font-size:var(--av-text-body)}
 /* Interne Ansicht: Meilensteine pflegen */
+.cm{max-width:min(36rem,92vw)}
+.cm__body{padding:var(--inset);display:grid;gap:var(--av-space-5)}
+.cm__topic{font-weight:700;font-size:var(--av-text-body)}
+.cm__person{display:flex;align-items:center;gap:var(--av-space-4)}
+.cm__avatar{flex:none;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--av-eiscyan);display:grid;place-items:center;font-weight:700}
+.cm__name{font-weight:700}
+.cm__mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--av-space-3) var(--av-space-4);margin-top:var(--av-space-1)}
+.cm__addr{font-weight:600;font-size:var(--av-text-body);user-select:all;overflow-wrap:anywhere}
+.cm__form{display:grid;gap:var(--av-space-2)}
+.cm__form label,.cm__intern label{font-weight:600;font-size:var(--av-text-sm)}
+.av-input,.av-textarea{width:100%;min-height:3.25rem;padding:.75rem;border:2px solid var(--av-black);border-radius:0;font:inherit;font-size:var(--av-text-sm);background:var(--av-white);color:var(--av-black)}
+.cm__form .av-btn{justify-self:start;margin-top:var(--av-space-2)}
+.cm__done{display:flex;gap:.5rem;font-weight:600}
+.cm__done svg{flex:none;width:1.25rem;height:1.25rem;margin-top:.15rem}
+.cm__intern{border-top:1px solid var(--av-grey-300);padding-top:var(--av-space-5);display:grid;gap:var(--av-space-3)}
+.cm__intern .row{display:flex;flex-wrap:wrap;gap:var(--av-space-3)}
+.rel-btn{background:none;border:0;padding:0;min-height:2.75rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:var(--av-text-meta);font-weight:600}
 .page-head .facts{margin-left:0;max-width:40rem}
 .ms-list{display:grid;gap:var(--av-space-3)}
 .ms{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--av-space-2) var(--av-space-5);align-items:start;background:var(--av-grey-50);padding:var(--inset)}
@@ -492,6 +509,11 @@ html.anim .hero__field.rv{transform:none}
   <div class="lb__body" id="lbBody"></div>
 </dialog>
 
+<dialog class="lb cm" id="cm" aria-labelledby="cmTitle">
+  <div class="lb__bar"><span id="cmTitle">Kontakt zu Ihrer Projektleitung</span><button class="av-btn av-btn--secondary" id="cmClose" type="button" style="min-height:2.75rem;padding:.5rem 1.25rem">Schließen</button></div>
+  <div class="cm__body" id="cmBody"></div>
+</dialog>
+
 <details class="proto" id="proto">
   <summary>Prototyp-Steuerung</summary>
   <div class="proto__body">
@@ -775,7 +797,7 @@ const SCREENS = {
       whyGrouped(['Backend']) +
       '<section class="section" aria-labelledby="featH"><div class="section__head"><h2 id="featH">Neu in TYPO3 13 und 14 für Ihre Redaktion</h2></div><div class="features">'+FEATURES.map(x=>
         '<article class="feature"><div class="row"><span class="av-tag">Neu in TYPO3 '+x.v+'</span></div><h3>'+x.t+'</h3><p>'+x.s+'</p>'+
-        (x.rel==='aktiv'?'<span class="rel">'+I.check+'für Sie aktiv</span>':'<a class="rel" href="#naechste-schritte" style="text-underline-offset:3px">'+I.plus+'können wir aktivieren</a>')+'</article>').join('')+'</div></section>';
+        (x.rel==='aktiv'?'<span class="rel">'+I.check+'für Sie aktiv</span>':'<button type="button" class="rel rel-btn" data-contact="'+esc(x.t)+'">'+I.plus+'können wir aktivieren<span class="sr-only">: '+esc(x.t)+' anfragen</span></button>')+'</article>').join('')+'</div></section>';
   },
 
   frontend(){
@@ -825,7 +847,7 @@ const SCREENS = {
         const req=S.requested[x.k];
         return '<article class="offer"><div style="display:grid;gap:.5rem"><h3>'+x.t+'</h3><p>'+x.s+'</p></div>'+
           (req?'<p class="offer__status status" role="status">'+I.check+'Angefragt. Ihre Projektleitung meldet sich.</p>':
-          '<button class="arrow-link" type="button" data-req="'+x.k+'" style="background:none;border:0;padding:0;cursor:pointer;justify-self:start">Anfragen<span class="av-arrow">'+I.arrow+'</span><span class="sr-only">: '+x.t+'</span></button>')+'</article>';
+          '<button class="arrow-link" type="button" data-req="'+x.k+'" data-topic="'+x.t+'" style="background:none;border:0;padding:0;cursor:pointer;justify-self:start">Anfragen<span class="av-arrow">'+I.arrow+'</span><span class="sr-only">: '+x.t+'</span></button>')+'</article>';
       }).join('')+'</div></section>';
   }
 };
@@ -844,7 +866,7 @@ function kpiBand(){
 function auditTeaser(tag){
   return '<section class="audit" aria-labelledby="audH"><p class="meta" style="color:var(--av-black)">Empfohlener nächster Schritt</p><'+tag+' id="audH">SEO/GEO-Audit für Ihre neue Website</'+tag+'>'+
     '<p>Neue Technik, neue Links: Wir prüfen, ob Google und KI-Suchen Ihre Seiten richtig finden. So bleibt Ihre Sichtbarkeit stabil und wächst.</p>'+
-    '<button class="av-btn" type="button" data-req="audit">'+(S.requested.audit?'Audit angefragt':'Audit anfragen')+'</button></section>';
+    '<button class="av-btn" type="button" data-req="audit" data-topic="SEO/GEO-Audit für Ihre neue Website">'+(S.requested.audit?'Audit angefragt':'Audit anfragen')+'</button></section>';
 }
 
 function roadmapBlock(){
@@ -1024,11 +1046,8 @@ function wire(){
   const tb=document.getElementById('tblBtn');
   if(tb) tb.addEventListener('click',()=>{const t=document.getElementById('rmTable');const open=t.hidden;t.hidden=!open;tb.setAttribute('aria-expanded',String(open));tb.textContent=open?'Tabelle ausblenden':'Als Tabelle anzeigen';});
   document.querySelectorAll('[data-filter]').forEach(c=>c.addEventListener('click',()=>{S.feedFilter=c.dataset.filter;render({keepFocus:true});const n=document.querySelector('[data-filter="'+S.feedFilter+'"]');n&&n.focus();}));
-  document.querySelectorAll('[data-req]').forEach(b=>b.addEventListener('click',()=>{
-    const k=b.dataset.req; S.requested[k]=true; render({keepFocus:true});
-    say('Anfrage vorgemerkt. Ihre Projektleitung meldet sich.');
-    const again=document.querySelector('[data-req="'+k+'"]')||document.getElementById('h1'); again&&again.focus&&again.focus();
-  }));
+  document.querySelectorAll('[data-req]').forEach(b=>b.addEventListener('click',()=>openContact(b.dataset.topic||'Anfrage',b.dataset.req,b)));
+  document.querySelectorAll('[data-contact]').forEach(b=>b.addEventListener('click',()=>openContact(b.dataset.contact,'f-'+b.dataset.contact,b)));
   document.querySelectorAll('[data-ms]').forEach(cb=>cb.addEventListener('change',()=>{
     const m=MS.find(x=>x.id===cb.dataset.ms); setMilestone(m,cb.checked);
     render({keepFocus:true}); const again=document.getElementById('cb-'+m.id); again&&again.focus();
@@ -1044,6 +1063,36 @@ document.addEventListener('mouseover',e=>{ const w=e.target.closest&&e.target.cl
 document.addEventListener('focusin',e=>{ const w=e.target.closest&&e.target.closest('.tipwrap'); if(w){ w.classList.remove('dismissed'); activeTip=w; placeTip(w); } });
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.info'); document.querySelectorAll('.tipwrap.open').forEach(w=>{ if(!b||w!==b.parentElement){ w.classList.remove('open'); w.querySelector('.info').setAttribute('aria-expanded','false'); } }); if(b){ const w=b.parentElement, o=!w.classList.contains('open'); w.classList.toggle('open',o); w.classList.remove('dismissed'); b.setAttribute('aria-expanded',String(o)); placeTip(w); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.tipwrap').forEach(w=>{ if(w===activeTip||w.contains(document.activeElement)||w.classList.contains('open')){ w.classList.add('dismissed'); w.classList.remove('open'); const b=w.querySelector('.info'); b&&b.setAttribute('aria-expanded','false'); } }); } });
+/* ---------- Kontakt-Modal: Projektleitung (aus Jira oder manuell gepflegt) ---------- */
+const CONTACT={name:'Marco S.', role:'Projektleitung', email:'projektleitung@avenit.de', source:'jira', epic:'HAE-260'};
+const JIRA_CONTACT={...CONTACT};
+const cm=document.getElementById('cm'); let cmCtx=null;
+function initials(n){ return n.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase(); }
+function renderContact(){
+  const c=CONTACT, t=cmCtx.topic, sent=S.requested[cmCtx.key];
+  const subj=encodeURIComponent('Anfrage: '+t+' (Migration TYPO3 12 → 14, CeramTec)');
+  document.getElementById('cmBody').innerHTML=
+    '<div><p class="meta">Ihr Anliegen</p><p class="cm__topic">'+esc(t)+'</p></div>'+
+    '<div class="cm__person"><span class="cm__avatar" aria-hidden="true">'+esc(initials(c.name))+'</span><div><p class="cm__name">'+esc(c.name)+'</p><p class="meta">'+esc(c.role)+', avenit AG</p></div></div>'+
+    '<div><p class="meta">E-Mail</p><div class="cm__mailrow"><span class="cm__addr" id="cmAddr">'+esc(c.email)+'</span><button type="button" class="av-btn av-btn--secondary" id="cmCopy" style="min-height:2.75rem;padding:.5rem 1.25rem">Adresse kopieren</button></div>'+
+    '<a class="textlink" href="mailto:'+esc(c.email)+'?subject='+subj+'">E-Mail-Programm öffnen</a></div>'+
+    (sent?'<p class="cm__done" role="status">'+I.check+'<span>Ihre Anfrage ist vorgemerkt. '+esc(c.name)+' meldet sich in der Regel innerhalb von zwei Werktagen.</span></p>':
+     '<form class="cm__form" id="cmForm"><label for="cmMsg">Nachricht an '+esc(c.name)+' (optional)</label><textarea class="av-textarea" id="cmMsg" rows="3" placeholder="Zum Beispiel: Wann passt ein kurzer Termin?"></textarea><button class="av-btn" type="submit">Anfrage senden</button></form>')+
+    (S.view==='intern'?'<section class="cm__intern" aria-labelledby="cmInt"><p class="meta" id="cmInt">'+sep('Intern · nur für avenit sichtbar')+'</p>'+
+      '<p style="font-size:var(--av-text-sm)">'+(c.source==='jira'?'Automatisch aus Jira: verantwortliche Person des Epics '+esc(c.epic)+'. Ändert sich die Zuständigkeit in Jira, zieht das Dashboard sie nach.':'Manuell gesetzt. Jira-Änderungen werden ignoriert, bis die Jira-Daten wieder übernommen werden.')+'</p>'+
+      '<form id="cmEdit" class="cm__form"><label for="cmName">Name</label><input class="av-input" id="cmName" value="'+esc(c.name)+'"><label for="cmMail">E-Mail</label><input class="av-input" id="cmMail" type="email" value="'+esc(c.email)+'">'+
+      '<div class="row"><button class="av-btn av-btn--secondary" type="submit">Manuell speichern</button>'+(c.source!=='jira'?'<button class="av-btn av-btn--secondary" type="button" id="cmJira">Wieder aus Jira übernehmen</button>':'')+'</div></form></section>':'');
+  document.getElementById('cmCopy').addEventListener('click',()=>{ const el=document.getElementById('cmAddr');
+    const sel=()=>{ const r=document.createRange(); r.selectNodeContents(el); const s2=getSelection(); s2.removeAllRanges(); s2.addRange(r); };
+    try{ navigator.clipboard.writeText(c.email).then(()=>say('E-Mail-Adresse kopiert.'),()=>{ sel(); say('Adresse markiert. Mit Strg+C kopieren.'); }); }catch(e){ sel(); say('Adresse markiert. Mit Strg+C kopieren.'); } });
+  const f=document.getElementById('cmForm'); if(f) f.addEventListener('submit',e=>{ e.preventDefault(); S.requested[cmCtx.key]=true; renderContact(); say('Anfrage vorgemerkt.'); render({keepFocus:true}); });
+  const ed=document.getElementById('cmEdit'); if(ed) ed.addEventListener('submit',e=>{ e.preventDefault(); CONTACT.name=document.getElementById('cmName').value.trim()||CONTACT.name; CONTACT.email=document.getElementById('cmMail').value.trim()||CONTACT.email; CONTACT.source='manuell'; renderContact(); say('Ansprechpartner manuell gespeichert.'); });
+  const jb=document.getElementById('cmJira'); if(jb) jb.addEventListener('click',()=>{ Object.assign(CONTACT,JIRA_CONTACT); renderContact(); say('Ansprechpartner aus Jira übernommen.'); });
+}
+function openContact(topic,key,opener){ cmCtx={topic,key,opener}; renderContact(); cm.showModal(); document.getElementById('cmClose').focus(); }
+document.getElementById('cmClose').addEventListener('click',()=>cm.close());
+cm.addEventListener('click',e=>{ if(e.target===cm) cm.close(); });
+cm.addEventListener('close',()=>{ if(!cmCtx) return; const o=cmCtx.opener; const again=(o&&o.isConnected)?o:(document.querySelector('[data-req="'+cmCtx.key+'"]')||document.querySelector('[data-contact="'+cmCtx.topic+'"]')||document.getElementById('h1')); again&&again.focus&&again.focus(); });
 lb.addEventListener('close',()=>{ if(lbOpener) lbOpener.focus(); });
 document.getElementById('lbClose').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{ if(e.target===lb) lb.close(); });
