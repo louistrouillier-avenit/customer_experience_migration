@@ -129,6 +129,7 @@ button{font:inherit;color:inherit}
 .arrow-link--sm .av-arrow{--size:2.25rem;border-width:2px}
 .tile .arrow-link{margin-top:var(--av-space-3);justify-self:start}
 .why .arrow-link,.section .arrow-link{justify-self:start}
+.sec-btn{justify-self:start;white-space:nowrap}
 .cm{max-width:min(36rem,92vw)}
 .cm__body{padding:var(--inset);display:grid;gap:var(--av-space-5)}
 .cm__topic{font-weight:700;font-size:var(--av-text-body)}
@@ -700,7 +701,7 @@ function whyBox(keys, title, opts){
   const items = WHY.filter(w=>keys.includes(w.k));
   return '<section class="why" aria-labelledby="whyH"><h2 id="whyH">'+title+'</h2><ul class="why__list">'+items.map(w=>
     '<li class="why__item">'+I.check+'<h3>'+w.t+'</h3><p>'+w.s+(w.proof&&routesVisible()['vorher-nachher']?' <a href="#vorher-nachher">Vorher/Nachher ansehen</a>':'')+'</p></li>').join('')+'</ul>'+
-    (opts.link?go(opts.link[0],opts.link[1],'sm'):'')+'</section>';
+    (opts.link?'<a class="av-btn av-btn--secondary sec-btn" href="'+opts.link[0]+'">'+opts.link[1]+'</a>':'')+'</section>';
 }
 
 function whyGrouped(areas){
@@ -755,7 +756,7 @@ const SCREENS = {
       blocks += progressTiles();
       const fl = feedList().slice(0,3);
       blocks += '<div class="split21">'+
-        '<section class="section" aria-labelledby="feedH"><div class="section__head"><h2 id="feedH">Letzte Updates</h2></div><ul class="feed">'+fl.map(f=>feedItem(f,true)).join('')+'</ul>'+go('#updates','Alle Updates','sm')+'</section>'+
+        '<section class="section" aria-labelledby="feedH"><div class="section__head"><h2 id="feedH">Letzte Updates</h2></div><ul class="feed">'+fl.map(f=>feedItem(f,true)).join('')+'</ul>'+(ph==='migration'?'<a class="av-btn sec-btn" href="#updates">Alle Updates</a>':'<a class="av-btn av-btn--secondary sec-btn" href="#updates">Alle Updates</a>')+'</section>'+
         whyBox(WHY_TOP,'Was Ihr TYPO3 besser macht',{link:['#backend','Alle Verbesserungen ansehen']})+'</div>';
     }
     return h+blocks;
