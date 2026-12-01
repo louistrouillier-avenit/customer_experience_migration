@@ -170,14 +170,14 @@ button{font:inherit;color:inherit}
 .lead{max-width:38rem}
 
 /* ---------- K-03 Stepper ---------- */
-.stepper{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0}
-.step{border-top:4px solid var(--av-grey-300);padding:var(--av-space-3) var(--av-space-5) 0 0;display:grid;gap:var(--av-space-1);align-content:start;min-width:0}
+.stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;row-gap:var(--av-space-5)}
+.step{border-top:4px solid var(--av-grey-300);padding:var(--av-space-3) var(--av-space-4) 0 0;display:grid;gap:var(--av-space-1);align-content:start;min-width:0}
 .step__label{font-weight:600;font-size:var(--av-text-sm);line-height:1.3;display:flex;gap:.375rem;align-items:flex-start;min-width:0;overflow-wrap:break-word}
 .step__label svg{flex:none;width:1.05rem;height:1.05rem;margin-top:.1rem}
 .step__status{font-size:var(--av-text-meta);color:var(--av-muted);font-weight:500;line-height:1.4}
 .step{position:relative}
-.step__head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 .125rem;min-width:0}
-.step__head>.step__label{flex:0 1 auto;min-width:min-content}
+.step__head{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:.125rem}
+.step__head>.step__label{flex:none;white-space:nowrap}
 .tipwrap{position:static;flex:none;margin-top:-.125rem}
 .info{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;padding:0;border:0;border-radius:50%;background:none;color:var(--av-grey-700);cursor:help}
 .info svg{width:1.05rem;height:1.05rem}
@@ -192,7 +192,7 @@ button{font:inherit;color:inherit}
 .step.waiting{border-top-style:dashed;border-top-color:var(--av-teal-text)}
 .step.waiting .step__status{color:var(--av-black);font-weight:600}
 .step.recommended{border-top-style:dashed}
-@container main (max-width:1199px){.stepper{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:var(--av-space-5)}}
+@container main (max-width:779px){.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container main (max-width:599px){
   .stepper{grid-template-columns:1fr;row-gap:0}
   .step{border-top:0;border-left:4px solid var(--av-grey-300);padding:var(--av-space-2) 0 var(--av-space-2) var(--av-space-4);grid-template-columns:1fr auto;align-items:baseline;gap:var(--av-space-3)}
