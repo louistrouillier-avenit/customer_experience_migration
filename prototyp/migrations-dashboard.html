@@ -268,7 +268,8 @@ button{font:inherit;color:inherit}
 .delta{font-weight:700;font-size:var(--av-text-sm)}
 
 /* ---------- Übersicht: 2:1 ---------- */
-.split21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:calc(2 * var(--inset) + var(--av-space-5));align-items:start}
+.split21>.why{margin-inline:0}
+.split21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--av-space-7);align-items:start}
 @container main (min-width:900px){.split21>.section{padding-top:var(--inset)}}
 @container main (max-width:899px){.split21{grid-template-columns:1fr}}
 
