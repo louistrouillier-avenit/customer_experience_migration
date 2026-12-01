@@ -59,7 +59,9 @@ main{padding:3rem max(var(--inset),env(safe-area-inset-right,0px)) 6rem max(var(
 @media (max-width:520px){.flow{grid-template-columns:1fr}}
 /* Vorlagen */
 .filters{display:flex;flex-wrap:wrap;gap:.5rem}
-.chip{min-height:44px;padding:0 1.125rem;border-radius:999px;border:2px solid var(--black);background:transparent;font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease)}
+button{font:inherit;color:inherit}
+.chip{min-height:44px;padding:0 1.125rem;border-radius:999px;border:2px solid var(--black);background:var(--white);color:var(--black);-webkit-text-fill-color:currentColor;-webkit-appearance:none;appearance:none;white-space:nowrap;font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.chip:hover{background:var(--grey-100,#f2f2f2)}
 .chip[aria-pressed="true"]{background:var(--black);color:var(--white)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,26rem),1fr));gap:.75rem}
 .card{background:var(--grey-50);padding:var(--inset);display:grid;gap:1rem;align-content:start;min-width:0}
