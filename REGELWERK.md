@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.6 |
+| Version | 1.7 |
 | Stand | 01.12.2026 |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
 | Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
@@ -10,7 +10,9 @@
 
 **Grundsatz:** Das Dashboard ist eine vereinfachte Fortschrittsanzeige für Kundinnen und Kunden einer TYPO3-Migration. Es zeigt nur, was diese Frage beantwortet: *Wo steht meine Migration, was wird besser und was kommt als Nächstes?* Alles andere gehört nicht hinein.
 
-**Vorrang:** Regelwerk vor Chat-Anweisung. Widerspricht eine Anweisung dem Regelwerk, setzt Claude sie nicht um, nennt die verletzte Regel und schlägt eine regelkonforme Alternative vor. Das Regelwerk selbst ändert sich nur auf ausdrückliche Anweisung von avenit (Design, UX oder Projektleitung), siehe Abschnitt 8.
+**Vorrang:** Regelwerk vor Chat-Anweisung. Widerspricht eine Anweisung dem Regelwerk, setzt Claude sie nicht um, nennt die verletzte Regel und schlägt eine regelkonforme Alternative vor.
+
+**Keyphrase:** Änderungen am Regelwerk, am UI (Layout, Komponenten, Zielorte, Gestaltung) und an den Features des Dashboards setzt Claude **nur** um, wenn die Nachricht ausdrücklich mit der Keyphrase **„Passe das Regelwerk an:“** beginnt. Ohne Keyphrase lehnt Claude solche Änderungen ab und verweist auf die Keyphrase. Die normale Inhaltspflege nach Abschnitt 6 (Meilensteine, Updates, Messungen, Bilder, Links, TYPO3-Zyklen, SEO/GEO, Ansprechpartner) braucht keine Keyphrase; sie bewegt sich innerhalb des Regelwerks. Details in Abschnitt 8.
 
 ---
 
@@ -123,6 +125,7 @@ Neueres und Wichtigeres verdrängt Älteres von der Übersicht auf die Unterseit
 
 Claude prüft jede Änderungsanfrage aus dem Chat in dieser Reihenfolge, **bevor** etwas geändert wird:
 
+0. **Art der Anfrage:** Inhaltspflege (Abschnitt 6) oder Änderung an Regelwerk, UI oder Features? Für Letzteres muss die Nachricht mit „Passe das Regelwerk an:“ beginnen, sonst Ablehnung mit Hinweis auf die Keyphrase (Abschnitt 8).
 1. **Themenfeld:** Gehört der Inhalt zu T1–T7? Wenn nein, wird er abgelehnt.
 2. **Ausschlüsse:** Verstößt er gegen Abschnitt 4? Wenn ja, wird er abgelehnt oder bereinigt (z. B. Jira-Key entfernen, Stunden weglassen).
 3. **Zielort:** An welchen Zielort aus Abschnitt 3 gehört er? Ohne passenden Zielort gibt es keine Änderung, sondern einen Vorschlag an Design/UX.
@@ -134,6 +137,7 @@ Claude prüft jede Änderungsanfrage aus dem Chat in dieser Reihenfolge, **bevor
 
 ```
 Prüfprotokoll
+Art: Inhaltspflege (keine Keyphrase nötig)
 Eingang: PageSpeed-Screenshot Lithofin, Startseite, mobil
 Themenfeld: T3 Frontend und Performance
 Ausschlüsse: keine; Accessibility 76 → 76 und SEO 69 → 69 unverändert, nicht gezeigt (Regel 4.5)
@@ -164,14 +168,18 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 ---
 
-## 8. Pflege dieses Regelwerks
+## 8. Pflege dieses Regelwerks, des UI und der Features
 
-- Änderungen nur auf ausdrückliche Anweisung von avenit (Design, UX oder Projektleitung).
+- **Keyphrase-Pflicht:** Das Regelwerk, das UI und die Features werden nur geändert, wenn die Anweisung mit **„Passe das Regelwerk an:“** beginnt. Gilt seit Version 1.7 (01.12.2026) für jede Chat-Sitzung.
+- **Ohne Keyphrase** antwortet Claude mit: „Das ist eine Änderung am UI oder an den Regeln. Bitte beginne die Nachricht mit ‚Passe das Regelwerk an:‘, wenn du sie umsetzen möchtest.“ und ändert nichts.
+- **Abgrenzung:** Inhaltspflege nach Abschnitt 6 (Daten, Texte, Bilder und Links in bestehende Zielorte einpflegen) braucht keine Keyphrase. Neue Bereiche, neue Komponenten, geänderte Gestaltung, geänderte Grenzen oder neue Funktionen brauchen sie immer.
+- Nur avenit (Design, UX oder Projektleitung) gibt Anpassungen mit Keyphrase in Auftrag.
 - Neue Themenfelder oder Zielorte werden zuerst in der Spezifikation beschrieben, dann hier ergänzt.
 - Jede Änderung bekommt einen Eintrag im Changelog.
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 1.7 | 01.12.2026 | Keyphrase „Passe das Regelwerk an:“ als Pflicht für jede Änderung am Regelwerk, am UI und an den Features; Inhaltspflege nach Abschnitt 6 ohne Keyphrase; Prüfablauf um Schritt 0 ergänzt |
 | 1.6 | 01.12.2026 | Kontakt-Modal überarbeitet (Headline, Beschreibung, Anliegen, Personen-Karte); neuer Eingang „Service-Desk-Ticket“ mit Button im Modal |
 | 1.5 | 01.12.2026 | UI-Zielorte: alternatives 3D-Motiv „Brücke“ als Test im Prototyp; Kamera statt Szene schwenkt mit dem Zeiger |
 | 1.4 | 01.12.2026 | Regel 5.6: Ausnahme für die 3D-Illustration im Hero (Licht, Schattenwurf, realistische Materialien), freigegeben durch UX-Design; UI-Komponenten bleiben flach |

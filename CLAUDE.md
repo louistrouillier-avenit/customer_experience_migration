@@ -2,6 +2,10 @@
 
 Dieses Repository enthält das Migrations-Dashboard der avenit AG: eine vereinfachte Fortschrittsanzeige für Kundinnen und Kunden einer TYPO3-Migration.
 
+## Keyphrase
+
+Änderungen am Regelwerk, am UI und an den Features nur, wenn die Nachricht mit **„Passe das Regelwerk an:“** beginnt. Ohne Keyphrase: nichts ändern, auf die Keyphrase hinweisen. Inhaltspflege nach Abschnitt 6 des Regelwerks braucht keine Keyphrase.
+
 ## Pflicht vor jeder Änderung
 
 1. Lies `REGELWERK.md`.
