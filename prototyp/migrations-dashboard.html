@@ -131,6 +131,12 @@ button{font:inherit;color:inherit}
 .hero h1{font-size:clamp(2rem,1.1rem + 3cqi,var(--avd-text-h1));line-height:1.05;letter-spacing:-.045em;max-width:16ch}
 .hero__next{max-width:38rem;font-size:var(--av-text-body)}
 .hero__next strong{font-weight:700}
+.facts-wrap{container:facts / inline-size;margin-top:var(--av-space-2)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--av-space-4) var(--av-space-5);margin:0 0 0 calc(-1 * var(--inset));padding:var(--av-space-4) var(--inset);background:var(--av-grey-50);max-width:calc(40rem + var(--inset))}
+@container facts (min-width:32rem){.facts{grid-template-columns:repeat(4,auto);justify-content:space-between}}
+.facts div{display:grid;gap:.125rem;min-width:0}
+.facts dt{font-size:var(--av-text-meta);color:var(--av-muted);font-weight:500;line-height:1.4}
+.facts dd{margin:0;font-size:var(--av-text-sm);font-weight:600;line-height:1.4}
 .hero__actions{display:flex;flex-wrap:wrap;gap:var(--av-space-4);align-items:center}
 @container main (max-width:999px){.stage3d{transform:scale(.85)}.hero__content{padding-left:calc(70px + var(--av-space-4))}}
 @container main (max-width:759px){
@@ -542,9 +548,10 @@ function body3d(){
 function hero(o){
   return '<section class="hero" data-field="'+o.field+'" aria-labelledby="h1">'+
     '<div class="hero__field">'+(o.visual||'')+'</div><div class="hero__dots" aria-hidden="true"></div>'+
-    '<div class="hero__content"><p class="meta">'+sep(o.meta)+'</p><h1 id="h1">'+o.h1+'</h1>'+
+    '<div class="hero__content">'+(o.meta?'<p class="meta">'+sep(o.meta)+'</p>':'')+'<h1 id="h1">'+o.h1+'</h1>'+
     (o.next?'<p class="hero__next">'+o.next+'</p>':'')+
-    (o.action?'<div class="hero__actions">'+o.action+'</div>':'')+'</div></section>';
+    (o.action?'<div class="hero__actions">'+o.action+'</div>':'')+
+    (o.facts?'<div class="facts-wrap"><dl class="facts" aria-label="Kurzinfos">'+o.facts.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>').join('')+'</dl></div>':'')+'</div></section>';
 }
 
 function stepper(){
@@ -619,10 +626,10 @@ const SCREENS = {
     const ph=S.phase, o=overall(S.pct), po=prev.overall==null?o:prev.overall;
     const pctSpan = '<span class="av-hl num"><span data-count data-from="'+po+'" data-to="'+o+'">'+po+'</span> %</span>';
     let h;
-    if(ph==='info') h=hero({field:'info',meta:'Informationsphase · TYPO3 12 → 14',h1:'Zeit für TYPO3 <span class="av-hl">14.</span>',next:'<strong>Als Nächstes:</strong> Wir besprechen gemeinsam Zeitraum und Umfang. Damit Ihre Website sicher bleibt und Updates günstig bleiben.',action:'<a class="av-btn" href="#roadmap">Termin vereinbaren</a>'});
-    else if(ph==='customer') h=hero({field:'migration',visual:body3d(),meta:'Migrationsphase · TYPO3 12 → 14 · Start 05.10.2026 · Go-live 26.01.2027',h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Sie testen die neue Website bis 19. Januar. Der Leitfaden führt Sie in rund 20 Minuten durch alle wichtigen Seiten.',action:'<a class="av-btn" href="#updates">Zum Testleitfaden</a>'});
-    else if(ph==='live') h=hero({field:'done',visual:body3d(),meta:'Abschluss · TYPO3 12 → 14 · Go-live 26.01.2027',h1:'Live seit <span class="av-hl">26.01.2027.</span>',next:'<strong>Als Nächstes:</strong> Im Abschlussgespräch am 9. Februar schauen wir auf die Ergebnisse und die nächsten Schritte.',action:'<a class="av-btn" href="#vorher-nachher">Ergebnisse ansehen</a>'});
-    else h=hero({field:'migration',visual:body3d(),meta:'Migrationsphase · TYPO3 12 → 14 · Start 05.10.2026 · Go-live 26.01.2027',h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Ab 12. Januar testen Sie die neue Website. Den Testleitfaden bekommen Sie eine Woche vorher.'});
+    if(ph==='info') h=hero({field:'info',facts:[['Phase','Information'],['Version','TYPO3 12 → 14'],['Aufwand','M, mittel'],['Empfohlen bis','Q2 2027']],h1:'Zeit für TYPO3 <span class="av-hl">14.</span>',next:'<strong>Als Nächstes:</strong> Wir besprechen gemeinsam Zeitraum und Umfang. Damit Ihre Website sicher bleibt und Updates günstig bleiben.',action:'<a class="av-btn" href="#roadmap">Termin vereinbaren</a>'});
+    else if(ph==='customer') h=hero({field:'migration',visual:body3d(),facts:[['Phase','Migration'],['Version','TYPO3 12 → 14'],['Start','05.10.2026'],['Go-live','26.01.2027']],h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Sie testen die neue Website bis 19. Januar. Der Leitfaden führt Sie in rund 20 Minuten durch alle wichtigen Seiten.',action:'<a class="av-btn" href="#updates">Zum Testleitfaden</a>'});
+    else if(ph==='live') h=hero({field:'done',visual:body3d(),facts:[['Phase','Abschluss'],['Version','TYPO3 12 → 14'],['Go-live','26.01.2027'],['Abschlussgespräch','09.02.2027']],h1:'Live seit <span class="av-hl">26.01.2027.</span>',next:'<strong>Als Nächstes:</strong> Im Abschlussgespräch am 9. Februar schauen wir auf die Ergebnisse und die nächsten Schritte.',action:'<a class="av-btn" href="#vorher-nachher">Ergebnisse ansehen</a>'});
+    else h=hero({field:'migration',visual:body3d(),facts:[['Phase','Migration'],['Version','TYPO3 12 → 14'],['Start','05.10.2026'],['Go-live','26.01.2027']],h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Ab 12. Januar testen Sie die neue Website. Den Testleitfaden bekommen Sie eine Woche vorher.'});
     let blocks = stepper();
     if(ph==='info'){
       blocks += '<div class="split21">'+whyBox(WHY_TOP,'Was mit TYPO3 14 besser wird',{link:['#backend','Alle Verbesserungen ansehen']})+
@@ -630,8 +637,9 @@ const SCREENS = {
     } else {
       blocks += progressTiles();
       const fl = feedList().slice(0,3);
-      blocks += '<div class="split21">'+whyBox(WHY_TOP,'Warum Ihr TYPO3 besser ist',{link:['#backend','Alle Verbesserungen ansehen']})+
-        '<section class="section" aria-labelledby="feedH"><div class="section__head"><h2 id="feedH">Letzte Updates</h2></div><ul class="feed">'+fl.map(f=>feedItem(f,true)).join('')+'</ul><a class="textlink" href="#updates">Alle Updates</a></section></div>';
+      blocks += '<div class="split21">'+
+        '<section class="section" aria-labelledby="feedH"><div class="section__head"><h2 id="feedH">Letzte Updates</h2></div><ul class="feed">'+fl.map(f=>feedItem(f,true)).join('')+'</ul><a class="textlink" href="#updates">Alle Updates</a></section>'+
+        whyBox(WHY_TOP,'Warum Ihr TYPO3 besser ist',{link:['#backend','Alle Verbesserungen ansehen']})+'</div>';
     }
     return h+blocks;
   },
