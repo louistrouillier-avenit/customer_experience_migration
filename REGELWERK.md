@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.4 |
+| Version | 1.5 |
 | Stand | 01.12.2026 |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
 | Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
@@ -45,7 +45,7 @@ Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue
 
 | Zielort im UI | Themenfeld | Was hinein darf | Grenzen |
 |---|---|---|---|
-| **Übersicht, Hero** | T1 | Gesamtfortschritt in %, ein „Als Nächstes“-Satz, Quick Facts (Phase, Version, Start, Go-live; nicht in der Informationsphase), Kundenlogo, 3D-Hochhaus (Geschosse 1–6 Umsetzung, 7–9 QA & Kundentest, 10 Go-live; berechnet aus den Meilensteinen, nicht frei setzbar; nicht in der Informationsphase) | genau ein Highlight-Wort, höchstens ein Button (nur wenn der Kunde etwas tun muss) |
+| **Übersicht, Hero** | T1 | Gesamtfortschritt in %, ein „Als Nächstes“-Satz, Quick Facts (Phase, Version, Start, Go-live; nicht in der Informationsphase), Kundenlogo, 3D-Hochhaus (Geschosse 1–6 Umsetzung, 7–9 QA & Kundentest, 10 Go-live; berechnet aus den Meilensteinen, nicht frei setzbar; nicht in der Informationsphase); im Prototyp alternativ als Test-Motiv Brücke von Ufer A (TYPO3 12) zu Ufer B (TYPO3 14) mit derselben Logik (10 Segmente) | genau ein Highlight-Wort, höchstens ein Button (nur wenn der Kunde etwas tun muss) |
 | **Übersicht, Stepper** | T1 | 7 Stufen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss) mit Status, Info-Tooltip und Verweis „Roadmap ansehen“; in der Informationsphase ausgeblendet | Status berechnet sich aus den Meilensteinen, keine eigenen Stufen ohne Spezifikationsänderung |
 | **Übersicht, Fortschritt je Bereich** | T1 | Backend, Frontend, QA in % mit „x von y Meilensteinen erreicht“ | Werte nur aus Meilensteinen berechnet, nie frei gesetzt; Stand-Datum pflegen |
 | **Übersicht, Letzte Updates** | T1–T6 | Feed-Einträge (Text, Text mit Bild, Meilenstein, „Sie sind dran“) | höchstens 3 auf der Übersicht, max. 280 Zeichen pro Eintrag |
@@ -171,6 +171,7 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 1.5 | 01.12.2026 | UI-Zielorte: alternatives 3D-Motiv „Brücke“ als Test im Prototyp; Kamera statt Szene schwenkt mit dem Zeiger |
 | 1.4 | 01.12.2026 | Regel 5.6: Ausnahme für die 3D-Illustration im Hero (Licht, Schattenwurf, realistische Materialien), freigegeben durch UX-Design; UI-Komponenten bleiben flach |
 | 1.3 | 01.12.2026 | UI-Zielorte nachgezogen: 3D-Hochhaus im Hero (ersetzt den Schichtkörper) |
 | 1.2 | 01.12.2026 | UI-Zielorte nachgezogen: In der Informationsphase entfallen Quick Facts im Hero und der Stepper samt Roadmap-Verweis; Kürzel „Vorschau“ in der Seitenleiste entfernt |

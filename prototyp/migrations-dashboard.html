@@ -527,6 +527,11 @@ html.anim .hero__field.rv{transform:none}
       <label><input type="radio" name="phase" id="ph-customer" value="customer"> Wartet auf Kundentest</label>
       <label><input type="radio" name="phase" id="ph-live" value="live"> Live und Abschluss</label>
     </fieldset>
+    <fieldset>
+      <legend>3D-Motiv</legend>
+      <label><input type="radio" name="motif" id="mo-tower" value="tower" checked> Hochhaus</label>
+      <label><input type="radio" name="motif" id="mo-bridge" value="bridge"> Brücke (Test)</label>
+    </fieldset>
     <button class="av-btn" id="simBtn" type="button">Nächsten Meilenstein erreichen</button>
   </div>
 </details>
@@ -662,7 +667,7 @@ const Tower=(function(){
   const ZONES=[['impl',6],['qa',3],['go',1]];
   const FH=1;
   let R=null,scene,cam,world,bld,crane,jib,hook,host=null,ro=null,io=null,raf=0,visible=true;
-  let anims=[],prev={},tilt={x:0,y:0,tx:0,ty:0},t0=performance.now(),topY=0,craneOn=false,lastW=0,lastH=0;
+  let anims=[],prev={},tilt={x:0,y:0,tx:0,ty:0},t0=performance.now(),topY=0,craneOn=false,lastW=0,lastH=0,motif='tower';
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let okC=null; function ok(){ if(okC===null){ try{ okC=!!window.THREE && !!document.createElement('canvas').getContext('webgl'); }catch(e){ okC=false; } } return okC; }
   const std=(c,o)=>{ const m=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0,transparent:true,opacity:1},o||{})); m.color.convertSRGBToLinear(); return m; }; /* DS-Farben exakt wiedergeben */
@@ -725,6 +730,46 @@ const Tower=(function(){
     return g;
   }
 
+
+  /* Motiv Brücke: Ufer A (TYPO3 12) → Ufer B (TYPO3 14), 10 Segmente wie die Geschosse.
+     Fertig = Fahrbahn mit Belag und Geländer, in Arbeit = Teal-Träger mit Vorbauwagen, geplant = gestrichelt. Schrägseile vom Pylon zu den fertigen Segmenten. */
+  const SEG=1.2, X0=-6, DECK=3;
+  function segSolid(){ const g=new THREE.Group(), conc=std(C.concrete), steel=std(0xDADADA,{roughness:.45,metalness:.4});
+    g.add(mesh(new THREE.BoxGeometry(SEG-.03,.26,2.2),conc));
+    g.add(mesh(new THREE.BoxGeometry(SEG-.03,.34,1.2),conc,0,-.3,0));
+    g.add(mesh(new THREE.BoxGeometry(SEG-.03,.03,1.5),std(0x3a3f47,{roughness:.9}),0,.145,0));
+    [-1.04,1.04].forEach(z=>{ g.add(mesh(new THREE.BoxGeometry(SEG-.03,.04,.05),steel,0,.42,z)); [-.4,0,.4].forEach(x=>g.add(mesh(new THREE.BoxGeometry(.04,.3,.04),steel,x,.28,z))); });
+    return g; }
+  function segFrame(){ const g=new THREE.Group(), teal=std(C.teal,{roughness:.6});
+    [-.6,.6].forEach(z=>g.add(mesh(new THREE.BoxGeometry(SEG,.22,.14),teal,0,-.1,z)));
+    [-.45,0,.45].forEach(x=>g.add(mesh(new THREE.BoxGeometry(.1,.12,1.4),teal,x,-.02,0)));
+    const t=.06; [[-.5,-1],[-.5,1],[.5,-1],[.5,1]].forEach(([x,z])=>g.add(beam([x+.1,0,z],[x+.1,1.1,z],t,teal)));
+    g.add(beam([-.4,1.1,-1],[.6,1.1,-1],t,teal)); g.add(beam([-.4,1.1,1],[.6,1.1,1],t,teal)); g.add(beam([.6,1.1,-1],[.6,1.1,1],t,teal));
+    return g; }
+  function segGhost(){ const g=new THREE.Group(); g.add(dashed(new THREE.BoxGeometry(SEG,.3,2.2),.38)); return g; }
+  function buildBridge(st,intro){
+    const fl=plan(st).map(f=>({...f,type:f.type==='crown'?'solid':f.type==='crownGhost'?'ghost':f.type}));
+    const conc=std(C.concrete);
+    [-1,1].forEach(sd=>{ bld.add(mesh(new THREE.BoxGeometry(3.6,DECK,3.6),conc,sd*(6+1.8),DECK/2-.13,0)); bld.add(mesh(new THREE.BoxGeometry(3.6,.03,1.5),std(0x3a3f47,{roughness:.9}),sd*(6+1.8),DECK-.11,0)); });
+    const water=new THREE.Mesh(new THREE.PlaneGeometry(12,3.6),std(0xAFDBFF,{roughness:.25,metalness:.1})); water.rotation.x=-Math.PI/2; water.position.y=.02; water.receiveShadow=true; bld.add(water);
+    [-3,3].forEach(x=>bld.add(mesh(new THREE.BoxGeometry(.5,DECK-.45,.9),conc,x,(DECK-.45)/2,0)));
+    const doneN=fl.filter(f=>f.type==='solid').length, pylonUp=doneN>=3;
+    if(pylonUp){ [-1.2,1.2].forEach(z=>bld.add(beam([0,DECK-.4,z],[0,DECK+5.2,z*.25],.22,conc))); bld.add(mesh(new THREE.BoxGeometry(.3,.3,.9),conc,0,DECK+5.2,0)); }
+    else bld.add(dashed(new THREE.BoxGeometry(.3,5.6,2.4),.3)).position.set(0,DECK+2.4,0);
+    let k=0; const cables=[];
+    fl.forEach((f,i)=>{
+      const o=f.type==='solid'?segSolid():f.type==='frame'?segFrame():segGhost(); const x=X0+SEG*(i+.5);
+      o.position.set(x,DECK,0); bld.add(o);
+      if(f.type==='solid'&&pylonUp&&Math.abs(x)>.7){ [-1.04,1.04].forEach(z=>cables.push([0,DECK+5.1,z*.25],[x,DECK+.3,z])); }
+      const changed=prev['b'+f.id]!==f.type, solid=f.type!=='ghost';
+      if(!reduce.matches&&(intro||(changed&&solid))){ anims.push({o,y0:DECK+(solid?3:0),y1:DECK,delay:(intro?300:0)+k*(solid?110:50),dur:solid?650:400}); setOpacity(o,0); o.position.y=DECK+(solid?3:0); k++; }
+      prev['b'+f.id]=f.type;
+    });
+    if(cables.length) bld.add(seg(cables,0x555555,.9));
+    if(fl[fl.length-1].type==='solid'){ bld.add(mesh(new THREE.CylinderGeometry(.03,.04,1.4,8),std(C.g700,{metalness:.6,roughness:.35}),7.6,DECK+.6,1.2)); bld.add(mesh(new THREE.PlaneGeometry(.6,.36),std(C.teal,{side:THREE.DoubleSide}),7.92,DECK+1.1,1.2)); }
+    topY=DECK+5.6; craneOn=false;
+  }
+
   function plan(st){
     const out=[]; let y=0;
     ZONES.forEach(([k,n])=>{
@@ -739,6 +784,7 @@ const Tower=(function(){
   function build(st,intro){
     if(bld){ world.remove(bld); disposeTree(bld); } if(crane){ world.remove(crane); disposeTree(crane); crane=null; }
     bld=new THREE.Group(); world.add(bld); anims=[];
+    if(motif==='bridge'){ buildBridge(st,intro); t0=performance.now(); fit(); kick(); return; }
     const fl=plan(st); let k=0, buildTop=0;
     fl.forEach((f,fi)=>{
       const o=f.type==='solid'?solidFloor():f.type==='frame'?frameFloor():f.type==='ghost'?ghostFloor():crownFloor(f.type==='crown');
@@ -762,17 +808,18 @@ const Tower=(function(){
   function fit(){
     if(!host||!R) return; const w=host.clientWidth||1, h=host.clientHeight||1;
     if(w!==lastW||h!==lastH){ R.setSize(w,h,false); lastW=w; lastH=h; }
-    const asp=w/h, hh=Math.max(7.6,(topY+3)/2*1.02), hw=hh*asp, s=Math.max(hw,7.2)/hw;
+    const asp=w/h, hh=motif==='bridge'?Math.max(4.8,10.6/asp):Math.max(7.6,(topY+3)/2*1.02), hw=hh*asp, s=Math.max(hw,motif==='bridge'?10.6:7.2)/hw;
     cam.left=-hw*s; cam.right=hw*s; cam.top=hh*s; cam.bottom=-hh*s; cam.updateProjectionMatrix();
-    cam.position.set(30,24+tilt.y*-6,30); cam.lookAt(0,topY/2+.6,0);
+    placeCam();
   }
+  /* Nur die Kamera schwenkt mit dem Zeiger; Szene und Sonne bleiben fest, Schatten wandern also nicht */
+  function placeCam(){ const a=Math.PI/4-tilt.x*.5, r=42.43; cam.position.set(r*Math.sin(a),24-tilt.y*6,r*Math.cos(a)); cam.lookAt(0,motif==='bridge'?3:topY/2+.6,0); }
   function frame(now){
     raf=0; if(!R||!visible) return;
     let busy=false;
     anims.forEach(a=>{ const t=Math.min(1,Math.max(0,(now-t0-a.delay)/a.dur)); const e=1-Math.pow(1-t,3); a.o.position.y=a.y0+(a.y1-a.y0)*e; setOpacity(a.o,t>0?Math.min(1,t*1.6):0); if(t<1) busy=true; });
     tilt.x+=(tilt.tx-tilt.x)*.08; tilt.y+=(tilt.ty-tilt.y)*.08; if(Math.abs(tilt.tx-tilt.x)>.001||Math.abs(tilt.ty-tilt.y)>.001) busy=true;
-    world.rotation.y=tilt.x*.5;
-    cam.position.set(30,24+tilt.y*-6,30); cam.lookAt(0,topY/2+.6,0);
+    placeCam();
     if(craneOn&&jib){ const sw=reduce.matches?0:Math.sin(now/2600); jib.rotation.y=.25+sw*.35; const d=hook.userData.drop||2, bob=reduce.matches?0:Math.sin(now/1300)*.25;
       hook.position.y=-(d+bob); const pos=hook.userData.line.geometry.attributes.position; pos.setY(1,-(d+bob)); pos.needsUpdate=true; if(!reduce.matches) busy=true; }
     R.render(scene,cam);
@@ -802,7 +849,8 @@ const Tower=(function(){
     build(st,intro); return true;
   }
   function setTilt(px,py){ tilt.tx=px; tilt.ty=py; kick(); }
-  return {ok,mount,setTilt};
+  function setMotif(m){ motif=m; prev={}; }
+  return {ok,mount,setTilt,setMotif};
 })();
 
 function body3d(){
@@ -1085,7 +1133,7 @@ function render(opts){
   closeMenu();
   wire();
   animate();
-  const tw=document.getElementById('tower'); if(tw) Tower.mount(tw,{impl:implPct(S.pct)/100, qa:S.pct.qa/100, go:MS.find(m=>m.id==='m10').done?1:0}, !opts.keepFocus);
+  const tw=document.getElementById('tower'); if(tw) Tower.mount(tw,{impl:implPct(S.pct)/100, qa:S.pct.qa/100, go:MS.find(m=>m.id==='m10').done?1:0}, !opts.keepFocus||!!opts.intro3d);
   if(!opts.keepFocus){ reveal(main); playIntro(main); }
 }
 
@@ -1272,6 +1320,11 @@ function setMilestone(m,done){
   if(done){ const area={be:'Backend',fe:'Frontend'}[m.area]||'Projekt'; S.extraFeed.push({id:'x'+m.id,ms:m.id,date:'Gerade eben',area,who:{be:'Backend-Entwicklung',fe:'Frontend-Entwicklung'}[m.area]||'Projektleitung',text:m.cust,milestone:true,isNew:true}); }
   S.pct=pctFromMilestones();
 }
+document.querySelectorAll('input[name="motif"]').forEach(r=>r.addEventListener('change',()=>{
+  if(typeof Tower!=='undefined'&&Tower.ok()) Tower.setMotif(r.value);
+  if(currentRoute()!=='uebersicht') location.hash='uebersicht';
+  render({keepFocus:true,intro3d:true}); say('3D-Motiv: '+r.parentElement.textContent.trim());
+}));
 document.querySelectorAll('input[name="phase"]').forEach(r=>r.addEventListener('change',()=>{
   S.phase=r.value; applyPreset(r.value); S.pct=pctFromMilestones(); S.extraFeed=[]; prev.overall=null; prev.pct=null;
   render({keepFocus:true}); say('Ansicht: '+r.parentElement.textContent.trim());
