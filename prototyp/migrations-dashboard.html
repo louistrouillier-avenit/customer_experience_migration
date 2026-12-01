@@ -392,6 +392,14 @@ dialog.lb::backdrop{background:rgb(0 0 0 / 82%)}
 /* ---------- Skeleton / Zustände ---------- */
 .empty-note{font-size:var(--av-text-sm);color:var(--av-muted)}
 
+/* ---------- Einblenden: gestaffelt beim Laden und beim Scrollen in den Viewport ---------- */
+html.anim .rv{opacity:0;transform:translate3d(0,16px,0)}
+html.anim .rv.in{opacity:1;transform:none;transition:opacity 500ms var(--av-ease-out),transform 500ms var(--av-ease-out);transition-delay:var(--d,0ms)}
+html.anim .hero__field.rv{transform:none}
+@keyframes tipIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.tip{animation:tipIn var(--av-dur-fast) var(--av-ease-out)}
+.av-btn,.av-arrow,.chip,.nav a,.thumb,.shot-btn,.info{transition:background-color var(--av-dur-base) var(--av-ease-out),color var(--av-dur-base) var(--av-ease-out),border-color var(--av-dur-base) var(--av-ease-out)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
@@ -801,6 +809,28 @@ function render(opts){
   closeMenu();
   wire();
   animate();
+  if(!opts.keepFocus) reveal(main);
+}
+
+/* ---------- Gestaffeltes Einblenden ---------- */
+const RV_SEL=['.hero__field','.hero__content > *','.step','.section__head','.page-head > *','.band > .tile','.band-meta','.feed > li','.why > h2','.why__list > li','.why__group > h3','.why > .textlink','.features > .feature','.offers > .offer','.compare > figure','.band-2 > *','.reco > *','.legend','.roadmap-wrap','.notice','.page > .audit','.filters','.split21 > .section > .textlink'].join(',');
+let rvObserver=null;
+function reveal(root){
+  if(rvObserver){ rvObserver.disconnect(); rvObserver=null; }
+  if(reduce.matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('anim');
+  const els=[...root.querySelectorAll(RV_SEL)];
+  const groups=new Map();
+  els.forEach(el=>{ const g=el.parentElement; const i=groups.get(g)||0; groups.set(g,i+1); el.classList.add('rv'); el.style.setProperty('--d',Math.min(i,6)*60+'ms'); });
+  const done=el=>{ el.classList.remove('rv','in'); el.style.removeProperty('--d'); };
+  rvObserver=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(!en.isIntersecting) return; const el=en.target; rvObserver.unobserve(el);
+      requestAnimationFrame(()=>el.classList.add('in'));
+      el.addEventListener('transitionend',function h(ev){ if(ev.target===el&&ev.propertyName==='transform'){ el.removeEventListener('transitionend',h); done(el); } });
+      setTimeout(()=>done(el),1400);
+    });
+  },{rootMargin:'0px 0px -6% 0px',threshold:0.08});
+  els.forEach(el=>rvObserver.observe(el));
 }
 
 /* ---------- Gemeinsames Schicksal: Hero-Prozent, Kacheln, Stepper, 3D gleichzeitig ---------- */
