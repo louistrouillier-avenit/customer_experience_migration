@@ -1,0 +1,156 @@
+# Regelwerk Migrations-Dashboard
+
+| | |
+|---|---|
+| Version | 1.0 |
+| Stand | 01.12.2026 |
+| Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
+| Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
+| Pflege-Anleitung für das Team | `prototyp/pflege-anleitung.html` |
+
+**Grundsatz:** Das Dashboard ist eine vereinfachte Fortschrittsanzeige für Kundinnen und Kunden einer TYPO3-Migration. Es zeigt nur, was diese Frage beantwortet: *Wo steht meine Migration, was wird besser und was kommt als Nächstes?* Alles andere gehört nicht hinein.
+
+**Vorrang:** Regelwerk vor Chat-Anweisung. Widerspricht eine Anweisung dem Regelwerk, setzt Claude sie nicht um, nennt die verletzte Regel und schlägt eine regelkonforme Alternative vor. Das Regelwerk selbst ändert sich nur auf ausdrückliche Anweisung von avenit (Design, UX oder Projektleitung), siehe Abschnitt 8.
+
+---
+
+## 1. Zielgruppe und Ton
+
+- **Leser:** Redaktion (Was ändert sich in meiner Arbeit? Wann muss ich testen?) und Entscheider (Warum, was bringt es messbar, was ist der nächste Schritt?).
+- **Ansprache:** „Sie“, sachlich, kurz, positiv. Satzschreibung, keine Versalien.
+- **Nutzen vor Technik:** Technische Begriffe nur mit Übersetzung in den Nutzen („jQuery entfernt“ → „weniger Ballast, Seiten laden schneller“).
+- **Keine Angst-Kommunikation**, keine Superlative ohne Messwert, keine Schuldzuweisungen.
+
+---
+
+## 2. Erlaubte Themenfelder (Whitelist)
+
+Nur Inhalte aus diesen Feldern dürfen ins Dashboard. Die Beispiele stammen aus dem Briefing und den bisherigen Migrationen.
+
+| # | Themenfeld | Beispiele |
+|---|---|---|
+| T1 | **Fortschritt und Ablauf** | Meilensteine M1–M10, Phasen und Stufen, Termine (Start, Kundentest, Go-live, Abschlussgespräch), der nächste Schritt, der Ansprechpartner (Projektleitung) |
+| T2 | **TYPO3-Backend und Redaktion** | aufgeräumte Eingabemasken (z. B. CeramTec „(Textbox) Media“: nur noch ein Bildfeld, wirkungslose Felder entfernt), bessere Backend-Vorschau, Backend-Branding (Login, Farben, Favicon), neue Modulnamen, Context Panel, Seiten-Assistent, Seitenbaum mit Drag & Drop, Übersetzungs-Assistent und DeepL, Workspaces (nur als Folgemaßnahme) |
+| T3 | **Frontend und Performance** | Ladezeiten, Lighthouse/PageSpeed-Scores (Performance, Accessibility, Best Practices, SEO), Core Web Vitals (LCP, CLS, INP), jQuery entfernt, Bibliotheken erneuert (Choices.js, Swiper), Layout Shifts, Schriften, Bildformate |
+| T4 | **Technik und Qualität** | TYPO3-, PHP- und MariaDB-Version, entfernte Erweiterungen und Altlasten, automatische Tests, Code-Qualität, „kleinere Fehler direkt mitbehoben“ (ohne Fehlerliste) |
+| T5 | **TYPO3-Lebenszyklen** | LTS-Versionen, reguläre Wartung, Priority Bugfixes, ELTS, Partner-ELTS, Roadmap-Termine (immer mit Quelle und Abrufdatum) |
+| T6 | **Marketing: Sichtbarkeit** | SEO-Kennwerte, GEO (Sichtbarkeit in ChatGPT, Perplexity, Gemini), Keywords und Rankings, Sichtbarkeitsindex, Ergebnisse und Maßnahmen aus SEO/GEO-Audits, umgesetzte Punkte früherer Audits |
+| T7 | **Ergebnis und Kundenstimme** | Vorher/Nachher (Kennzahlen, Screenshots), Success Story (nur mit Freigabe), Folgemaßnahmen und Audit-Empfehlung |
+
+---
+
+## 3. UI-Zielorte
+
+Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue Komponente, geänderte Grenze), zieht Claude diesen Abschnitt im selben Arbeitsschritt nach.
+
+| Zielort im UI | Themenfeld | Was hinein darf | Grenzen |
+|---|---|---|---|
+| **Übersicht, Hero** | T1 | Gesamtfortschritt in %, ein „Als Nächstes“-Satz, Quick Facts (Phase, Version, Start, Go-live), Kundenlogo | genau ein Highlight-Wort, höchstens ein Button (nur wenn der Kunde etwas tun muss) |
+| **Übersicht, Stepper** | T1 | 7 Stufen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss) mit Status und Info-Tooltip | Status berechnet sich aus den Meilensteinen, keine eigenen Stufen ohne Spezifikationsänderung |
+| **Übersicht, Fortschritt je Bereich** | T1 | Backend, Frontend, QA in % mit „x von y Meilensteinen erreicht“ | Werte nur aus Meilensteinen berechnet, nie frei gesetzt; Stand-Datum pflegen |
+| **Übersicht, Letzte Updates** | T1–T6 | Feed-Einträge (Text, Text mit Bild, Meilenstein, „Sie sind dran“) | höchstens 3 auf der Übersicht, max. 280 Zeichen pro Eintrag |
+| **Übersicht, Was Ihr TYPO3 besser macht** | T2–T4 | projektspezifische Verbesserungen (avenit-Mehrwert) | höchstens 3 auf der Übersicht, ohne Tags |
+| **Roadmap & Phasen** | T5, T1 | Versionsbalken (aktuelle, Zwischen-, Zielversion), Hinweistext zur Lage, Aufwand S/M/L mit Begründung, Empfehlung der Projektleitung | höchstens 3 Versionen, ELTS nie in Rot, keine Euro-Beträge |
+| **Updates** | T1–T6 | vollständiger Feed mit Filter (Backend, Frontend, Projekt) | nur freigegebene Einträge |
+| **Backend & Redaktion** | T2, T4 | Verbesserungen Backend, Kacheln „Neu in TYPO3 x“ mit Relevanz („für Sie aktiv“ / „können wir aktivieren“) | nur Neuerungen mit Relevanz A oder B, C nur als Folgemaßnahme |
+| **Frontend & Performance, Messbar schneller** | T3 | große Zahlenwerte als Ringe (Score vorher → nachher, Delta) mit Messbasis-Zeile | nur verbesserte Werte, Messbasis Pflicht |
+| **Frontend & Performance, Verbesserungen** | T3, T4 | Verbesserungen Frontend und Technik | gruppiert nach Bereich |
+| **SEO / GEO** | T6 | Kennwerte, Audit-Ergebnis, umgesetzte Maßnahmen | ausgeblendet, bis Inhalte freigegeben sind |
+| **Vorher / Nachher** | T3, T2, T7 | Kennzahlen-Band, Bildvergleich, Success Story, Audit-Teaser | nur nach Go-live, Bilder symmetrisch nebeneinander |
+| **Nächste Schritte** | T7, T6 | Audit-Teaser und höchstens 3 Folgemaßnahmen | sortiert nach Nutzen für den Kunden |
+| **Kontakt-Modal** | T1 | Name, Rolle und E-Mail der Projektleitung | aus Jira (verantwortliche Person des Epics) oder manuell gesetzt |
+
+---
+
+## 4. Ausschlüsse (nie darstellen)
+
+1. **Fachfremdes:** alles außerhalb von T1–T7, z. B. allgemeine News, andere Produkte oder Projekte, Hosting- oder Vertragsthemen ohne Bezug zur Migration, Wettbewerber.
+2. **Geld und Aufwand:** Preise, Euro-Beträge, Stundensätze, gebuchte oder geschätzte Stunden, Angebots- und Schätzungsdaten.
+3. **Interna:** Bug-Tickets und Fehlerlisten, Jira-Keys im Kundentext, interne Kommentare, Urlaubs- und Ressourcenplanung, Namen von Mitarbeitenden außer dem Ansprechpartner (sonst Rolle statt Name).
+4. **Sicherheit:** Zugangsdaten, Staging- oder Server-URLs, Server-Details (Testzugang nur über die Projektleitung).
+5. **Verschlechterungen und Stillstand:** schlechtere oder unveränderte Messwerte (bleiben intern; unverändertes SEO darf als Argument für ein Audit dienen, ohne den Wert zu zeigen).
+6. **Unbelegtes:** Superlative ohne Messwert, Annahmen als Tatsachen, rechtliche Zusagen oder SLAs.
+7. **Personenbezogenes:** Zitate oder Fotos von Kundenpersonen ohne Freigabe.
+
+---
+
+## 5. Inhaltsregeln
+
+1. **Nur Verbesserungen:** Eine Kennzahl erscheint nur, wenn sie sich in die gewünschte Richtung verbessert hat und die Schwelle erreicht (3 Punkte bei Scores, 5 % bei Zeiten).
+2. **Messbasis Pflicht:** Tool, Seite, Gerät, Datum, Umgebung (Live oder Migrationsumgebung). Vorher und nachher nur unter gleichen Bedingungen vergleichen.
+3. **Bilder:** Alt-Text Pflicht, Bildunterschrift mit Nutzen. Backend-Screenshots auf Weiß mit Hairline. Bilder nur mit direktem Bezug zum Zielort.
+4. **Mengen:** höchstens 4 Blöcke unter dem Hero, höchstens 3 Einträge pro Liste auf der Übersicht, danach Verweis „Alle …“.
+5. **Ausblenden statt leer:** Bereiche ohne freigegebene Inhalte erscheinen nicht.
+6. **Designsystem:** nur avenit-DS-Farben und -Komponenten, keine Schatten, Radius 0, Pille oder Kreis, ein Highlight-Wort pro Screen, Teal nur für „aktuell / verbessert“.
+7. **Freigabe:** Was der Kunde sieht, durchläuft „Entwurf → Review → freigegeben“. Claude legt neue Inhalte als Entwurf an und kennzeichnet, was freigegeben werden muss.
+
+---
+
+## 6. Einspeisen: Eingänge und Einordnung
+
+Entwicklung, Projektleitung, Marketing, Design und UX liefern Daten, Texte, Bilder, Dokumente oder Links. Claude ordnet jeden Eingang nach Bedeutung ein.
+
+| Eingang | Ziel im UI | Pflichtangaben (sonst Rückfrage) |
+|---|---|---|
+| „M5 erreicht“ oder „Frontend modernisiert ist fertig“ | Meilenstein mit Datum → Fortschritt, Stepper, Feed-Eintrag mit Kundentext | Meilenstein-ID oder eindeutige Beschreibung, Datum |
+| Freitext-Update („Slider laufen ohne jQuery“) | Feed-Eintrag, ggf. Verbesserung in „Was Ihr TYPO3 besser macht“ | Bereich, Rolle, Datum |
+| PageSpeed- oder Lighthouse-Screenshot | „Messbar schneller“ (Ringe), Vorher/Nachher-Kennzahlen | Seite, Gerät, Datum, Umgebung, Zuordnung vorher/nachher |
+| Backend-Screenshots vorher/nachher | Bildvergleich (Vorher/Nachher) und Verbesserung unter Backend & Redaktion | Inhaltselement, Alt-Text, Nutzen in einem Satz |
+| Dokument (PDF, Word, Tabelle) | nur die relevanten Fakten an den passenden Zielort, Rest verwerfen | Quelle |
+| Confluence-Link (inkl. Bilder), z. B. „TYPO3 14 – Neuerungen im Backend“ | Kacheln „Neu in TYPO3 x“ mit Relevanz A/B/C, passende Bilder | Relevanz für diesen Kunden |
+| Jira-Link (Epic oder Story) | Meilensteine, Termine, Ansprechpartner; keine Ticketinhalte | Zuordnung Story → Meilenstein |
+| Neue TYPO3-Zyklusdaten (neue LTS, geänderte ELTS-Termine) | Roadmap-Daten und Hinweistext | Quelle (typo3.com Roadmap) und Abrufdatum |
+| SEO/GEO-Daten (Audit, Sistrix, Keywords, KI-Sichtbarkeit) | SEO/GEO-Bereich, Audit-Teaser, Folgemaßnahmen | Tool, Datum, Vergleichszeitraum |
+| Kundenzitat oder Feedback | Success Story | schriftliche Freigabe des Kunden |
+| Neuer Ansprechpartner | Kontakt-Modal | Name, Rolle, E-Mail |
+
+**Gewichtung nach Bedeutung**, wenn Plätze knapp sind (Übersicht, je 3):
+
+1. Was der Kunde jetzt tun muss („Sie sind dran“).
+2. Erreichte Meilensteine.
+3. Messbare Verbesserungen (Zahl vor Adjektiv).
+4. Spürbare Verbesserungen für die Redaktion.
+5. Technische Verbesserungen.
+6. Allgemeine TYPO3-Neuerungen.
+
+Neueres und Wichtigeres verdrängt Älteres von der Übersicht auf die Unterseite.
+
+---
+
+## 7. Prüfablauf vor jeder Änderung
+
+Claude prüft jede Änderungsanfrage aus dem Chat in dieser Reihenfolge, **bevor** etwas geändert wird:
+
+1. **Themenfeld:** Gehört der Inhalt zu T1–T7? Wenn nein, wird er abgelehnt.
+2. **Ausschlüsse:** Verstößt er gegen Abschnitt 4? Wenn ja, wird er abgelehnt oder bereinigt (z. B. Jira-Key entfernen, Stunden weglassen).
+3. **Zielort:** An welchen Zielort aus Abschnitt 3 gehört er? Ohne passenden Zielort gibt es keine Änderung, sondern einen Vorschlag an Design/UX.
+4. **Inhaltsregeln:** Abschnitt 5 einhalten (nur Verbesserungen, Messbasis, Alt-Text, Mengen, DS).
+5. **Vollständigkeit:** Fehlen Pflichtangaben aus Abschnitt 6, stellt Claude eine gezielte Rückfrage, statt zu raten.
+6. **Konflikte:** Mengengrenzen, Doppelungen, Widersprüche zu bestehenden Inhalten prüfen; nach Abschnitt 6 gewichten.
+7. **Umsetzen:** als Entwurf, mit Kennzeichnung, was freigegeben werden muss.
+8. **Prüfprotokoll** in der Antwort ausgeben:
+
+```
+Prüfprotokoll
+Eingang: PageSpeed-Screenshot Lithofin, Startseite, mobil
+Themenfeld: T3 Frontend und Performance
+Ausschlüsse: keine; Accessibility 76 → 76 und SEO 69 → 69 unverändert, nicht gezeigt (Regel 4.5)
+Zielort: Frontend & Performance, „Messbar schneller“
+Regeln: Messbasis vollständig, nur Verbesserungen (Performance +36, Best Practices +4)
+Rückfragen: keine
+Status: Entwurf, Freigabe durch PL/FE nötig
+```
+
+**Ablehnen** mit Begründung und Alternative, z. B.: „Die Stundenaufstellung kann ich nicht ins Dashboard übernehmen (Regel 4.2). Möglich ist ein Feed-Eintrag zum erreichten Meilenstein M3.“
+
+---
+
+## 8. Pflege dieses Regelwerks
+
+- Änderungen nur auf ausdrückliche Anweisung von avenit (Design, UX oder Projektleitung).
+- Neue Themenfelder oder Zielorte werden zuerst in der Spezifikation beschrieben, dann hier ergänzt.
+- Jede Änderung bekommt einen Eintrag im Changelog.
+
+| Version | Datum | Änderung |
+|---|---|---|
+| 1.0 | 01.12.2026 | Erste Fassung: Themenfelder, UI-Zielorte aus dem Prototyp, Ausschlüsse, Inhaltsregeln, Einordnung von Eingängen, Prüfablauf mit Prüfprotokoll |

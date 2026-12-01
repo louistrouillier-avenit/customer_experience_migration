@@ -232,8 +232,8 @@ button{font:inherit;color:inherit}
 .step__status{font-size:var(--av-text-meta);color:var(--av-muted);font-weight:500;line-height:1.4}
 .step{position:relative}
 .stepper__list{display:contents}
-/* Verweis als letzte Spalte des Steppers: gleiche Spur oben, Link rechts oben */
-.step-link{grid-column:auto / -1;border-top:.25rem solid var(--av-grey-300);padding-top:var(--av-space-3);display:flex;justify-content:flex-end;align-items:flex-start;min-width:0}
+/* Verweis als letzte Spalte des Steppers: gleiche Spur oben, Link links oben wie die Stufen-Überschriften */
+.step-link{grid-column:auto / -1;border-top:.25rem solid var(--av-grey-300);padding-top:var(--av-space-3);display:flex;justify-content:flex-start;align-items:flex-start;min-width:0}
 .step-link .arrow-link{white-space:nowrap}
 .stepper.prep .step-link .arrow-link{opacity:0}
 .stepper.play .step-link .arrow-link{animation:fadeUp 400ms var(--av-ease-out) both;animation-delay:var(--ld,1200ms)}

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.1 (Grundlage für die Befüllung im KI-Coworking; Prototyp der Kundenansicht: `prototyp/migrations-dashboard.html`) |
+| Version | 1.2 (Prototyp der Kundenansicht: `prototyp/migrations-dashboard.html`; Pflege per Claude nach `REGELWERK.md`) |
 | Stand | 01.12.2026 |
 | Status | Stabile Grundlage für das KI-Coworking. Komponenten, Datenmodell und Erweiterungspunkte sind verbindlich; offene Fragen siehe Abschnitt 17 |
 | Auftraggeber | Louis (Design, avenit AG) |
@@ -17,6 +17,7 @@
 | 0.1 | 01.12.2026 | Erster Entwurf: Ziele, Phasen, Informationsarchitektur, Komponenten, Design-Tokens aus dem avenit Design System, Datenmodell, Beispielinhalte |
 | 0.2 | 01.12.2026 | LTS-/ELTS-Daten TYPO3 10 bis 14 aus der offiziellen TYPO3-Roadmap eingetragen |
 | 1.0 | 01.12.2026 | Neuer Abschnitt 6 „Gestaltungsprinzipien“ (Minimalismus, Gestaltgesetze), Komponenten und Navigation vereinfacht (Abschnitt 6.6), Wireframes und Layout-Skizzen entfernt (visuelle Gestaltung folgt im Designpart) |
+| 1.2 | 01.12.2026 | Interne Ansicht entfällt: Das Dashboard ist eine reine Kunden-Oberfläche (eigenes Hosting, Claude-Link oder Embed). Gepflegt wird es per Chat mit Claude nach dem verbindlichen `REGELWERK.md` (Prüfablauf mit Prüfprotokoll vor jeder Änderung); Anleitung und Prompt-Vorlagen in `prototyp/pflege-anleitung.html`. Neuer Bereich „Messbar schneller“ (K-20, große Zahlenwerte als Ringe) in S-06 |
 | 1.1 | 01.12.2026 | Neuer Abschnitt 3.3 „Meilensteine der Migrationsphase“ (abgeleitet aus der realen Projektstruktur HAE-260), Stufen „Backend“ und „Frontend“ zur Stufe „Umsetzung“ zusammengefasst (laufen parallel), Fortschritt wird aus erreichten Meilensteinen berechnet (Abschnitt 10), neuer interner Screen I-05 „Meilensteine pflegen“, Ansprache der Kundenansicht auf „Sie“ festgelegt (offene Frage 17.6 entschieden), neue Regel M-12 „Querverweise“ |
 
 **Legende:** „**zu verifizieren**“ markiert Werte oder Annahmen, die nicht sicher belegt sind. „**Ableitung**“ markiert Werte, die nicht im Designsystem stehen, sondern daraus für den Dashboard-Kontext abgeleitet wurden und mit Design abzustimmen sind.
@@ -139,7 +140,11 @@ Optional nach dem Livegang (Abschlussphase): **M11 „Nacharbeiten abgeschlossen
 
 ## 4. Informationsarchitektur und Screens
 
-### 4.1 Zwei Ansichten, ein Datenbestand
+### 4.1 Eine Kunden-Oberfläche, Pflege per Claude (ab Version 1.2)
+
+Die gesamte Oberfläche ist Frontend für den Kunden (eigenes Hosting, Claude-Link oder Embed). Es gibt **keine interne Ansicht** im Dashboard. avenit pflegt Inhalte im Chat mit Claude; Claude prüft jede Änderung zuerst gegen `REGELWERK.md` (Themenfelder, Ausschlüsse, UI-Zielorte, Inhaltsregeln) und gibt ein Prüfprotokoll aus. Vorlagen für alle Eingänge (Meilenstein, Update, PageSpeed-Messung, Screenshots, Confluence, Dokumente, TYPO3-Zyklen, SEO/GEO, Jira, Ansprechpartner, Zitate) stehen in `prototyp/pflege-anleitung.html`. Die internen Screens I-01 bis I-05 unten beschreiben die Pflege-Logik, nicht mehr eigene Oberflächen.
+
+### 4.1a Zwei Ansichten, ein Datenbestand (bis Version 1.1)
 
 - **Kundenansicht** (geteilter Link pro Migration): zeigt nur freigegebene Inhalte (`sichtbarkeit: kunde`, `status: freigegeben`).
 - **Interne Ansicht** (avenit): zusätzlich Entwürfe, ausgeblendete Kennzahlen, Review-Status, Portfolio aller Migrationen, Baukasten. Umschalter „Als Kunde ansehen“ in der internen Ansicht.
@@ -468,8 +473,17 @@ Auf Flächen Schwarz/Navy/Kapitel-Verlauf wird `.av-btn` weiß mit schwarzem Tex
 ### K-19 Kontakt-Modal Projektleitung
 - Öffnet sich bei jeder Kontakt-Aktion: „können wir aktivieren“ (K-10), „Anfragen“ (K-14), Audit-Teaser (K-15). Zeigt das Anliegen (Thema der auslösenden Kachel), Name und Rolle der Projektleitung mit Initialen-Kreis, die E-Mail-Adresse als markierbaren Text mit „Adresse kopieren“ und „E-Mail-Programm öffnen“ (Betreff vorbefüllt), ein optionales Nachrichtenfeld und die primäre Aktion „Anfrage senden“.
 - Danach: Bestätigung im Modal („Ihre Anfrage ist vorgemerkt …“), die Kachel zeigt „angefragt“ (K-14-Status).
-- **Datenquelle Ansprechpartner:** standardmäßig automatisch aus Jira (verantwortliche Person des Migrations-Epics, z. B. HAE-260). avenit kann den Ansprechpartner intern manuell überschreiben (Quelle `manuell`); dann werden Jira-Änderungen ignoriert, bis „Wieder aus Jira übernehmen“ gewählt wird. Der Bearbeitungsbereich ist nur in der internen Ansicht sichtbar.
+- **Datenquelle Ansprechpartner:** standardmäßig automatisch aus Jira (verantwortliche Person des Migrations-Epics, z. B. HAE-260). avenit kann den Ansprechpartner per Claude manuell überschreiben (Quelle `manuell`, Vorlage „Ansprechpartner ändern“); dann werden Jira-Änderungen ignoriert, bis wieder auf Jira umgestellt wird.
 - Zugänglichkeit: echtes `dialog`-Element, Fokus beim Öffnen auf „Schließen“, Escape schließt, Fokus kehrt zum Auslöser zurück; E-Mail-Adresse immer als Text sichtbar (Mail-Links funktionieren nicht in jeder Umgebung).
+
+---
+
+### K-20 Große Zahlenwerte (Messbar schneller)
+- Bereich in S-06 „Frontend & Performance“ für Lighthouse-/PageSpeed-Scores (0–100). Je verbessertem Wert eine Kachel (Grau 50) mit Ring: schwarzer Bogen = Stand vorher, Teal-Bogen = Verbesserung bis zum Nachher-Wert; in der Mitte der Nachher-Wert groß (`--avd-text-kpi`), daneben Kategorie, ein Satz Nutzen, „vorher x“ und das Delta in 700.
+- Legende (Schwarz = vorher, Teal = Verbesserung) und **eine** Messbasis-Zeile pro Bereich (Tool, Seite, Gerät, Umgebung vorher/nachher). Nachher-Werte dürfen von der Migrationsumgebung stammen, wenn das in der Messbasis steht.
+- Nur verbesserte Werte (Abschnitt 5.1); unveränderte Kategorien (z. B. SEO 69 → 69) erscheinen nicht. Keine Lighthouse-Ampelfarben.
+- Animation: Ring läuft beim Sichtbarwerden erst bis „vorher“, dann teal bis „nachher“, die Zahl zählt mit; bei reduzierter Bewegung sofort im Endzustand. Screenreader lesen „Performance: vorher 52, nachher 88 von 100 Punkten, plus 36 Punkte“.
+- Beispielwerte (Briefing): Lithofin Performance 52 → 88, Best Practices 96 → 100; Schneider Performance 49 → 76.
 
 ---
 
