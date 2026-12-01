@@ -744,11 +744,11 @@ const SCREENS = {
     const ph=S.phase, o=overall(S.pct), po=prev.overall==null?o:prev.overall;
     const pctSpan = '<span class="av-hl num"><span data-count data-from="'+po+'" data-to="'+o+'">'+po+'</span> %</span>';
     let h;
-    if(ph==='info') h=hero({field:'info',facts:[['Phase','Information'],['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Aufwand','M, mittel'],['Empfohlen bis','Q2 2027']],h1:'Zeit für TYPO3 <span class="av-hl">14.</span>',next:'<strong>Als Nächstes:</strong> Wir besprechen gemeinsam Zeitraum und Umfang. Damit Ihre Website sicher bleibt und Updates günstig bleiben.',action:'<a class="av-btn" href="#roadmap">Termin vereinbaren</a>'});
+    if(ph==='info') h=hero({field:'info',h1:'Zeit für TYPO3 <span class="av-hl">14.</span>',next:'<strong>Als Nächstes:</strong> Wir besprechen gemeinsam Zeitraum und Umfang. Damit Ihre Website sicher bleibt und Updates günstig bleiben.',action:'<a class="av-btn" href="#roadmap">Termin vereinbaren</a>'});
     else if(ph==='customer') h=hero({field:'migration',visual:body3d(),facts:[['Phase','Migration'],['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Start','05.10.2026'],['Go-live','26.01.2027']],h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Sie testen die neue Website bis 19. Januar. Der Leitfaden führt Sie in rund 20 Minuten durch alle wichtigen Seiten.',action:'<a class="av-btn" href="#updates">Zum Testleitfaden</a>'});
     else if(ph==='live') h=hero({field:'done',visual:body3d(),facts:[['Phase','Abschluss'],['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Go-live','26.01.2027'],['Abschlussgespräch','09.02.2027']],h1:'Live seit <span class="av-hl">26.01.2027.</span>',next:'<strong>Als Nächstes:</strong> Im Abschlussgespräch am 9. Februar schauen wir auf die Ergebnisse und die nächsten Schritte.',action:'<a class="av-btn" href="#vorher-nachher">Ergebnisse ansehen</a>'});
     else h=hero({field:'migration',visual:body3d(),facts:[['Phase','Migration'],['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Start','05.10.2026'],['Go-live','26.01.2027']],h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Ab 12. Januar testen Sie die neue Website. Den Testleitfaden bekommen Sie eine Woche vorher.'});
-    let blocks = stepper();
+    let blocks = ph==='info' ? '' : stepper();
     if(ph==='info'){
       blocks += '<div class="split21">'+whyBox(WHY_TOP,'Was mit TYPO3 14 besser wird',{link:['#backend','Alle Verbesserungen ansehen']})+
         '<section class="section" aria-labelledby="effH"><h2 id="effH">Aufwand</h2>'+effort()+'</section></div>';
@@ -830,7 +830,7 @@ const SCREENS = {
 };
 
 function effort(){
-  return '<div class="effort"><p class="meta">Aufwands-Einschätzung</p><p class="stat" aria-label="Aufwand M, mittel">M</p><p style="font-weight:600;font-size:var(--av-text-sm)">Mittlerer Aufwand, weil:</p><ul><li>23 eigene Inhaltselemente</li><li>3 eigene Erweiterungen</li><li>jQuery-Abhängigkeiten im Frontend</li><li>Sprung über zwei Versionen (12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14)</li></ul></div>';
+  return '<div class="effort"><p class="meta">Aufwands-Einschätzung</p><p class="stat" aria-label="Aufwand M, mittel">M</p><p style="font-weight:600;font-size:var(--av-text-sm)">Mittlerer Aufwand, weil:</p><ul><li><span>23 eigene Inhaltselemente</span></li><li><span>3 eigene Erweiterungen</span></li><li><span>jQuery-Abhängigkeiten im Frontend</span></li><li><span>Sprung über zwei Versionen (12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14)</span></li></ul></div>';
 }
 
 /* Große Zahlenwerte: Lighthouse/PageSpeed-Scores (0–100), nur verbesserte Werte (Spezifikation 5.1) */
@@ -901,7 +901,7 @@ function renderNav(route){
     const its=g.items.filter(i=>vis[i[0]]);
     if(!its.length) return '';
     return '<div class="nav-group">'+(g.label?'<span class="nav-label" id="ng'+gi+'">'+g.label+'</span><ul class="nav" aria-labelledby="ng'+gi+'">':'<ul class="nav" aria-label="'+g.aria+'">')+its.map(i=>
-      '<li><a href="#'+i[0]+'"'+(i[0]===route?' aria-current="page"':'')+'>'+i[1]+((S.phase==='info'&&(i[0]==='backend'||i[0]==='frontend'))?'<span class="pill">Vorschau</span>':'')+'</a></li>').join('')+'</ul></div>';
+      '<li><a href="#'+i[0]+'"'+(i[0]===route?' aria-current="page"':'')+'>'+i[1]+''+'</a></li>').join('')+'</ul></div>';
   }).join('');
   document.getElementById('sidebar').appendChild(PROTO);
 }

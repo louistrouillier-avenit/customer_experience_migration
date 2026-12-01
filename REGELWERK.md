@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.1 |
+| Version | 1.2 |
 | Stand | 01.12.2026 |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
 | Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
@@ -45,8 +45,8 @@ Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue
 
 | Zielort im UI | Themenfeld | Was hinein darf | Grenzen |
 |---|---|---|---|
-| **Übersicht, Hero** | T1 | Gesamtfortschritt in %, ein „Als Nächstes“-Satz, Quick Facts (Phase, Version, Start, Go-live), Kundenlogo | genau ein Highlight-Wort, höchstens ein Button (nur wenn der Kunde etwas tun muss) |
-| **Übersicht, Stepper** | T1 | 7 Stufen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss) mit Status und Info-Tooltip | Status berechnet sich aus den Meilensteinen, keine eigenen Stufen ohne Spezifikationsänderung |
+| **Übersicht, Hero** | T1 | Gesamtfortschritt in %, ein „Als Nächstes“-Satz, Quick Facts (Phase, Version, Start, Go-live; nicht in der Informationsphase), Kundenlogo | genau ein Highlight-Wort, höchstens ein Button (nur wenn der Kunde etwas tun muss) |
+| **Übersicht, Stepper** | T1 | 7 Stufen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss) mit Status, Info-Tooltip und Verweis „Roadmap ansehen“; in der Informationsphase ausgeblendet | Status berechnet sich aus den Meilensteinen, keine eigenen Stufen ohne Spezifikationsänderung |
 | **Übersicht, Fortschritt je Bereich** | T1 | Backend, Frontend, QA in % mit „x von y Meilensteinen erreicht“ | Werte nur aus Meilensteinen berechnet, nie frei gesetzt; Stand-Datum pflegen |
 | **Übersicht, Letzte Updates** | T1–T6 | Feed-Einträge (Text, Text mit Bild, Meilenstein, „Sie sind dran“) | höchstens 3 auf der Übersicht, max. 280 Zeichen pro Eintrag |
 | **Übersicht, Was Ihr TYPO3 besser macht** | T2–T4 | projektspezifische Verbesserungen (avenit-Mehrwert) | höchstens 3 auf der Übersicht, ohne Tags |
@@ -170,5 +170,6 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 1.2 | 01.12.2026 | UI-Zielorte nachgezogen: In der Informationsphase entfallen Quick Facts im Hero und der Stepper samt Roadmap-Verweis; Kürzel „Vorschau“ in der Seitenleiste entfernt |
 | 1.1 | 01.12.2026 | Neuer Abschnitt 7a: UX-Abnahme durch UX-Design (Antares, Louis Trouillier) vor jedem Versand oder Teilen an den Kunden, weil sich das UI an den Inhalt anpasst; Prüfablauf und Beispielprotokoll ergänzt |
 | 1.0 | 01.12.2026 | Erste Fassung: Themenfelder, UI-Zielorte aus dem Prototyp, Ausschlüsse, Inhaltsregeln, Einordnung von Eingängen, Prüfablauf mit Prüfprotokoll |
