@@ -80,6 +80,11 @@ button{font:inherit;color:inherit}
 /* Seitenrand = Innenabstand: Container mit Fläche schließen bündig an Seitenleiste bzw. Bildschirmrand an */
 .page{max-width:72rem;display:grid;gap:var(--av-space-7)}
 .page>.hero,.page>.page-head{margin-bottom:var(--av-space-4)}
+/* Bereiche werden durch eine sehr blasse 1-px-Haarlinie mittig im Abstand getrennt */
+.page>*+*{position:relative}
+.page>*+*::before{content:"";position:absolute;left:var(--bl,0px);right:var(--bl,0px);top:calc(var(--av-space-7) / -2);height:1px;background:var(--av-grey-100);pointer-events:none}
+.page>.hero+*::before{top:calc((var(--av-space-7) + var(--av-space-4)) / -2)}
+.page>.why,.page>.band-2,.page>.audit{--bl:var(--inset)}
 .hero__content>.meta,.page-head>.meta{margin-bottom:calc(var(--av-space-2) - var(--av-space-5))}
 .page-head>.meta{margin-bottom:calc(var(--av-space-2) - var(--av-space-4))}
 .overlay{display:none}
