@@ -129,7 +129,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- 3D-Baukörper (Fortschritt als Bauwerk) ---------- */
 .stage3d{position:absolute;inset:0;display:grid;place-items:center;perspective:1800px}
-.body3d{--W:150px;--D:150px;--H:22px;--gap:24px;--tx:0deg;--tz:0deg;position:relative;width:var(--W);height:var(--D);transform-style:preserve-3d;transform:translateY(72px) rotateX(calc(57deg + var(--tx))) rotateZ(calc(-45deg + var(--tz)));transition:transform var(--av-dur-slow) var(--av-ease-out)}
+.body3d{--W:136px;--D:136px;--H:20px;--gap:22px;--tx:0deg;--tz:0deg;position:relative;width:var(--W);height:var(--D);transform-style:preserve-3d;transform:translateY(84px) rotateX(calc(57deg + var(--tx))) rotateZ(calc(-45deg + var(--tz)));transition:transform var(--av-dur-slow) var(--av-ease-out)}
 .slab{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--i) * (var(--H) + var(--gap))))}
 .box{position:absolute;left:0;top:0;width:calc(var(--W) * var(--f));height:var(--D);transform-style:preserve-3d;transition:--f var(--av-dur-slow) var(--av-ease-out)}
 .box.ghost{width:var(--W)}
