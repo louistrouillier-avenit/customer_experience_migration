@@ -201,6 +201,8 @@ button{font:inherit;color:inherit}
 /* ---------- 3D-Baukörper (Fortschritt als Bauwerk) ---------- */
 .stage3d{position:absolute;inset:0;display:grid;place-items:center;perspective:112.5rem}
 .body3d{--W:8.5rem;--D:8.5rem;--H:1.25rem;--gap:1.375rem;--tx:0deg;--tz:0deg;position:relative;width:var(--W);height:var(--D);transform-style:preserve-3d;transform:translateY(5.25rem) rotateX(calc(57deg + var(--tx))) rotateZ(calc(-45deg + var(--tz)));transition:transform var(--av-dur-slow) var(--av-ease-out)}
+.tower{position:absolute;inset:0}
+.tower__cv{display:block;width:100%;height:100%}
 .slab{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--i) * (var(--H) + var(--gap))))}
 .box{position:absolute;left:0;top:0;width:calc(var(--W) * var(--f));height:var(--D);transform-style:preserve-3d;transition:--f var(--av-dur-slow) var(--av-ease-out)}
 .box.ghost{width:var(--W)}
@@ -529,6 +531,7 @@ html.anim .hero__field.rv{transform:none}
   </div>
 </details>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -649,12 +652,160 @@ const sep = s=>MR(...String(s).split(' · '));
 const go=(href,label,size)=>'<a class="arrow-link'+(size?' arrow-link--'+size:'')+'" href="'+href+'">'+label+'<span class="av-arrow" aria-hidden="true">'+I.arrow+'</span></a>';
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+/* ---------- 3D-Hochhaus (three.js): Bau des Hochhauses als Bild für den Fortschritt ----------
+   Geschosse 1–6 = Umsetzung, 7–9 = QA & Kundentest, 10 = Go-live (Dachgeschoss mit Antenne).
+   Fertig = weiße Fassade mit Fensterband, in Arbeit = Rohbau (Teal-Stützen auf Decke), geplant = gestrichelte Hülle.
+   Solange gebaut wird, steht ein Turmdrehkran daneben und hebt ein Teal-Bauteil. Flach (ohne Licht/Schatten), wie das avenit-DS. */
+const Tower=(function(){
+  const C={white:0xffffff,g50:0xF5F5F5,g100:0xEBEBEB,g300:0xCCCCCC,g700:0x595959,black:0x000000,teal:0x0C847F};
+  const ZONES=[['impl',6],['qa',3],['go',1]];
+  const FH=1;            // Geschosshöhe
+  let R=null,scene,cam,world,bld,crane,jib,hook,load,host=null,ro=null,io=null,raf=0,visible=true,running=false;
+  let anims=[],prev={},tilt={x:0,y:0,tx:0,ty:0},t0=performance.now(),topY=0,craneOn=false,lastW=0,lastH=0;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let okC=null; function ok(){ if(okC===null){ try{ okC=!!window.THREE && !!document.createElement('canvas').getContext('webgl'); }catch(e){ okC=false; } } return okC; }
+  const mb=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o==null?1:o,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  function lines(geo,color,op,dashed){
+    const e=new THREE.EdgesGeometry(geo);
+    const m=dashed?new THREE.LineDashedMaterial({color,dashSize:.16,gapSize:.11,transparent:true,opacity:op}):new THREE.LineBasicMaterial({color,transparent:true,opacity:op});
+    const l=new THREE.LineSegments(e,m); if(dashed) l.computeLineDistances(); return l;
+  }
+  function seg(pts,color,op){ const g=new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]))); return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color,transparent:true,opacity:op==null?1:op})); }
+
+  /* Geschosse */
+  function solidFloor(){
+    const g=new THREE.Group(), geo=new THREE.BoxGeometry(4,FH*.92,4);
+    g.add(new THREE.Mesh(geo,[mb(C.g100),mb(C.g100),mb(C.white),mb(C.white),mb(C.white),mb(C.white)]));
+    g.add(lines(geo,C.black,1));
+    const wg=new THREE.PlaneGeometry(.58,.4);
+    for(let k=0;k<4;k++){
+      const a=new THREE.Mesh(wg,mb(C.black)); a.position.set(-1.35+k*.9,.02,2.002); g.add(a);
+      const b=new THREE.Mesh(wg,mb(C.black)); b.rotation.y=Math.PI/2; b.position.set(2.002,.02,1.35-k*.9); g.add(b);
+    }
+    return g;
+  }
+  function frameFloor(){
+    const g=new THREE.Group();
+    const slab=new THREE.BoxGeometry(4,.14,4); const s=new THREE.Mesh(slab,mb(C.white)); s.position.y=-FH*.39; g.add(s); const sl=lines(slab,C.black,1); sl.position.y=-FH*.39; g.add(sl);
+    const col=new THREE.BoxGeometry(.16,FH*.78,.16);
+    [-1.9,0,1.9].forEach(x=>[-1.9,0,1.9].forEach(z=>{ const c=new THREE.Mesh(col,mb(C.teal)); c.position.set(x,.04,z); g.add(c); }));
+    const bx=new THREE.BoxGeometry(4,.1,.12), bz=new THREE.BoxGeometry(.12,.1,4);
+    [[0,1.94,bx],[0,-1.94,bx],[1.94,0,bz],[-1.94,0,bz]].forEach(([x,z,geo])=>{ const b=new THREE.Mesh(geo,mb(C.teal)); b.position.set(x,FH*.43,z); g.add(b); });
+    // Gerüst an der Vorderseite
+    const sc=[]; for(let k=0;k<=4;k++){ const x=-2+k; sc.push([x,-.45,2.25],[x,.45,2.25]); } sc.push([-2,.2,2.25],[2,.2,2.25],[-2,-.2,2.25],[2,-.2,2.25]);
+    g.add(seg(sc,C.black,.55));
+    return g;
+  }
+  function ghostFloor(){ const g=new THREE.Group(); g.add(lines(new THREE.BoxGeometry(4,FH*.92,4),C.black,.4,true)); return g; }
+  function crownFloor(done){
+    const g=new THREE.Group(), geo=new THREE.BoxGeometry(3,FH*.8,3);
+    if(done){ g.add(new THREE.Mesh(geo,[mb(C.g100),mb(C.g100),mb(C.white),mb(C.white),mb(C.white),mb(C.white)])); g.add(lines(geo,C.black,1));
+      const ant=new THREE.BoxGeometry(.08,1.6,.08); const a=new THREE.Mesh(ant,mb(C.black)); a.position.y=1.2; g.add(a);
+      const flag=new THREE.Mesh(new THREE.PlaneGeometry(.7,.42),new THREE.MeshBasicMaterial({color:C.teal,side:THREE.DoubleSide,transparent:true})); flag.position.set(.39,1.72,0); g.add(flag);
+    } else g.add(lines(geo,C.black,.4,true));
+    return g;
+  }
+
+  /* Turmdrehkran */
+  function makeCrane(h){
+    const g=new THREE.Group();
+    const mastGeo=new THREE.BoxGeometry(.4,h,.4); const mast=lines(mastGeo,C.black,1); mast.position.y=h/2; g.add(mast);
+    const br=[]; for(let y=0;y<h-.5;y+=.8){ br.push([-.2,y,.2],[.2,y+.8,.2],[.2,y,.2],[-.2,y+.8,.2],[.2,y,-.2],[.2,y+.8,.2],[.2,y,.2],[.2,y+.8,-.2]); }
+    g.add(seg(br,C.black,.7));
+    jib=new THREE.Group(); jib.position.y=h; g.add(jib);
+    const arm=new THREE.BoxGeometry(7.5,.3,.3); const a=new THREE.Mesh(arm,mb(C.white)); a.position.x=-2.6; jib.add(a); const al=lines(arm,C.black,1); al.position.x=-2.6; jib.add(al);
+    const cw=new THREE.BoxGeometry(.8,.6,.6); const w=new THREE.Mesh(cw,mb(C.black)); w.position.set(1.15,-.15,0); jib.add(w);
+    const cab=new THREE.BoxGeometry(.5,.45,.5); const cb=new THREE.Mesh(cab,mb(C.white)); cb.position.set(0,-.38,0); jib.add(cb); const cbl=lines(cab,C.black,1); cbl.position.copy(cb.position); jib.add(cbl);
+    const top=seg([[0,.15,0],[0,1.1,0],[0,1.1,0],[-5.5,.15,0],[0,1.1,0],[1.5,.15,0]],C.black,1); jib.add(top);
+    hook=new THREE.Group(); hook.position.x=-4.3; jib.add(hook);
+    const ln=seg([[-4.3,0,0],[-4.3,-2,0]],C.black,1); jib.add(ln); hook.userData.line=ln;
+    load=new THREE.Mesh(new THREE.BoxGeometry(1.6,.14,.16),mb(C.teal)); hook.add(load);
+    return g;
+  }
+
+  /* Zustand → Geschossliste */
+  function plan(st){
+    const out=[]; let y=0;
+    ZONES.forEach(([k,n])=>{
+      const f=Math.max(0,Math.min(1,st[k]||0)), done=k==='go'?(f>=1?1:0):Math.floor(n*f+1e-6), wip=(k!=='go'&&f>0&&f<1&&done<n)?1:0;
+      for(let i=0;i<n;i++){ const type=k==='go'?(done?'crown':'crownGhost'):(i<done?'solid':(i===done&&wip?'frame':'ghost')); out.push({id:k+i,type,y:y+FH/2}); y+=FH; }
+    });
+    return out;
+  }
+
+  function disposeTree(o){ o.traverse(c=>{ if(c.geometry) c.geometry.dispose(); if(c.material){ (Array.isArray(c.material)?c.material:[c.material]).forEach(m=>m.dispose()); } }); }
+  function setOpacity(o,v){ o.traverse(c=>{ if(c.material){ (Array.isArray(c.material)?c.material:[c.material]).forEach(m=>{ if(m.userData.base==null) m.userData.base=m.opacity; m.opacity=m.userData.base*v; }); } }); }
+
+  function build(st,intro){
+    if(bld){ world.remove(bld); disposeTree(bld); } if(crane){ world.remove(crane); disposeTree(crane); crane=null; }
+    bld=new THREE.Group(); world.add(bld); anims=[];
+    const fl=plan(st); let k=0, buildTop=0;
+    fl.forEach(f=>{
+      const o=f.type==='solid'?solidFloor():f.type==='frame'?frameFloor():f.type==='ghost'?ghostFloor():crownFloor(f.type==='crown');
+      o.position.y=f.y; bld.add(o);
+      if(f.type==='solid'||f.type==='frame'||f.type==='crown') buildTop=f.y+FH/2;
+      const changed=prev[f.id]!==f.type;
+      if(!reduce.matches && (intro || (changed && f.type!=='ghost' && f.type!=='crownGhost'))){
+        const solid=f.type!=='ghost'&&f.type!=='crownGhost';
+        anims.push({o,y0:f.y+(solid?3.2:0),y1:f.y,delay:(intro?250:0)+k*(solid?110:60),dur:solid?650:420}); setOpacity(o,0); o.position.y=f.y+(solid?3.2:0); k++;
+      }
+      prev[f.id]=f.type;
+    });
+    topY=fl.length*FH;
+    craneOn=fl.some(f=>f.type==='frame'||f.type==='ghost'||f.type==='crownGhost') && fl.some(f=>f.type!=='ghost'&&f.type!=='crownGhost');
+    if(craneOn){ crane=makeCrane(topY+1.6); crane.position.set(3.6,0,-1.2); world.add(crane);
+      hook.userData.drop=Math.max(1.2,(topY+1.6)-buildTop-1.1);
+      if(!reduce.matches && intro){ anims.push({o:crane,y0:-2,y1:0,delay:250,dur:800}); setOpacity(crane,0); crane.position.y=-2; } }
+    t0=performance.now(); fit(); kick();
+  }
+
+  function fit(){
+    if(!host||!R) return; const w=host.clientWidth||1, h=host.clientHeight||1;
+    if(w!==lastW||h!==lastH){ R.setSize(w,h,false); lastW=w; lastH=h; }
+    const asp=w/h, hh=Math.max(7.6,(topY+3)/2*1.02), hw=hh*asp;
+    const useW=Math.max(hw, 7.2); const s=useW/hw;
+    cam.left=-hw*s; cam.right=hw*s; cam.top=hh*s; cam.bottom=-hh*s; cam.updateProjectionMatrix();
+    cam.position.set(30,24+tilt.y*-6,30); cam.lookAt(0,topY/2+.6,0);
+  }
+
+  function frame(now){
+    raf=0; if(!R||!visible) { running=false; return; }
+    let busy=false;
+    anims.forEach(a=>{ const t=Math.min(1,Math.max(0,(now-t0-a.delay)/a.dur)); const e=1-Math.pow(1-t,3); a.o.position.y=a.y0+(a.y1-a.y0)*e; setOpacity(a.o,t>0?Math.min(1,t*1.6):0); if(t<1) busy=true; });
+    tilt.x+=(tilt.tx-tilt.x)*.08; tilt.y+=(tilt.ty-tilt.y)*.08; if(Math.abs(tilt.tx-tilt.x)>.001||Math.abs(tilt.ty-tilt.y)>.001) busy=true;
+    world.rotation.y=tilt.x*.5;
+    cam.position.set(30,24+tilt.y*-6,30); cam.lookAt(0,topY/2+.6,0);
+    if(craneOn&&jib){ const sw=reduce.matches?0:Math.sin(now/2600); jib.rotation.y=.25+sw*.35; const d=hook.userData.drop||2; const bob=reduce.matches?0:(Math.sin(now/1300)*.25);
+      hook.position.y=-(d+bob); const pos=hook.userData.line.geometry.attributes.position; pos.setY(1,-(d+bob)); pos.needsUpdate=true; if(!reduce.matches) busy=true; }
+    R.render(scene,cam);
+    if(busy){ raf=requestAnimationFrame(frame); } else running=false;
+  }
+  function kick(){ if(!raf&&visible){ running=true; raf=requestAnimationFrame(frame); } }
+
+  function mount(el,st,intro){
+    if(!ok()) return false;
+    if(!R){ R=new THREE.WebGLRenderer({antialias:true,alpha:true}); R.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); R.setClearColor(0x000000,0);
+      scene=new THREE.Scene(); cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,200); world=new THREE.Group(); scene.add(world);
+      R.domElement.className='tower__cv'; R.domElement.setAttribute('aria-hidden','true');
+      ro=new ResizeObserver(()=>{ fit(); kick(); });
+      io=new IntersectionObserver(es=>{ visible=es.some(e=>e.isIntersecting); if(visible) kick(); });
+      document.addEventListener('visibilitychange',()=>{ visible=!document.hidden; if(visible) kick(); });
+    }
+    if(host){ ro.unobserve(host); io.unobserve(host); }
+    host=el; host.appendChild(R.domElement); lastW=lastH=0; ro.observe(host); io.observe(host);
+    build(st,intro); return true;
+  }
+  function setTilt(px,py){ tilt.tx=px; tilt.ty=py; kick(); }
+  return {ok,mount,setTilt};
+})();
+
 function body3d(){
+  if(Tower.ok()) return '<div class="stage3d" aria-hidden="true"><div class="tower" id="tower"></div></div>';
   /* Eine Schicht je Stufe der Migrationsphase (wie im Stepper): Analyse, Umsetzung, QA & Kundentest, Go-live.
      Die Geister-Schicht deckt nur den offenen Rest ab, damit sich keine Flächen überlagern (sonst flackern Linien durch). */
   const st = stages(); const p=S.pct;
-  const keys=['ana','impl','qa','go'];
-  const frac = {ana: S.phase==='info'?0:1, impl: implPct(p)/100, qa: p.qa/100, go: MS.find(m=>m.id==='m10').done?1:0};
+  const keys=['impl','qa','go'];
+  const frac = {impl: implPct(p)/100, qa: p.qa/100, go: MS.find(m=>m.id==='m10').done?1:0};
   const F=(names)=>names.map(n=>'<div class="face '+n+'"></div>').join('');
   const solidFaces=F(['top','back','left','front','right']);
   return '<div class="stage3d" aria-hidden="true"><div class="body3d" id="body3d">'+keys.map((k,i)=>{
@@ -928,6 +1079,7 @@ function render(opts){
   closeMenu();
   wire();
   animate();
+  const tw=document.getElementById('tower'); if(tw) Tower.mount(tw,{impl:implPct(S.pct)/100, qa:S.pct.qa/100, go:MS.find(m=>m.id==='m10').done?1:0}, !opts.keepFocus);
   if(!opts.keepFocus){ reveal(main); playIntro(main); }
 }
 
@@ -1014,15 +1166,16 @@ function animate(){
 let tiltPending=null;
 function applyTilt(){
   const e=tiltPending; tiltPending=null;
-  const b=document.getElementById('body3d'); if(!b||!e) return;
-  const r=b.closest('.stage3d').getBoundingClientRect();
+  const tw=document.getElementById('tower'), b=document.getElementById('body3d'); if((!b&&!tw)||!e) return;
+  const r=(tw||b).closest('.stage3d').getBoundingClientRect();
   const cx=r.left+r.width/2, cy=r.top+r.height/2;
   const clamp=v=>Math.max(-1,Math.min(1,v));
   const px=clamp((e.clientX-cx)/(window.innerWidth*.6)), py=clamp((e.clientY-cy)/(window.innerHeight*.8));
+  if(tw){ Tower.setTilt(px,py); return; }
   b.style.setProperty('--tz',(px*14).toFixed(1)+'deg');
   b.style.setProperty('--tx',(py*-8).toFixed(1)+'deg');
 }
-function resetTilt(){const b=document.getElementById('body3d');if(b){b.style.setProperty('--tz','0deg');b.style.setProperty('--tx','0deg');}}
+function resetTilt(){ if(document.getElementById('tower')) Tower.setTilt(0,0); const b=document.getElementById('body3d');if(b){b.style.setProperty('--tz','0deg');b.style.setProperty('--tx','0deg');}}
 if(!reduce.matches){
   window.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; const first=!tiltPending; tiltPending={clientX:e.clientX,clientY:e.clientY}; if(first) requestAnimationFrame(applyTilt); },{passive:true});
   document.documentElement.addEventListener('mouseleave',resetTilt);
