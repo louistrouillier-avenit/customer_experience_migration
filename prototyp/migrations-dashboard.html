@@ -277,7 +277,11 @@ button{font:inherit;color:inherit}
 .t3__in.tall{height:40px}
 .t3__imgs{display:flex;gap:6px}
 .t3__img{width:52px;height:38px;border:1px solid var(--av-grey-300);background:linear-gradient(135deg,var(--av-grey-100),var(--av-grey-300))}
-.t3__f.dead b::after{content:" · ohne Wirkung";font-weight:500;color:var(--av-grey-700)}
+.t3__f.dead b::after{content:"ohne Wirkung";margin-left:.5em;padding:0 .5em;border:1px solid var(--av-grey-300);border-radius:999px;font-weight:500;color:var(--av-grey-700)}
+.t3__ver{margin-left:auto;font-weight:500;color:var(--av-grey-700)}
+.mrow{display:inline-flex;flex-wrap:wrap;align-items:center;row-gap:.25rem}
+.mrow>span{display:inline-flex;align-items:center}
+.mrow>span+span::before{content:"";width:1px;height:.95em;background:currentColor;opacity:.4;margin:0 .625rem}
 .t3__img.dead{opacity:.45}
 .thumb .t3{aspect-ratio:auto;padding:8px;gap:6px;font-size:9px;pointer-events:none}
 .thumb .t3__img{width:34px;height:24px}
@@ -469,6 +473,8 @@ function routesVisible(){
 }
 
 /* ---------- Bausteine ---------- */
+const MR = (...items)=>'<span class="mrow">'+items.filter(Boolean).map((t,i)=>'<span>'+(i?'<span class="sr-only">, </span>':'')+t+'</span>').join('')+'</span>';
+const sep = s=>MR(...String(s).split(' · '));
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function body3d(){
@@ -488,7 +494,7 @@ function body3d(){
 function hero(o){
   return '<section class="hero" data-field="'+o.field+'" aria-labelledby="h1">'+
     '<div class="hero__field">'+(o.visual||'')+'</div><div class="hero__dots" aria-hidden="true"></div>'+
-    '<div class="hero__content"><p class="meta">'+o.meta+'</p><h1 id="h1">'+o.h1+'</h1>'+
+    '<div class="hero__content"><p class="meta">'+sep(o.meta)+'</p><h1 id="h1">'+o.h1+'</h1>'+
     (o.next?'<p class="hero__next">'+o.next+'</p>':'')+
     (o.action?'<div class="hero__actions">'+o.action+'</div>':'')+'</div></section>';
 }
@@ -498,7 +504,7 @@ function stepper(){
   return '<section class="section" aria-labelledby="stepH"><h2 id="stepH" class="sr-only">Phasen der Migration</h2><ol class="stepper" style="--n:'+st.length+'">'+st.map(s=>{
     const cur = (s.s==='current'||s.s==='waiting')?' aria-current="step"':'';
     const sr = {done:'erledigt',current:'aktuell',planned:'geplant',waiting:'wartet auf dich',recommended:'empfohlen'}[s.s];
-    return '<li class="step '+s.s+'"'+cur+'><span class="step__label">'+(s.s==='done'?I.check:'')+esc(s.l)+'<span class="sr-only">, '+sr+'</span></span>'+(s.t?'<span class="step__status">'+esc(s.t)+'</span>':'')+'</li>';
+    return '<li class="step '+s.s+'"'+cur+'><span class="step__label">'+(s.s==='done'?I.check:'')+esc(s.l)+'<span class="sr-only">, '+sr+'</span></span>'+(s.t?'<span class="step__status">'+sep(esc(s.t))+'</span>':'')+'</li>';
   }).join('')+'</ol></section>';
 }
 
@@ -531,13 +537,13 @@ function whyGrouped(areas){
 }
 
 function mock(kind, size){
-  if(kind==='before') return '<div class="t3"><div class="t3__bar"><i></i>(Textbox) Media · TYPO3 12</div>'+
+  if(kind==='before') return '<div class="t3"><div class="t3__bar"><i></i>(Textbox) Media<span class="t3__ver">TYPO3 12</span></div>'+
     '<div class="t3__f"><b>Überschrift</b><div class="t3__in"></div></div>'+
     '<div class="t3__f"><b>Text</b><div class="t3__in tall"></div></div>'+
     '<div class="t3__f"><b>Bilder (mehrere möglich)</b><div class="t3__imgs"><div class="t3__img"></div><div class="t3__img dead"></div><div class="t3__img dead"></div></div></div>'+
     '<div class="t3__f dead"><b>Link</b><div class="t3__in"></div></div>'+
     '<div class="t3__f dead"><b>Titel</b><div class="t3__in"></div></div></div>';
-  return '<div class="t3"><div class="t3__bar"><i></i>(Textbox) Media · TYPO3 14</div>'+
+  return '<div class="t3"><div class="t3__bar"><i></i>(Textbox) Media<span class="t3__ver">TYPO3 14</span></div>'+
     '<div class="t3__f"><b>Überschrift</b><div class="t3__in"></div></div>'+
     '<div class="t3__f"><b>Text</b><div class="t3__in tall"></div></div>'+
     '<div class="t3__f"><b>Bild</b><div class="t3__imgs"><div class="t3__img"></div></div></div></div>';
@@ -547,7 +553,7 @@ function feedItem(f, withImg){
   const cls=['feed__item']; if(f.milestone)cls.push('milestone'); if(f.yourturn)cls.push('yourturn');
   const text = f.milestone? '<p>'+I.check+'<span>'+esc(f.text)+'</span></p>' : '<p>'+esc(f.text)+'</p>';
   const img = (withImg&&f.img)? '<button class="thumb" type="button" data-lb="after" aria-label="Bild vergrößern: Eingabemaske (Textbox) Media in TYPO3 14 mit nur einem Bildfeld">'+mock('after')+'</button>' : '';
-  return '<li class="'+cls.join(' ')+'" data-area="'+f.area+'"><p class="meta">'+(f.isNew?'<span class="new">neu</span> · ':'')+esc(f.date)+' · '+esc(f.area)+' · '+esc(f.who)+'</p>'+text+img+'</li>';
+  return '<li class="'+cls.join(' ')+'" data-area="'+f.area+'"><p class="meta">'+MR(f.isNew?'<span class="new">neu</span>':'',esc(f.date),esc(f.area),esc(f.who))+'</p>'+text+img+'</li>';
 }
 
 function feedList(){
@@ -603,7 +609,7 @@ const SCREENS = {
 
   backend(){
     const preview = S.phase==='info';
-    return '<div class="page-head"><p class="meta">'+(preview?'Vorschau · ':'')+'Was sich verbessert</p><h1 id="h1">Backend und Redaktion: einfacher <span class="av-hl">pflegen.</span></h1><p>Was du in deiner täglichen Arbeit merkst. Wir zeigen nur, was du realistisch nutzt.</p></div>'+
+    return '<div class="page-head"><p class="meta">'+sep((preview?'Vorschau · ':'')+'Was sich verbessert')+'</p><h1 id="h1">Backend und Redaktion: einfacher <span class="av-hl">pflegen.</span></h1><p>Was du in deiner täglichen Arbeit merkst. Wir zeigen nur, was du realistisch nutzt.</p></div>'+
       whyGrouped(['Backend']) +
       '<section class="section" aria-labelledby="featH"><div class="section__head"><h2 id="featH">Neu in TYPO3 13 und 14 für deine Redaktion</h2></div><div class="features">'+FEATURES.map(x=>
         '<article class="feature"><div class="row"><span class="av-tag">Neu in TYPO3 '+x.v+'</span></div><h3>'+x.t+'</h3><p>'+x.s+'</p>'+
@@ -612,7 +618,7 @@ const SCREENS = {
 
   frontend(){
     const live=S.phase==='live';
-    return '<div class="page-head"><p class="meta">'+(S.phase==='info'?'Vorschau · ':'')+'Was sich verbessert</p><h1 id="h1">Frontend und Performance: <span class="av-hl">schneller.</span></h1><p>Was deine Besucherinnen und Besucher merken und was sich unter der Haube verbessert.</p></div>'+
+    return '<div class="page-head"><p class="meta">'+sep((S.phase==='info'?'Vorschau · ':'')+'Was sich verbessert')+'</p><h1 id="h1">Frontend und Performance: <span class="av-hl">schneller.</span></h1><p>Was deine Besucherinnen und Besucher merken und was sich unter der Haube verbessert.</p></div>'+
       (live?kpiBand():'')+
       whyGrouped(['Frontend','Technik und Qualität']);
   },
@@ -621,8 +627,8 @@ const SCREENS = {
     return hero({field:'done',meta:'Ergebnis · gemessen nach Go-live',h1:'Schneller als <span class="av-hl">vorher.</span>',next:'Deine Startseite lädt deutlich schneller, und die Eingabemasken sind aufgeräumt. Alle Werte stammen aus denselben Messbedingungen.'})+
       kpiBand()+
       '<section class="section" aria-labelledby="cmpH"><div class="section__head"><h2 id="cmpH">Aufgeräumte Eingabemaske „(Textbox) Media“</h2></div><div class="compare">'+
-      '<figure><span class="av-tag av-tag--light" style="justify-self:start">Vorher · TYPO3 12</span><button class="shot-btn" type="button" data-lb="before" aria-label="Vorher vergrößern">'+mock('before')+'</button><figcaption>Mehrere Bilder pflegbar, ausgegeben wurde nur das erste. Link und Titel hatten keine Wirkung.</figcaption></figure>'+
-      '<figure><span class="av-tag" style="justify-self:start">Nachher · TYPO3 14</span><button class="shot-btn" type="button" data-lb="after" aria-label="Nachher vergrößern">'+mock('after')+'</button><figcaption>Genau ein Bild, wirkungslose Felder entfernt. Du pflegst nur noch, was auch erscheint.</figcaption></figure>'+
+      '<figure><span class="av-tag av-tag--light" style="justify-self:start">'+sep('Vorher · TYPO3 12')+'</span><button class="shot-btn" type="button" data-lb="before" aria-label="Vorher vergrößern">'+mock('before')+'</button><figcaption>Mehrere Bilder pflegbar, ausgegeben wurde nur das erste. Link und Titel hatten keine Wirkung.</figcaption></figure>'+
+      '<figure><span class="av-tag" style="justify-self:start">'+sep('Nachher · TYPO3 14')+'</span><button class="shot-btn" type="button" data-lb="after" aria-label="Nachher vergrößern">'+mock('after')+'</button><figcaption>Genau ein Bild, wirkungslose Felder entfernt. Du pflegst nur noch, was auch erscheint.</figcaption></figure>'+
       '</div><p class="meta">Schematische Darstellung im Prototyp. Im Produkt stehen hier echte Screenshots aus dem Backend.</p></section>'+
       '<section class="band-2" aria-label="Stimme und nächster Schritt">'+
       '<figure class="story on-black"><blockquote><span class="q">„</span>Unsere Redaktion findet sich schneller zurecht, und die Seite fühlt sich einfach flotter an.<span class="q">“</span></blockquote><footer><b>Julia H.</b>Online-Redaktion, CeramTec</footer></figure>'+
@@ -654,7 +660,7 @@ function kpiBand(){
   const K=[{t:'Performance',from:52,to:88},{t:'Best Practices',from:96,to:100}];
   return '<section class="section" aria-labelledby="kpiH"><div class="section__head"><h2 id="kpiH">Messbar besser</h2></div><div class="band" style="--band:var(--av-himmelblau)">'+K.map(k=>
     '<div class="tile"><h3 class="tile__title">'+k.t+'</h3><div class="kpi"><span class="kpi__from num"><span class="sr-only">vorher </span>'+k.from+'</span>'+I.arrowSm+'<span class="stat num"><span class="sr-only">nachher </span>'+k.to+'</span></div><p class="delta num">+'+(k.to-k.from)+' Punkte</p></div>').join('')+
-    '</div><p class="band-meta">Lighthouse · Startseite · mobil · vorher 14.10.2026, nachher 02.02.2027 · Beispielwerte im Prototyp</p></section>';
+    '</div><p class="band-meta">'+sep('Lighthouse · Startseite · mobil · vorher 14.10.2026, nachher 02.02.2027 · Beispielwerte im Prototyp')+'</p></section>';
 }
 
 function auditTeaser(tag){
@@ -720,7 +726,7 @@ function render(opts){
   const main=document.getElementById('main');
   main.innerHTML='<div class="page">'+SCREENS[route]()+'</div>';
   const titles={uebersicht:'Übersicht',roadmap:'Roadmap & Phasen',updates:'Updates',backend:'Backend & Redaktion',frontend:'Frontend & Performance','vorher-nachher':'Vorher / Nachher','naechste-schritte':'Nächste Schritte'};
-  document.title = titles[route]+' · Migrations-Dashboard CeramTec';
+  document.title = titles[route]+' | Migrations-Dashboard CeramTec';
   if(lastRoute!==null && lastRoute!==route && !opts.keepFocus){ main.focus({preventScroll:true}); window.scrollTo(0,0); }
   lastRoute=route;
   closeMenu();
@@ -778,7 +784,7 @@ function wire(){
   wireTilt();
   document.querySelectorAll('[data-lb]').forEach(btn=>btn.addEventListener('click',()=>{
     lbOpener=btn; const k=btn.dataset.lb;
-    document.getElementById('lbTitle').textContent = k==='before'?'Vorher · TYPO3 12':'Nachher · TYPO3 14';
+    document.getElementById('lbTitle').innerHTML = sep(k==='before'?'Vorher · TYPO3 12':'Nachher · TYPO3 14');
     document.getElementById('lbBody').innerHTML = mock(k);
     lb.showModal(); document.getElementById('lbClose').focus();
   }));
