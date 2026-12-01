@@ -194,8 +194,10 @@ button{font:inherit;color:inherit}
 .tip.right{left:auto;right:0}
 .tipwrap:hover .tip,.tipwrap:focus-within .tip,.tipwrap.open .tip{display:block}
 .tipwrap.dismissed .tip{display:none}
-.step.done{border-top-color:var(--av-black)}
-.step.current{border-top-color:var(--av-teal-text)}
+/* Stepper-Linie: graue Spur als Rahmen, Füllung als eigene Linie (animierbar) */
+.step::before{content:"";position:absolute;left:0;right:0;top:-4px;height:4px;background:var(--line,transparent);transform-origin:left center}
+.step.done{--line:var(--av-black)}
+.step.current{--line:var(--av-teal-text)}
 .step.current .step__label{color:var(--av-teal-text);font-weight:700}
 .step.waiting{border-top-style:dashed;border-top-color:var(--av-teal-text)}
 .step.waiting .step__status{color:var(--av-black);font-weight:600}
@@ -205,7 +207,7 @@ button{font:inherit;color:inherit}
 @container main (max-width:419px){
   .stepper{grid-template-columns:1fr;row-gap:0}
   .step{border-top:0;border-left:4px solid var(--av-grey-300);padding:var(--av-space-2) 0 var(--av-space-2) var(--av-space-4);grid-template-columns:1fr auto;align-items:baseline;gap:var(--av-space-3)}
-  .step.done{border-left-color:var(--av-black)} .step.current{border-left-color:var(--av-teal-text)}
+  .step::before{left:-4px;right:auto;top:0;bottom:0;width:4px;height:auto;transform-origin:center top}
   .step.waiting{border-left-style:dashed;border-left-color:var(--av-teal-text)} .step.recommended{border-left-style:dashed}
 }
 
@@ -392,6 +394,24 @@ dialog.lb::backdrop{background:rgb(0 0 0 / 82%)}
 /* ---------- Skeleton / Zustände ---------- */
 .empty-note{font-size:var(--av-text-sm);color:var(--av-muted)}
 
+/* ---------- Intro-Choreografie: 3D-Fläche, Stepper, Fortschritt ---------- */
+.hero__field.wipe{animation:wipe 800ms var(--av-ease-out) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.body3d.build .slab{animation:slabIn 750ms var(--av-ease-out) both;animation-delay:calc(450ms + var(--i) * 120ms)}
+@keyframes slabIn{from{transform:translateZ(calc(var(--i) * (var(--H) + var(--gap)) + 420px))}to{transform:translateZ(calc(var(--i) * (var(--H) + var(--gap))))}}
+.stepper.prep .step::before{transform:scaleX(0)}
+.stepper.prep .step__head,.stepper.prep .step__status{opacity:0}
+.stepper.play .step::before{animation:lineX var(--seg,320ms) linear both;animation-delay:var(--sd)}
+.stepper.play .step__head,.stepper.play .step__status{animation:fadeUp 400ms var(--av-ease-out) both;animation-delay:var(--sd)}
+.stepper.play .step.done .step__label svg path{stroke-dasharray:24;animation:draw 360ms var(--av-ease-out) both;animation-delay:calc(var(--sd) + var(--seg,320ms) - 40ms)}
+.stepper.play .step.current .step__label{animation:fadeUp 400ms var(--av-ease-out) both,toTeal 400ms ease both;animation-delay:var(--sd),calc(var(--sd) + 160ms)}
+@keyframes lineX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes lineY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes toTeal{from{color:var(--av-black)}to{color:var(--av-teal-text)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@container main (max-width:419px){.stepper.prep .step::before{transform:scaleY(0)}.stepper.play .step::before{animation-name:lineY}}
+
 /* ---------- Einblenden: gestaffelt beim Laden und beim Scrollen in den Viewport ---------- */
 html.anim .rv{opacity:0;transform:translate3d(0,16px,0)}
 html.anim .rv.in{opacity:1;transform:none;transition:opacity 500ms var(--av-ease-out),transform 500ms var(--av-ease-out);transition-delay:var(--d,0ms)}
@@ -576,7 +596,7 @@ function stepper(){
     const cur = (s.s==='current'||s.s==='waiting')?' aria-current="step"':'';
     const sr = {done:'erledigt',current:'aktuell',planned:'geplant',waiting:'wartet auf Sie',recommended:'empfohlen'}[s.s];
     return '<li class="step '+s.s+'"'+cur+'><span class="step__head"><span class="step__label">'+(s.s==='done'?I.check:'')+esc(s.l)+'<span class="sr-only">, '+sr+'</span></span>'+
-      '<span class="tipwrap"><button type="button" class="info" aria-label="Mehr zu '+esc(s.l)+'" aria-describedby="tip-'+s.k+'" aria-expanded="false">'+I.info+'</button><span role="tooltip" id="tip-'+s.k+'" class="tip">'+STAGE_INFO[s.k]+'</span></span></span>'+(s.t?'<span class="step__status">'+sep(esc(s.t))+'</span>':'')+'</li>';
+      '<span class="tipwrap"><button type="button" class="info" aria-label="Mehr zu '+esc(s.l)+'" aria-describedby="tip-'+s.k+'" aria-expanded="false">'+I.info+'</button><span role="tooltip" id="tip-'+s.k+'" class="tip">'+STAGE_INFO[s.k]+'</span></span></span>'+(s.t?'<span class="step__status">'+(s.s==='current'?sep(esc(s.t)).replace(/(\d+) %/,'<span class="cnt num" data-to="$1">$1</span> %'):sep(esc(s.t)))+'</span>':'')+'</li>';
   }).join('')+'</ol></section>';
 }
 
@@ -809,11 +829,39 @@ function render(opts){
   closeMenu();
   wire();
   animate();
-  if(!opts.keepFocus) reveal(main);
+  if(!opts.keepFocus){ reveal(main); playIntro(main); }
+}
+
+/* ---------- Intro-Choreografie ---------- */
+const easeOut=t=>1-Math.pow(1-t,3);
+function countUp(el,to,dur,delay){ el.textContent='0'; setTimeout(()=>{ const t0=performance.now(); (function tick(now){ const k=Math.min(1,(now-t0)/dur); el.textContent=Math.round(to*easeOut(k)); if(k<1) requestAnimationFrame(tick); })(t0); },delay); }
+function whenVisible(el,fn){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); fn(); } },{threshold:.25}); io.observe(el); }
+function playIntro(root){
+  if(reduce.matches || !('IntersectionObserver' in window)) return;
+  /* 1. Farbfläche wischt von links auf, die Schichten des 3D-Körpers landen von oben, dann füllt sich die laufende Schicht */
+  const field=root.querySelector('.hero__field'); if(field) field.classList.add('wipe');
+  const body=root.querySelector('#body3d');
+  if(body){ body.classList.add('build');
+    body.querySelectorAll('.box.current').forEach(bx=>{ const f=bx.style.getPropertyValue('--f'); bx.style.transition='none'; bx.style.setProperty('--f','0');
+      setTimeout(()=>{ bx.style.transition='--f 1000ms var(--av-ease-out)'; bx.style.setProperty('--f',f); },1350); }); }
+  /* 2. Stepper: Linie läuft Stufe für Stufe nach rechts, Haken zeichnen sich, die laufende Stufe wird teal und zählt hoch */
+  const st=root.querySelector('.stepper');
+  if(st){ const steps=[...st.querySelectorAll('.step')]; const SEG=320, START=500;
+    let t=START, lastLine=-1; steps.forEach((s,i)=>{ if(s.classList.contains('done')||s.classList.contains('current')) lastLine=i; });
+    steps.forEach((s,i)=>{ s.style.setProperty('--seg',SEG+'ms'); s.style.setProperty('--sd',t+'ms');
+      const c=s.querySelector('.cnt'); if(c){ c.dataset.delay=t+160; c.textContent='0'; }
+      t += i<=lastLine ? SEG : 70; });
+    st.classList.add('prep');
+    whenVisible(st,()=>{ st.classList.remove('prep'); st.classList.add('play'); st.querySelectorAll('.cnt').forEach(c=>countUp(c,+c.dataset.to,800,+c.dataset.delay)); }); }
+  /* 3. Fortschritt je Bereich: alle Balken gleichzeitig und langsam von links, Werte zählen mit */
+  const band=root.querySelector('.band .progress') && root.querySelector('.band .progress').closest('.band');
+  if(band){ const bars=[...band.querySelectorAll('.progress>span')], cnts=[...band.querySelectorAll('[data-count]')];
+    bars.forEach(b=>{ b.style.transition='none'; b.style.setProperty('--p','0%'); }); cnts.forEach(c=>c.textContent='0');
+    whenVisible(band,()=>{ void band.offsetWidth; bars.forEach(b=>{ b.style.transition='width 1800ms var(--av-ease-out)'; b.style.setProperty('--p',b.dataset.p); }); cnts.forEach(c=>countUp(c,+c.dataset.to,1800,0)); }); }
 }
 
 /* ---------- Gestaffeltes Einblenden ---------- */
-const RV_SEL=['.hero__field','.hero__content > *','.step','.section__head','.page-head > *','.band > .tile','.band-meta','.feed > li','.why > h2','.why__list > li','.why__group > h3','.why > .textlink','.features > .feature','.offers > .offer','.compare > figure','.band-2 > *','.reco > *','.legend','.roadmap-wrap','.notice','.page > .audit','.filters','.split21 > .section > .textlink'].join(',');
+const RV_SEL=['.hero__content > *','.section__head','.page-head > *','.band > .tile','.band-meta','.feed > li','.why > h2','.why__list > li','.why__group > h3','.why > .textlink','.features > .feature','.offers > .offer','.compare > figure','.band-2 > *','.reco > *','.legend','.roadmap-wrap','.notice','.page > .audit','.filters','.split21 > .section > .textlink'].join(',');
 let rvObserver=null;
 function reveal(root){
   if(rvObserver){ rvObserver.disconnect(); rvObserver=null; }
