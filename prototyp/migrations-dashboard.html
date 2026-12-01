@@ -131,6 +131,7 @@ button{font:inherit;color:inherit}
 .hero h1{font-size:clamp(2rem,1.1rem + 3cqi,var(--avd-text-h1));line-height:1.05;letter-spacing:-.045em;max-width:16ch}
 .hero__next{max-width:38rem;font-size:var(--av-text-body)}
 .hero__next strong{font-weight:700}
+.client-logo{align-self:flex-start;display:inline-grid;place-items:center;width:10rem;height:3.5rem;border:1px dashed var(--av-grey-300);color:var(--av-muted);font-size:var(--av-text-meta);font-weight:500}
 .facts-wrap{container:facts / inline-size;margin-top:var(--av-space-2)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--av-space-4) var(--av-space-5);margin:0 0 0 calc(-1 * var(--inset));padding:var(--av-space-4) var(--inset);background:var(--av-grey-50);max-width:calc(40rem + var(--inset))}
 @container facts (min-width:32rem){.facts{grid-template-columns:repeat(4,auto);justify-content:space-between}}
@@ -371,7 +372,7 @@ dialog.lb::backdrop{background:rgb(0 0 0 / 82%)}
 
 /* ---------- Prototyp-Steuerung ---------- */
 .proto{margin:var(--av-space-7) var(--av-space-4) 0;background:var(--av-white);border:2px solid var(--av-black);font-size:var(--av-text-sm)}
-.proto summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:.5rem;padding:0 1rem;font-weight:700}
+.proto summary{white-space:nowrap;cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:.5rem;padding:0 1rem;font-weight:700}
 .proto summary::-webkit-details-marker{display:none}
 .proto summary::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--av-teal-text)}
 .proto__body{padding:0 1rem 1rem;display:grid;gap:.75rem}
@@ -548,7 +549,7 @@ function body3d(){
 function hero(o){
   return '<section class="hero" data-field="'+o.field+'" aria-labelledby="h1">'+
     '<div class="hero__field">'+(o.visual||'')+'</div><div class="hero__dots" aria-hidden="true"></div>'+
-    '<div class="hero__content">'+(o.meta?'<p class="meta">'+sep(o.meta)+'</p>':'')+'<h1 id="h1">'+o.h1+'</h1>'+
+    '<div class="hero__content"><div class="client-logo" role="img" aria-label="Logo CeramTec"><span aria-hidden="true">Kundenlogo</span></div>'+(o.meta?'<p class="meta">'+sep(o.meta)+'</p>':'')+'<h1 id="h1">'+o.h1+'</h1>'+
     (o.next?'<p class="hero__next">'+o.next+'</p>':'')+
     (o.action?'<div class="hero__actions">'+o.action+'</div>':'')+
     (o.facts?'<div class="facts-wrap"><dl class="facts" aria-label="Kurzinfos">'+o.facts.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>').join('')+'</dl></div>':'')+'</div></section>';
