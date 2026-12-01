@@ -78,12 +78,13 @@ button{font:inherit;color:inherit}
 .nav .pill{margin-left:auto;font-size:.75rem;font-weight:600;color:var(--av-muted)}
 .main{container:main / inline-size;min-width:0;padding-block:var(--av-space-6) var(--av-space-9);padding-left:max(var(--inset),env(safe-area-inset-left,0px));padding-right:max(var(--inset),env(safe-area-inset-right,0px))}
 /* Seitenrand = Innenabstand: Container mit Fläche schließen bündig an Seitenleiste bzw. Bildschirmrand an */
-.page{max-width:72rem;display:grid;gap:var(--av-space-7)}
+.page{--section-gap:6rem;max-width:72rem;display:grid;gap:var(--section-gap)}
+@container main (max-width:599px){.page{--section-gap:4rem}}
 .page>.hero,.page>.page-head{margin-bottom:var(--av-space-4)}
-/* Bereiche werden durch eine sehr blasse 1-px-Haarlinie mittig im Abstand getrennt */
+/* Bereiche werden durch eine sehr blasse 1-px-Haarlinie mittig im Abstand getrennt; sie läuft über die volle Breite des Inhaltsbereichs (Seitenleiste bis Fensterrand) */
 .page>*+*{position:relative}
-.page>*+*::before{content:"";position:absolute;left:var(--bl,0px);right:var(--bl,0px);top:calc(var(--av-space-7) / -2);height:1px;background:var(--av-grey-100);pointer-events:none}
-.page>.hero+*::before{top:calc((var(--av-space-7) + var(--av-space-4)) / -2)}
+.page>*+*::before{content:"";position:absolute;left:calc(var(--bl,0px) - var(--inset));right:calc(-1 * (100cqi - 100% + var(--inset) + var(--bl,0px)));top:calc(var(--section-gap) / -2);height:1px;background:var(--av-grey-100);pointer-events:none}
+.page>.hero+*::before{top:calc((var(--section-gap) + var(--av-space-4)) / -2)}
 .page>.why,.page>.band-2,.page>.audit{--bl:var(--inset)}
 .hero__content>.meta,.page-head>.meta{margin-bottom:calc(var(--av-space-2) - var(--av-space-5))}
 .page-head>.meta{margin-bottom:calc(var(--av-space-2) - var(--av-space-4))}
