@@ -171,16 +171,27 @@ button{font:inherit;color:inherit}
 /* ---------- K-03 Stepper ---------- */
 .stepper{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0}
 .step{border-top:4px solid var(--av-grey-300);padding:var(--av-space-3) var(--av-space-5) 0 0;display:grid;gap:var(--av-space-1);align-content:start;min-width:0}
-.step__label{font-weight:600;font-size:var(--av-text-sm);line-height:1.3;display:flex;gap:.375rem;align-items:flex-start;min-width:0;overflow-wrap:break-word;hyphens:auto}
+.step__label{font-weight:600;font-size:var(--av-text-sm);line-height:1.3;display:flex;gap:.375rem;align-items:flex-start;min-width:0;overflow-wrap:break-word}
 .step__label svg{flex:none;width:1.05rem;height:1.05rem;margin-top:.1rem}
 .step__status{font-size:var(--av-text-meta);color:var(--av-muted);font-weight:500;line-height:1.4}
+.step{position:relative}
+.step__head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 .125rem;min-width:0}
+.step__head>.step__label{flex:0 1 auto;min-width:min-content}
+.tipwrap{position:static;flex:none;margin-top:-.125rem}
+.info{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;padding:0;border:0;border-radius:50%;background:none;color:var(--av-grey-700);cursor:help}
+.info svg{width:1.05rem;height:1.05rem}
+.info:hover,.info[aria-expanded="true"]{color:var(--av-black)}
+.tip{position:absolute;z-index:30;left:0;top:calc(100% + .5rem);width:max-content;max-width:min(17rem,calc(100cqi - 2rem));padding:.75rem 1rem;background:var(--av-black);color:var(--av-white);font-size:var(--av-text-sm);font-weight:500;line-height:1.5;display:none}
+.tip.right{left:auto;right:0}
+.tipwrap:hover .tip,.tipwrap:focus-within .tip,.tipwrap.open .tip{display:block}
+.tipwrap.dismissed .tip{display:none}
 .step.done{border-top-color:var(--av-black)}
 .step.current{border-top-color:var(--av-teal-text)}
 .step.current .step__label{color:var(--av-teal-text);font-weight:700}
 .step.waiting{border-top-style:dashed;border-top-color:var(--av-teal-text)}
 .step.waiting .step__status{color:var(--av-black);font-weight:600}
 .step.recommended{border-top-style:dashed}
-@container main (max-width:1079px){.stepper{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:var(--av-space-5)}}
+@container main (max-width:1199px){.stepper{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:var(--av-space-5)}}
 @container main (max-width:599px){
   .stepper{grid-template-columns:1fr;row-gap:0}
   .step{border-top:0;border-left:4px solid var(--av-grey-300);padding:var(--av-space-2) 0 var(--av-space-2) var(--av-space-4);grid-template-columns:1fr auto;align-items:baseline;gap:var(--av-space-3)}
@@ -224,10 +235,10 @@ button{font:inherit;color:inherit}
 .why__group h3.group{font-size:var(--av-text-sm);font-weight:600;color:var(--av-muted);margin-bottom:var(--av-space-4)}
 
 /* ---------- K-08 Feed ---------- */
-.feed{display:grid;gap:var(--av-space-5)}
-.feed__item{display:grid;gap:var(--av-space-2)}
+.feed{display:grid;gap:var(--av-space-3)}
+.feed__item{display:grid;gap:var(--av-space-2);background:var(--av-grey-50);padding:var(--inset);margin-inline:calc(-1 * var(--inset))}
 .feed__item p{font-size:var(--av-text-sm);line-height:1.6}
-.feed__item.milestone p{font-weight:700;display:flex;gap:.5rem}
+.feed__item.milestone p:not(.meta){font-weight:700;display:flex;gap:.5rem}
 .feed__item.milestone svg{flex:none;width:1.15rem;height:1.15rem;margin-top:.2rem}
 .feed__item.yourturn{background:var(--av-eiscyan);padding:var(--inset);margin-inline:calc(-1 * var(--inset))}
 .feed__item.yourturn .meta{color:var(--av-black)}
@@ -384,7 +395,7 @@ dialog.lb::backdrop{background:rgb(0 0 0 / 82%)}
   </div>
 </header>
 
-<div class="shell">
+<div class="shell" lang="de">
   <nav class="sidebar" id="sidebar" aria-label="Migration"></nav>
   <div class="overlay" id="overlay"></div>
   <main class="main" id="main" tabindex="-1"></main>
@@ -421,6 +432,7 @@ const I = {
   arrow:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 24h27M26 13l11 11-11 11"/></svg>',
   arrowSm:'<svg class="kpi__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
   hand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 };
 
@@ -463,6 +475,17 @@ const FEED = [
 ];
 const FEED_CUSTOMER = {id:'fc', date:'Heute', area:'Projekt', who:'Projektleitung', text:'Sie sind dran: Die neue Website ist bereit für Ihren Test. Der Testleitfaden zeigt Ihnen in 20 Minuten, worauf Sie achten sollten.', yourturn:true, isNew:true};
 const FEED_LIVE = {id:'fl', date:'26.01.2027', area:'Projekt', who:'Projektleitung', text:'Ihre neue Website ist live.', milestone:true, isNew:true};
+
+const STAGE_INFO = {
+  info:'Wir zeigen Ihnen, warum ein Update jetzt sinnvoll ist, wie lange Ihre Version gepflegt wird und wie aufwendig der Umstieg wird.',
+  order:'Nach Ihrer Freigabe legen wir Starttermin, geplanten Go-live und Ihre Ansprechpartner fest.',
+  ana:'Wir prüfen Inhaltselemente, Erweiterungen und Altlasten. Daraus ergibt sich der genaue Umfang der Migration.',
+  be:'Wir heben Inhaltselemente und Eingabemasken auf TYPO3 14 und entfernen dabei Felder, die nichts bewirken.',
+  fe:'Seitenvorlagen, Skripte und Styles werden umgestellt. Dabei entfernen wir Ballast wie jQuery, damit Seiten schneller laden.',
+  qa:'Erst testen wir intern, dann prüfen Sie die neue Website mit unserem Leitfaden. Gefundene Punkte beheben wir vor dem Go-live.',
+  go:'Die neue Website geht live. Danach messen wir die Ladezeiten erneut, damit Sie die Verbesserung schwarz auf weiß sehen.',
+  end:'Im Abschlussgespräch zeigen wir Ihnen die Ergebnisse und empfehlen sinnvolle nächste Schritte, etwa ein SEO/GEO-Audit.'
+};
 
 /* ---------- Ableitungen (Abschnitt 10) ---------- */
 function overall(p){ const h=HOURS; return Math.round((h.be*p.be + h.fe*p.fe + h.qa*p.qa)/(h.be+h.fe+h.qa)); }
@@ -527,7 +550,8 @@ function stepper(){
   return '<section class="section" aria-labelledby="stepH"><h2 id="stepH" class="sr-only">Phasen der Migration</h2><ol class="stepper" style="--n:'+st.length+'">'+st.map(s=>{
     const cur = (s.s==='current'||s.s==='waiting')?' aria-current="step"':'';
     const sr = {done:'erledigt',current:'aktuell',planned:'geplant',waiting:'wartet auf Sie',recommended:'empfohlen'}[s.s];
-    return '<li class="step '+s.s+'"'+cur+'><span class="step__label">'+(s.s==='done'?I.check:'')+esc(s.l)+'<span class="sr-only">, '+sr+'</span></span>'+(s.t?'<span class="step__status">'+sep(esc(s.t))+'</span>':'')+'</li>';
+    return '<li class="step '+s.s+'"'+cur+'><span class="step__head"><span class="step__label">'+(s.s==='done'?I.check:'')+esc(s.l)+'<span class="sr-only">, '+sr+'</span></span>'+
+      '<span class="tipwrap"><button type="button" class="info" aria-label="Mehr zu '+esc(s.l)+'" aria-describedby="tip-'+s.k+'" aria-expanded="false">'+I.info+'</button><span role="tooltip" id="tip-'+s.k+'" class="tip">'+STAGE_INFO[s.k]+'</span></span></span>'+(s.t?'<span class="step__status">'+sep(esc(s.t))+'</span>':'')+'</li>';
   }).join('')+'</ol></section>';
 }
 
@@ -538,7 +562,7 @@ function progressTiles(){
     {k:'fe',t:'Frontend',ctx:Math.round(20*p.fe/100)+' von 20 Seitenvorlagen umgesetzt'},
     {k:'qa',t:'QA & Kundentest',ctx:p.qa===0?'startet am 12. Januar':(p.qa>=100?'alle 42 Testpunkte geprüft':Math.round(42*p.qa/100)+' von 42 Testpunkten geprüft')}
   ];
-  return '<section class="section" aria-labelledby="progH"><div class="section__head"><h2 id="progH">Fortschritt je Bereich</h2></div><div class="band" style="--band:var(--av-himmelblau)">'+T.map(x=>
+  return '<section class="section" aria-labelledby="progH"><div class="section__head"><h2 id="progH">Fortschritt je Bereich</h2><p class="meta">'+sep('Stand 01.12.2026 · wird zu geeigneten Zeitpunkten aktualisiert, etwa nach Meilensteinen')+'</p></div><div class="band" style="--band:var(--av-himmelblau)">'+T.map(x=>
     '<div class="tile"><h3 class="tile__title">'+(p[x.k]>=100?I.check:'')+x.t+'</h3>'+
     '<p class="stat num"><span data-count data-from="'+pv[x.k]+'" data-to="'+p[x.k]+'">'+pv[x.k]+'</span><small>%</small></p>'+
     '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p[x.k]+'" aria-valuetext="'+p[x.k]+' Prozent, '+x.t+'"><span style="--p:'+pv[x.k]+'%" data-p="'+p[x.k]+'%"></span></div>'+
@@ -824,6 +848,13 @@ function wire(){
   const tbtn=document.getElementById('termBtn');
   if(tbtn) tbtn.addEventListener('click',e=>{e.preventDefault();tbtn.textContent='Terminwunsch gesendet';say('Terminwunsch an die Projektleitung gesendet.');});
 }
+/* Info-Tooltips (WCAG 1.4.13: per Hover und Fokus, bleibt beim Überfahren stehen, Escape schließt) */
+function placeTip(w){ const t=w.querySelector('.tip'); t.classList.remove('right'); const r=t.getBoundingClientRect(), m=document.getElementById('main').getBoundingClientRect(); if(r.right>m.right-8) t.classList.add('right'); }
+let activeTip=null;
+document.addEventListener('mouseover',e=>{ const w=e.target.closest&&e.target.closest('.tipwrap'); if(w&&w!==activeTip){ w.classList.remove('dismissed'); activeTip=w; placeTip(w); } if(!w) activeTip=null; });
+document.addEventListener('focusin',e=>{ const w=e.target.closest&&e.target.closest('.tipwrap'); if(w){ w.classList.remove('dismissed'); activeTip=w; placeTip(w); } });
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.info'); document.querySelectorAll('.tipwrap.open').forEach(w=>{ if(!b||w!==b.parentElement){ w.classList.remove('open'); w.querySelector('.info').setAttribute('aria-expanded','false'); } }); if(b){ const w=b.parentElement, o=!w.classList.contains('open'); w.classList.toggle('open',o); w.classList.remove('dismissed'); b.setAttribute('aria-expanded',String(o)); placeTip(w); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.tipwrap').forEach(w=>{ if(w===activeTip||w.contains(document.activeElement)||w.classList.contains('open')){ w.classList.add('dismissed'); w.classList.remove('open'); const b=w.querySelector('.info'); b&&b.setAttribute('aria-expanded','false'); } }); } });
 lb.addEventListener('close',()=>{ if(lbOpener) lbOpener.focus(); });
 document.getElementById('lbClose').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{ if(e.target===lb) lb.close(); });
