@@ -129,10 +129,6 @@ button{font:inherit;color:inherit}
 .arrow-link--sm .av-arrow{--size:2.25rem;border-width:2px}
 .tile .arrow-link{margin-top:var(--av-space-3);justify-self:start}
 .why .arrow-link,.section .arrow-link{justify-self:start}
-.section__foot{display:flex;justify-content:flex-end}
-.pager{display:flex;flex-wrap:wrap;gap:var(--av-space-4) var(--av-space-7);align-items:center}
-.pager .arrow-link:first-child{font-size:var(--av-text-body)}
-/* Interne Ansicht: Meilensteine pflegen */
 .cm{max-width:min(36rem,92vw)}
 .cm__body{padding:var(--inset);display:grid;gap:var(--av-space-5)}
 .cm__topic{font-weight:700;font-size:var(--av-text-body)}
@@ -142,26 +138,29 @@ button{font:inherit;color:inherit}
 .cm__mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--av-space-3) var(--av-space-4);margin-top:var(--av-space-1)}
 .cm__addr{font-weight:600;font-size:var(--av-text-body);user-select:all;overflow-wrap:anywhere}
 .cm__form{display:grid;gap:var(--av-space-2)}
-.cm__form label,.cm__intern label{font-weight:600;font-size:var(--av-text-sm)}
+.cm__form label{font-weight:600;font-size:var(--av-text-sm)}
 .av-input,.av-textarea{width:100%;min-height:3.25rem;padding:.75rem;border:2px solid var(--av-black);border-radius:0;font:inherit;font-size:var(--av-text-sm);background:var(--av-white);color:var(--av-black)}
 .cm__form .av-btn{justify-self:start;margin-top:var(--av-space-2)}
 .cm__done{display:flex;gap:.5rem;font-weight:600}
 .cm__done svg{flex:none;width:1.25rem;height:1.25rem;margin-top:.15rem}
-.cm__intern{border-top:1px solid var(--av-grey-300);padding-top:var(--av-space-5);display:grid;gap:var(--av-space-3)}
-.cm__intern .row{display:flex;flex-wrap:wrap;gap:var(--av-space-3)}
 .rel-btn{background:none;border:0;padding:0;min-height:2.75rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:var(--av-text-meta);font-weight:600}
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--av-space-3)}
+.ring-tile{margin:0;background:var(--av-grey-50);padding:var(--inset);display:flex;align-items:center;gap:var(--inset);min-width:0}
+.ring{position:relative;flex:none;width:10rem;height:10rem}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring__track{stroke:var(--av-grey-100)}
+.ring__from{stroke:var(--av-black)}
+.ring__to{stroke:var(--av-teal-text);stroke-linecap:butt}
+.ring__val{position:absolute;inset:0;display:grid;place-items:center;font-size:var(--avd-text-kpi);font-weight:700;letter-spacing:-.045em;line-height:1}
+.ring-tile figcaption{display:grid;gap:var(--av-space-2);min-width:0}
+.ring__label{font-weight:700;font-size:var(--av-text-body)}
+.ring__sub{font-size:var(--av-text-sm);line-height:1.5}
+.ring__delta{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--av-space-3)}
+.ring__delta strong{font-size:var(--av-text-body)}
+@container main (max-width:479px){.ring-tile{flex-direction:column;align-items:flex-start}}
 .page-head .facts{margin-left:0;max-width:40rem}
 .ms-list{display:grid;gap:var(--av-space-3)}
-.ms{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--av-space-2) var(--av-space-5);align-items:start;background:var(--av-grey-50);padding:var(--inset)}
-.ms.is-next{box-shadow:inset 0 0 0 2px var(--av-black)}
-.ms__cb{width:1.5rem;height:1.5rem;margin:.1rem 0 0;accent-color:var(--av-black);cursor:pointer}
-.ms__body{display:grid;gap:var(--av-space-2);min-width:0}
-.ms__title{display:flex;gap:.625rem;font-weight:700;cursor:pointer;line-height:1.35}
-.ms__n{color:var(--av-muted);font-weight:600}
-.ms__crit{font-size:var(--av-text-sm);line-height:1.55;max-width:44rem}
-.ms__cust{font-size:var(--av-text-sm);color:var(--av-muted);max-width:44rem}
-.ms__state{display:flex;flex-direction:column;align-items:flex-end;gap:var(--av-space-2)}
-@container main (max-width:599px){.ms{grid-template-columns:auto minmax(0,1fr)}.ms__state{grid-column:2;align-items:flex-start}}
 .textlink{font-weight:600;font-size:var(--av-text-sm);text-underline-offset:.25rem;text-decoration-thickness:2px;display:inline-flex;align-items:center;min-height:2.75rem}
 .av-tag{display:inline-flex;align-items:center;min-height:2rem;padding:0 .875rem;border-radius:999px;background:var(--av-navy);color:var(--av-white);font-size:var(--av-text-meta);font-weight:600;white-space:nowrap}
 .av-tag--light{background:var(--av-white);color:var(--av-black);box-shadow:inset 0 0 0 1.5px var(--av-black)}
@@ -492,7 +491,7 @@ html.anim .hero__field.rv{transform:none}
       <span class="header-project">Migration TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14</span>
     </div>
     <a class="av-header__logo" href="#uebersicht" aria-label="avenit – zur Übersicht"><svg viewBox="0 0 346.5 285.5" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0,145.3v6.3c0,78.9,47.8,134,140.9,134h21.2V0h-21.2C54.8,0,0,54.6,0,145.3Z"/><path d="M189.8,0h-.3v152.4c0,85.6,35.6,133.2,127.8,133.2h29.3V0h-156.8Z"/></svg></a>
-    <div class="av-header__end"><span>CeramTec</span><span class="view-tag" id="viewTag">Kundenansicht</span></div>
+    <div class="av-header__end"><span>CeramTec</span></div>
   </div>
 </header>
 
@@ -524,11 +523,6 @@ html.anim .hero__field.rv{transform:none}
       <label><input type="radio" name="phase" id="ph-migration" value="migration" checked> Migration läuft</label>
       <label><input type="radio" name="phase" id="ph-customer" value="customer"> Wartet auf Kundentest</label>
       <label><input type="radio" name="phase" id="ph-live" value="live"> Live und Abschluss</label>
-    </fieldset>
-    <fieldset>
-      <legend>Ansicht</legend>
-      <label><input type="radio" name="view" id="v-kunde" value="kunde" checked> Kundenansicht</label>
-      <label><input type="radio" name="view" id="v-intern" value="intern"> Interne Ansicht (avenit)</label>
     </fieldset>
     <button class="av-btn" id="simBtn" type="button">Nächsten Meilenstein erreichen</button>
   </div>
@@ -568,7 +562,7 @@ const PRESET_DONE={info:0, migration:5, customer:8, live:10};
 function pctFromMilestones(){ const r={}; ['be','fe','qa'].forEach(a=>{ const all=MS.filter(m=>m.area===a); const tot=all.reduce((x,m)=>x+m.h,0); const d=all.filter(m=>m.done).reduce((x,m)=>x+m.h,0); r[a]=tot?Math.round(d/tot*100):0; }); return r; }
 function applyPreset(ph){ MS.forEach((m,i)=>{ m.done=i<PRESET_DONE[ph]; m.date=m.done?m.plan:null; }); }
 applyPreset('migration');
-const S = { phase:'migration', view:'kunde', pct:pctFromMilestones(), extraFeed:[], requested:{}, feedFilter:'alle' };
+const S = { phase:'migration', pct:pctFromMilestones(), extraFeed:[], requested:{}, feedFilter:'alle' };
 const prev = { overall:null, pct:null };
 
 const WHY = [
@@ -643,7 +637,7 @@ function stages(){
 
 function routesVisible(){
   const ph=S.phase;
-  const r = {uebersicht:true, roadmap:true, updates:ph!=='info', backend:true, frontend:true, seo:false, 'vorher-nachher':ph==='live', 'naechste-schritte':ph==='live', meilensteine:S.view==='intern'&&ph!=='info'};
+  const r = {uebersicht:true, roadmap:true, updates:ph!=='info', backend:true, frontend:true, seo:false, 'vorher-nachher':ph==='live', 'naechste-schritte':ph==='live'};
   return r;
 }
 
@@ -652,8 +646,6 @@ const MR = (...items)=>'<span class="mrow">'+items.filter(Boolean).map((t,i)=>'<
 const sep = s=>MR(...String(s).split(' · '));
 /* Verweise auf Teilbereiche (für alle, die die Seitenleiste nicht nutzen) */
 const go=(href,label,size)=>'<a class="arrow-link'+(size?' arrow-link--'+size:'')+'" href="'+href+'">'+label+'<span class="av-arrow" aria-hidden="true">'+I.arrow+'</span></a>';
-const PAGER={uebersicht:[['roadmap','Roadmap & Phasen'],['backend','Was sich verbessert']],roadmap:[['uebersicht','Zur Übersicht'],['backend','Was sich für die Redaktion ändert']],updates:[['uebersicht','Zur Übersicht'],['backend','Was sich verbessert']],backend:[['frontend','Weiter: Frontend & Performance'],['uebersicht','Zur Übersicht']],frontend:[['vorher-nachher','Weiter: Vorher / Nachher'],['uebersicht','Zur Übersicht']],'vorher-nachher':[['naechste-schritte','Weiter: Nächste Schritte'],['uebersicht','Zur Übersicht']],'naechste-schritte':[['uebersicht','Zur Übersicht']],meilensteine:[['uebersicht','Kundenansicht der Übersicht']]};
-function pager(route){ const vis=routesVisible(); const its=(PAGER[route]||[]).filter(x=>vis[x[0]]&&x[0]!==route); if(!its.length) return ''; return '<nav class="pager" aria-label="Weiter zu">'+its.map(x=>go('#'+x[0],x[1])).join('')+'</nav>'; }
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function body3d(){
@@ -803,7 +795,7 @@ const SCREENS = {
   frontend(){
     const live=S.phase==='live';
     return '<div class="page-head"><p class="meta">'+sep((S.phase==='info'?'Vorschau · ':'')+'Was sich verbessert')+'</p><h1 id="h1">Frontend und Performance: <span class="av-hl">schneller.</span></h1><p>Was Ihre Besucherinnen und Besucher merken und was sich unter der Haube verbessert.</p></div>'+
-      (live?kpiBand():'')+
+      (S.phase!=='info'?perfRings():'')+
       whyGrouped(['Frontend','Technik und Qualität']);
   },
 
@@ -817,22 +809,6 @@ const SCREENS = {
       '<section class="band-2" aria-label="Stimme und nächster Schritt">'+
       '<figure class="story on-black"><blockquote><span class="q">„</span>Unsere Redaktion findet sich schneller zurecht, und die Seite fühlt sich einfach flotter an.<span class="q">“</span></blockquote><footer><b>Julia H.</b>Online-Redaktion, CeramTec</footer></figure>'+
       auditTeaser('h2')+'</section>';
-  },
-
-  meilensteine(){
-    const p=S.pct, nx=MS.find(m=>!m.done);
-    const areas=['be','fe','qa','go'];
-    return '<div class="page-head"><p class="meta">'+sep('Intern · nur für avenit sichtbar')+'</p><h1 id="h1">Meilensteine <span class="av-hl">pflegen.</span></h1>'+
-      '<p>Haken setzen, sobald ein Meilenstein erreicht ist. Fortschritt, Stepper und 3D-Körper der Kundenansicht rechnen sich daraus neu. Zusätzlich entsteht ein Feed-Eintrag, der zur Freigabe in die Review-Queue geht.</p>'+
-      '<div class="facts-wrap"><dl class="facts" aria-label="Fortschritt aus Meilensteinen"><div><dt>Backend</dt><dd>'+p.be+' %</dd></div><div><dt>Frontend</dt><dd>'+p.fe+' %</dd></div><div><dt>QA &amp; Kundentest</dt><dd>'+p.qa+' %</dd></div><div><dt>Gesamt</dt><dd>'+overall(p)+' %</dd></div></dl></div></div>'+
-      areas.map(a=>{ const ms=MS.filter(m=>m.area===a), d=ms.filter(m=>m.done).length, h=ms.reduce((x,m)=>x+m.h,0);
-        return '<section class="section" aria-labelledby="msh-'+a+'"><div class="section__head"><h2 id="msh-'+a+'">'+AREA_LABEL[a]+'</h2><p class="meta">'+sep(d+' von '+ms.length+' erreicht · '+String(h).replace('.',',')+' h geschätzt')+'</p></div><ul class="ms-list">'+
-        ms.map(m=>'<li class="ms'+(m.done?' is-done':'')+(m===nx?' is-next':'')+'"><input type="checkbox" class="ms__cb" id="cb-'+m.id+'" data-ms="'+m.id+'"'+(m.done?' checked':'')+' aria-describedby="crit-'+m.id+'">'+
-          '<div class="ms__body"><label class="ms__title" for="cb-'+m.id+'"><span class="ms__n">'+m.n+'</span>'+esc(m.t)+'</label>'+
-          '<p class="ms__crit" id="crit-'+m.id+'">Erreicht, wenn: '+esc(m.crit)+'</p>'+
-          '<p class="meta">'+sep('Tickets: '+esc(m.tickets)+' · Schätzung '+String(m.h).replace('.',',')+' h'+(m.done?' · erreicht am '+m.date:' · geplant '+m.plan))+'</p>'+
-          '<p class="ms__cust">Text für den Kunden: „'+esc(m.cust)+'“</p></div>'+
-          '<div class="ms__state">'+(m.done?(m.date==='Heute'?'<span class="av-tag av-tag--ice">Feed-Eintrag in Review</span>':'<span class="av-tag av-tag--light">Im Feed veröffentlicht</span>'):(m===nx?'<span class="av-tag av-tag--ice">Als Nächstes</span>':''))+(m.customer?'<span class="av-tag av-tag--ice">Kunde aktiv</span>':'')+'</div></li>').join('')+'</ul></section>'; }).join('');
   },
 
   'naechste-schritte'(){
@@ -854,6 +830,21 @@ const SCREENS = {
 
 function effort(){
   return '<div class="effort"><p class="meta">Aufwands-Einschätzung</p><p class="stat" aria-label="Aufwand M, mittel">M</p><p style="font-weight:600;font-size:var(--av-text-sm)">Mittlerer Aufwand, weil:</p><ul><li>23 eigene Inhaltselemente</li><li>3 eigene Erweiterungen</li><li>jQuery-Abhängigkeiten im Frontend</li><li>Sprung über zwei Versionen (12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14)</li></ul></div>';
+}
+
+/* Große Zahlenwerte: Lighthouse/PageSpeed-Scores (0–100), nur verbesserte Werte (Spezifikation 5.1) */
+const PERF={ base:'Google Lighthouse (PageSpeed) · Startseite · mobil · vorher: Live-Website mit TYPO3 12 · nachher: Migrationsumgebung mit TYPO3 14 · Beispielwerte aus der Lithofin-Migration',
+  items:[{t:'Performance',from:52,to:88,sub:'Wie schnell die Seite lädt und reagiert'},{t:'Best Practices',from:96,to:100,sub:'Sicherheit und moderne Webstandards'}] };
+/* Ring: Schwarz = Stand vorher, Teal = Verbesserung (vorher → nachher) */
+function ring(a,b,cls,C){ const len=(C*(b-a)/100).toFixed(2); return '<circle class="'+cls+'" cx="60" cy="60" r="52" data-len="'+len+'" style="stroke-dasharray:'+len+' '+C+';stroke-dashoffset:'+(-C*a/100).toFixed(2)+'"/>'; }
+function perfRings(){
+  const C=(2*Math.PI*52).toFixed(2);
+  return '<section class="section perf" aria-labelledby="perfH"><div class="section__head"><h2 id="perfH">Messbar schneller</h2></div><div class="rings">'+
+    PERF.items.map(k=>'<figure class="ring-tile" data-from="'+k.from+'"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring__track" cx="60" cy="60" r="52"/>'+ring(0,k.from,'ring__from',C)+ring(k.from,k.to,'ring__to',C)+'</svg>'+
+      '<span class="ring__val num" aria-hidden="true"><span data-ring-to="'+k.to+'">'+k.to+'</span></span></div>'+
+      '<figcaption><span class="ring__label">'+k.t+'</span><span class="ring__sub">'+k.sub+'</span><span class="ring__delta"><span class="meta">vorher '+k.from+'</span><strong class="num">+'+(k.to-k.from)+' Punkte</strong></span>'+
+      '<span class="sr-only">'+k.t+': vorher '+k.from+', nachher '+k.to+' von 100 Punkten, plus '+(k.to-k.from)+' Punkte.</span></figcaption></figure>').join('')+
+    '</div><div class="legend"><span><i class="sw" aria-hidden="true" style="background:var(--av-black)"></i>Stand vorher</span><span><i class="sw" aria-hidden="true" style="background:var(--av-teal-text)"></i>Verbesserung durch die Migration</span></div><p class="band-meta">'+sep(PERF.base)+'</p></section>';
 }
 
 function kpiBand(){
@@ -900,8 +891,7 @@ function roadmapBlock(){
 const NAV=[
   {label:'',aria:'Migration',items:[['uebersicht','Übersicht'],['roadmap','Roadmap & Phasen'],['updates','Updates']]},
   {label:'Was sich verbessert',items:[['backend','Backend & Redaktion'],['frontend','Frontend & Performance'],['seo','SEO / GEO']]},
-  {label:'Ergebnis',items:[['vorher-nachher','Vorher / Nachher'],['naechste-schritte','Nächste Schritte']]},
-  {label:'Intern',items:[['meilensteine','Meilensteine pflegen']]}
+  {label:'Ergebnis',items:[['vorher-nachher','Vorher / Nachher'],['naechste-schritte','Nächste Schritte']]}
 ];
 const PROTO=document.getElementById('proto');
 function renderNav(route){
@@ -928,8 +918,7 @@ function render(opts){
   renderNav(route);
   const main=document.getElementById('main');
   main.innerHTML='<div class="page">'+SCREENS[route]()+'</div>';
-  const titles={uebersicht:'Übersicht',roadmap:'Roadmap & Phasen',updates:'Updates',backend:'Backend & Redaktion',frontend:'Frontend & Performance','vorher-nachher':'Vorher / Nachher','naechste-schritte':'Nächste Schritte',meilensteine:'Meilensteine pflegen'};
-  document.getElementById('viewTag').textContent = S.view==='intern'?'Interne Ansicht':'Kundenansicht';
+  const titles={uebersicht:'Übersicht',roadmap:'Roadmap & Phasen',updates:'Updates',backend:'Backend & Redaktion',frontend:'Frontend & Performance','vorher-nachher':'Vorher / Nachher','naechste-schritte':'Nächste Schritte'};
   document.title = titles[route]+' | Migrations-Dashboard CeramTec';
   if(lastRoute!==null && lastRoute!==route && !opts.keepFocus){ main.focus({preventScroll:true}); window.scrollTo(0,0); }
   lastRoute=route;
@@ -961,6 +950,13 @@ function playIntro(root){
     st.style.setProperty('--ld',(t+60)+'ms');
     st.classList.add('prep');
     whenVisible(st,()=>{ st.classList.remove('prep'); st.classList.add('play'); st.querySelectorAll('.cnt').forEach(c=>countUp(c,+c.dataset.to,800,+c.dataset.delay)); }); }
+  /* 2b. Große Zahlenwerte: Ringe laufen von 0 auf den Nachher-Wert, Zahl zählt mit */
+  const perf=root.querySelector('.perf');
+  if(perf){ const C=(2*Math.PI*52).toFixed(2); const arcs=[...perf.querySelectorAll('.ring__to,.ring__from')];
+    arcs.forEach(a=>{ a.style.transition='none'; a.style.strokeDasharray='0 '+C; });
+    const nums=[...perf.querySelectorAll('[data-ring-to]')]; nums.forEach(n=>n.textContent='0');
+    whenVisible(perf,()=>{ void perf.offsetWidth; arcs.forEach(a=>{ const gain=a.classList.contains('ring__to'); a.style.transition='stroke-dasharray '+(gain?1200:900)+'ms var(--av-ease-out) '+(gain?850:0)+'ms'; a.style.strokeDasharray=a.dataset.len+' '+C; });
+      nums.forEach(n=>{ const fr=+n.closest('.ring-tile').dataset.from; countUp(n,fr,900,0); setTimeout(()=>{ const t0=performance.now(), to=+n.dataset.ringTo; (function tick(now){ const k=Math.min(1,(now-t0)/1200); n.textContent=Math.round(fr+(to-fr)*easeOut(k)); if(k<1) requestAnimationFrame(tick); })(t0); },900); }); }); }
   /* 3. Fortschritt je Bereich: alle Balken gleichzeitig und langsam von links, Werte zählen mit */
   const band=root.querySelector('.band .progress') && root.querySelector('.band .progress').closest('.band');
   if(band){ const bars=[...band.querySelectorAll('.progress>span')], cnts=[...band.querySelectorAll('[data-count]')];
@@ -969,7 +965,7 @@ function playIntro(root){
 }
 
 /* ---------- Gestaffeltes Einblenden ---------- */
-const RV_SEL=['.hero__content > *','.section__head','.page-head > *','.band > .tile','.band-meta','.feed > li','.why > h2','.why__list > li','.why__group > h3','.why > .textlink','.features > .feature','.offers > .offer','.compare > figure','.band-2 > *','.reco > *','.legend','.roadmap-wrap','.notice','.page > .audit','.filters','.pager','.section__foot','.ms-list > li','.tile .arrow-link'].join(',');
+const RV_SEL=['.hero__content > *','.section__head','.page-head > *','.band > .tile','.band-meta','.feed > li','.why > h2','.why__list > li','.why__group > h3','.why > .textlink','.features > .feature','.offers > .offer','.compare > figure','.band-2 > *','.reco > *','.legend','.roadmap-wrap','.notice','.page > .audit','.filters','.tile .arrow-link','.rings > .ring-tile'].join(',');
 let rvObserver=null;
 function reveal(root){
   if(rvObserver){ rvObserver.disconnect(); rvObserver=null; }
@@ -1065,7 +1061,6 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.tipwrap').forEach(w=>{ if(w===activeTip||w.contains(document.activeElement)||w.classList.contains('open')){ w.classList.add('dismissed'); w.classList.remove('open'); const b=w.querySelector('.info'); b&&b.setAttribute('aria-expanded','false'); } }); } });
 /* ---------- Kontakt-Modal: Projektleitung (aus Jira oder manuell gepflegt) ---------- */
 const CONTACT={name:'Marco S.', role:'Projektleitung', email:'projektleitung@avenit.de', source:'jira', epic:'HAE-260'};
-const JIRA_CONTACT={...CONTACT};
 const cm=document.getElementById('cm'); let cmCtx=null;
 function initials(n){ return n.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase(); }
 function renderContact(){
@@ -1078,16 +1073,11 @@ function renderContact(){
     '<a class="textlink" href="mailto:'+esc(c.email)+'?subject='+subj+'">E-Mail-Programm öffnen</a></div>'+
     (sent?'<p class="cm__done" role="status">'+I.check+'<span>Ihre Anfrage ist vorgemerkt. '+esc(c.name)+' meldet sich in der Regel innerhalb von zwei Werktagen.</span></p>':
      '<form class="cm__form" id="cmForm"><label for="cmMsg">Nachricht an '+esc(c.name)+' (optional)</label><textarea class="av-textarea" id="cmMsg" rows="3" placeholder="Zum Beispiel: Wann passt ein kurzer Termin?"></textarea><button class="av-btn" type="submit">Anfrage senden</button></form>')+
-    (S.view==='intern'?'<section class="cm__intern" aria-labelledby="cmInt"><p class="meta" id="cmInt">'+sep('Intern · nur für avenit sichtbar')+'</p>'+
-      '<p style="font-size:var(--av-text-sm)">'+(c.source==='jira'?'Automatisch aus Jira: verantwortliche Person des Epics '+esc(c.epic)+'. Ändert sich die Zuständigkeit in Jira, zieht das Dashboard sie nach.':'Manuell gesetzt. Jira-Änderungen werden ignoriert, bis die Jira-Daten wieder übernommen werden.')+'</p>'+
-      '<form id="cmEdit" class="cm__form"><label for="cmName">Name</label><input class="av-input" id="cmName" value="'+esc(c.name)+'"><label for="cmMail">E-Mail</label><input class="av-input" id="cmMail" type="email" value="'+esc(c.email)+'">'+
-      '<div class="row"><button class="av-btn av-btn--secondary" type="submit">Manuell speichern</button>'+(c.source!=='jira'?'<button class="av-btn av-btn--secondary" type="button" id="cmJira">Wieder aus Jira übernehmen</button>':'')+'</div></form></section>':'');
+    '';
   document.getElementById('cmCopy').addEventListener('click',()=>{ const el=document.getElementById('cmAddr');
     const sel=()=>{ const r=document.createRange(); r.selectNodeContents(el); const s2=getSelection(); s2.removeAllRanges(); s2.addRange(r); };
     try{ navigator.clipboard.writeText(c.email).then(()=>say('E-Mail-Adresse kopiert.'),()=>{ sel(); say('Adresse markiert. Mit Strg+C kopieren.'); }); }catch(e){ sel(); say('Adresse markiert. Mit Strg+C kopieren.'); } });
   const f=document.getElementById('cmForm'); if(f) f.addEventListener('submit',e=>{ e.preventDefault(); S.requested[cmCtx.key]=true; renderContact(); say('Anfrage vorgemerkt.'); render({keepFocus:true}); });
-  const ed=document.getElementById('cmEdit'); if(ed) ed.addEventListener('submit',e=>{ e.preventDefault(); CONTACT.name=document.getElementById('cmName').value.trim()||CONTACT.name; CONTACT.email=document.getElementById('cmMail').value.trim()||CONTACT.email; CONTACT.source='manuell'; renderContact(); say('Ansprechpartner manuell gespeichert.'); });
-  const jb=document.getElementById('cmJira'); if(jb) jb.addEventListener('click',()=>{ Object.assign(CONTACT,JIRA_CONTACT); renderContact(); say('Ansprechpartner aus Jira übernommen.'); });
 }
 function openContact(topic,key,opener){ cmCtx={topic,key,opener}; renderContact(); cm.showModal(); document.getElementById('cmClose').focus(); }
 document.getElementById('cmClose').addEventListener('click',()=>cm.close());
@@ -1120,11 +1110,6 @@ function setMilestone(m,done){
   if(done){ const area={be:'Backend',fe:'Frontend'}[m.area]||'Projekt'; S.extraFeed.push({id:'x'+m.id,ms:m.id,date:'Gerade eben',area,who:{be:'Backend-Entwicklung',fe:'Frontend-Entwicklung'}[m.area]||'Projektleitung',text:m.cust,milestone:true,isNew:true}); }
   S.pct=pctFromMilestones();
 }
-document.querySelectorAll('input[name="view"]').forEach(r=>r.addEventListener('change',()=>{
-  S.view=r.value; if(S.view==='intern'&&S.phase==='info'){ document.getElementById('ph-migration').click(); }
-  if(S.view==='intern') location.hash='meilensteine'; else if(currentRoute()==='meilensteine'||location.hash==='#meilensteine') location.hash='uebersicht';
-  render({keepFocus:true}); say('Ansicht: '+r.parentElement.textContent.trim());
-}));
 document.querySelectorAll('input[name="phase"]').forEach(r=>r.addEventListener('change',()=>{
   S.phase=r.value; applyPreset(r.value); S.pct=pctFromMilestones(); S.extraFeed=[]; prev.overall=null; prev.pct=null;
   render({keepFocus:true}); say('Ansicht: '+r.parentElement.textContent.trim());
@@ -1133,7 +1118,7 @@ document.getElementById('simBtn').addEventListener('click',()=>{
   if(S.phase==='info'){ document.getElementById('ph-migration').click(); return; }
   const m=MS.find(x=>!x.done); if(!m){ say('Alle Meilensteine sind erreicht.'); return; }
   setMilestone(m,true);
-  if(location.hash && !['uebersicht','updates','meilensteine'].includes(currentRoute())){ location.hash='uebersicht'; }
+  if(location.hash && !['uebersicht','updates'].includes(currentRoute())){ location.hash='uebersicht'; }
   render({keepFocus:true});
   say(m.n+' '+m.t+' erreicht. Fortschritt '+overall(S.pct)+' Prozent.');
 });
