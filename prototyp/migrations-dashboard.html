@@ -130,20 +130,36 @@ button{font:inherit;color:inherit}
 .tile .arrow-link{margin-top:var(--av-space-3);justify-self:start}
 .why .arrow-link,.section .arrow-link{justify-self:start}
 .sec-btn{justify-self:start;white-space:nowrap}
-.cm{max-width:min(36rem,92vw)}
-.cm__body{padding:var(--inset);display:grid;gap:var(--av-space-5)}
-.cm__topic{font-weight:700;font-size:var(--av-text-body)}
-.cm__person{display:flex;align-items:center;gap:var(--av-space-4)}
-.cm__avatar{flex:none;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--av-eiscyan);display:grid;place-items:center;font-weight:700}
-.cm__name{font-weight:700}
-.cm__mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--av-space-3) var(--av-space-4);margin-top:var(--av-space-1)}
-.cm__addr{font-weight:600;font-size:var(--av-text-body);user-select:all;overflow-wrap:anywhere}
+/* ---------- K-19 Kontakt-Modal ---------- */
+.cm{width:min(38rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:0;background:var(--av-white);color:var(--av-black);overflow:auto;overscroll-behavior:contain}
+.cm::backdrop{background:rgb(0 0 0 / 72%)}
+.cm[open]{animation:cmIn var(--av-dur-base) var(--av-ease-out)}
+@keyframes cmIn{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:none}}
+.cm__close{position:absolute;top:var(--av-space-4);right:var(--av-space-4);width:2.75rem;height:2.75rem;border-radius:50%;border:2px solid var(--av-black);background:var(--av-white);color:var(--av-black);display:grid;place-items:center;cursor:pointer;transition:background-color var(--av-dur-base) var(--av-ease-out),color var(--av-dur-base) var(--av-ease-out)}
+.cm__close:hover{background:var(--av-black);color:var(--av-white)}
+.cm__close svg{width:1.25rem;height:1.25rem}
+.cm__body{display:grid}
+.cm__head{padding:var(--inset);padding-right:calc(var(--inset) + 3rem);display:grid;gap:var(--av-space-3);background:var(--av-eiscyan)}
+.cm__head h2{font-size:var(--avd-text-h2);line-height:1.1;letter-spacing:-.02em;color:var(--av-dunkelviolett);text-wrap:balance}
+.cm__head p{font-size:var(--av-text-sm);line-height:1.6;max-width:30rem}
+.cm__topic{display:inline-flex;align-items:center;gap:.5rem;justify-self:start;max-width:100%;min-height:2rem;padding:.25rem .875rem;line-height:1.35;border-radius:999px;background:var(--av-white);font-size:var(--av-text-meta);font-weight:600}
+.cm__main{padding:var(--inset);display:grid;gap:var(--av-space-5)}
+.cm__person{display:grid;grid-template-columns:auto 1fr;gap:var(--av-space-2) var(--av-space-4);align-items:center;background:var(--av-grey-50);padding:var(--av-space-5)}
+.cm__avatar{width:3.5rem;height:3.5rem;border-radius:50%;background:var(--av-lavendel);display:grid;place-items:center;font-weight:700}
+.cm__name{font-weight:700;line-height:1.3}
+.cm__mail{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--av-space-2) var(--av-space-4);padding-top:var(--av-space-3);border-top:1px solid var(--av-grey-100)}
+.cm__addr{font-weight:600;color:var(--av-black);overflow-wrap:anywhere;text-underline-offset:.2rem}
+.cm__copy{min-height:2.75rem;padding:.25rem .5rem;border:0;background:none;font:inherit;font-size:var(--av-text-sm);font-weight:600;text-decoration:underline;text-underline-offset:.2rem;cursor:pointer}
 .cm__form{display:grid;gap:var(--av-space-2)}
 .cm__form label{font-weight:600;font-size:var(--av-text-sm)}
+.cm__hint{font-size:var(--av-text-meta);color:var(--av-muted)}
 .av-input,.av-textarea{width:100%;min-height:3.25rem;padding:.75rem;border:2px solid var(--av-black);border-radius:0;font:inherit;font-size:var(--av-text-sm);background:var(--av-white);color:var(--av-black)}
-.cm__form .av-btn{justify-self:start;margin-top:var(--av-space-2)}
-.cm__done{display:flex;gap:.5rem;font-weight:600}
-.cm__done svg{flex:none;width:1.25rem;height:1.25rem;margin-top:.15rem}
+.av-textarea{min-height:7rem;resize:vertical}
+.cm__foot{display:flex;flex-wrap:wrap;gap:var(--av-space-3);align-items:center;padding:0 var(--inset) var(--inset)}
+.cm__done{display:grid;gap:var(--av-space-3);padding:var(--inset);background:var(--av-mint)}
+.cm__done h3{display:flex;gap:.625rem;align-items:flex-start;font-size:1.25rem;line-height:1.25}
+.cm__done svg{flex:none;width:1.5rem;height:1.5rem;margin-top:.1rem}
+@media (max-width:479px){.cm{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0}.cm__foot .av-btn{flex:1 1 100%}}
 .rel-btn{background:none;border:0;padding:0;min-height:2.75rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:var(--av-text-meta);font-weight:600}
 .rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--av-space-3)}
 .ring-tile{margin:0;background:var(--av-grey-50);padding:var(--inset);display:flex;align-items:center;gap:var(--inset);min-width:0}
@@ -511,8 +527,8 @@ html.anim .hero__field.rv{transform:none}
   <div class="lb__body" id="lbBody"></div>
 </dialog>
 
-<dialog class="lb cm" id="cm" aria-labelledby="cmTitle">
-  <div class="lb__bar"><span id="cmTitle">Kontakt zu Ihrer Projektleitung</span><button class="av-btn av-btn--secondary" id="cmClose" type="button" style="min-height:2.75rem;padding:.5rem 1.25rem">Schließen</button></div>
+<dialog class="cm" id="cm" aria-labelledby="cmTitle" aria-describedby="cmDesc">
+  <button class="cm__close" id="cmClose" type="button" aria-label="Kontaktfenster schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="cm__body" id="cmBody"></div>
 </dialog>
 
@@ -1270,26 +1286,34 @@ document.addEventListener('focusin',e=>{ const w=e.target.closest&&e.target.clos
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.info'); document.querySelectorAll('.tipwrap.open').forEach(w=>{ if(!b||w!==b.parentElement){ w.classList.remove('open'); w.querySelector('.info').setAttribute('aria-expanded','false'); } }); if(b){ const w=b.parentElement, o=!w.classList.contains('open'); w.classList.toggle('open',o); w.classList.remove('dismissed'); b.setAttribute('aria-expanded',String(o)); placeTip(w); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.tipwrap').forEach(w=>{ if(w===activeTip||w.contains(document.activeElement)||w.classList.contains('open')){ w.classList.add('dismissed'); w.classList.remove('open'); const b=w.querySelector('.info'); b&&b.setAttribute('aria-expanded','false'); } }); } });
 /* ---------- Kontakt-Modal: Projektleitung (aus Jira oder manuell gepflegt) ---------- */
-const CONTACT={name:'Marco S.', role:'Projektleitung', email:'projektleitung@avenit.de', source:'jira', epic:'HAE-260'};
+const CONTACT={name:'Marco S.', role:'Projektleitung', email:'projektleitung@avenit.de', source:'jira', epic:'HAE-260',
+  /* Link zum Service-Desk-Ticket der Migration im Kundenportal; nur wenn eingepflegt wird der Button gezeigt (Platzhalter im Prototyp) */
+  sdUrl:'https://avenit.atlassian.net/servicedesk/customer/portals'};
 const cm=document.getElementById('cm'); let cmCtx=null;
 function initials(n){ return n.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase(); }
 function renderContact(){
   const c=CONTACT, t=cmCtx.topic, sent=S.requested[cmCtx.key];
   const subj=encodeURIComponent('Anfrage: '+t+' (Migration TYPO3 12 → 14, CeramTec)');
+  const sd=c.sdUrl?'<a class="av-btn av-btn--secondary" href="'+esc(c.sdUrl)+'" target="_blank" rel="noopener">Zum Service-Desk-Ticket<span class="sr-only"> (öffnet in neuem Tab)</span></a>':'';
   document.getElementById('cmBody').innerHTML=
-    '<div><p class="meta">Ihr Anliegen</p><p class="cm__topic">'+esc(t)+'</p></div>'+
-    '<div class="cm__person"><span class="cm__avatar" aria-hidden="true">'+esc(initials(c.name))+'</span><div><p class="cm__name">'+esc(c.name)+'</p><p class="meta">'+esc(c.role)+', avenit AG</p></div></div>'+
-    '<div><p class="meta">E-Mail</p><div class="cm__mailrow"><span class="cm__addr" id="cmAddr">'+esc(c.email)+'</span><button type="button" class="av-btn av-btn--secondary" id="cmCopy" style="min-height:2.75rem;padding:.5rem 1.25rem">Adresse kopieren</button></div>'+
-    '<a class="textlink" href="mailto:'+esc(c.email)+'?subject='+subj+'">E-Mail-Programm öffnen</a></div>'+
-    (sent?'<p class="cm__done" role="status">'+I.check+'<span>Ihre Anfrage ist vorgemerkt. '+esc(c.name)+' meldet sich in der Regel innerhalb von zwei Werktagen.</span></p>':
-     '<form class="cm__form" id="cmForm"><label for="cmMsg">Nachricht an '+esc(c.name)+' (optional)</label><textarea class="av-textarea" id="cmMsg" rows="3" placeholder="Zum Beispiel: Wann passt ein kurzer Termin?"></textarea><button class="av-btn" type="submit">Anfrage senden</button></form>')+
-    '';
+    '<header class="cm__head"><span class="cm__topic">Ihr Anliegen: '+esc(t)+'</span>'+
+    '<h2 id="cmTitle" tabindex="-1">'+(sent?'Danke, wir melden uns.':'Lassen Sie uns das gemeinsam umsetzen.')+'</h2>'+
+    '<p id="cmDesc">'+(sent?'Ihre Anfrage liegt bei '+esc(c.name)+'. Sie erhalten in der Regel innerhalb von zwei Werktagen eine Antwort mit Aufwand und einem Terminvorschlag.':'Ihre Projektleitung klärt mit Ihnen Aufwand, Zeitpunkt und nächste Schritte. Schreiben Sie direkt hier eine kurze Nachricht oder melden Sie sich per E-Mail.')+'</p></header>'+
+    '<div class="cm__main">'+
+      '<div class="cm__person"><span class="cm__avatar" aria-hidden="true">'+esc(initials(c.name))+'</span><div><p class="cm__name">'+esc(c.name)+'</p><p class="meta">'+esc(c.role)+', avenit AG</p></div>'+
+      '<div class="cm__mail"><a class="cm__addr" id="cmAddr" href="mailto:'+esc(c.email)+'?subject='+subj+'">'+esc(c.email)+'</a><button type="button" class="cm__copy" id="cmCopy">Adresse kopieren</button></div></div>'+
+      (sent?'<div class="cm__done" role="status"><h3>'+I.check+'<span>Anfrage gesendet</span></h3><p>Weitere Rückfragen und den Stand Ihrer Anfrage finden Sie auch im Service-Desk-Ticket Ihrer Migration.</p></div>':
+       '<form class="cm__form" id="cmForm"><label for="cmMsg">Ihre Nachricht <span class="cm__hint">(optional)</span></label><textarea class="av-textarea" id="cmMsg" rows="4" placeholder="Zum Beispiel: Wann passt ein kurzer Termin?"></textarea></form>')+
+    '</div>'+
+    '<div class="cm__foot">'+(sent?'<button class="av-btn" type="button" id="cmDone">Schließen</button>'+sd:'<button class="av-btn" type="submit" form="cmForm">Anfrage senden</button>'+sd)+'</div>';
   document.getElementById('cmCopy').addEventListener('click',()=>{ const el=document.getElementById('cmAddr');
     const sel=()=>{ const r=document.createRange(); r.selectNodeContents(el); const s2=getSelection(); s2.removeAllRanges(); s2.addRange(r); };
-    try{ navigator.clipboard.writeText(c.email).then(()=>say('E-Mail-Adresse kopiert.'),()=>{ sel(); say('Adresse markiert. Mit Strg+C kopieren.'); }); }catch(e){ sel(); say('Adresse markiert. Mit Strg+C kopieren.'); } });
-  const f=document.getElementById('cmForm'); if(f) f.addEventListener('submit',e=>{ e.preventDefault(); S.requested[cmCtx.key]=true; renderContact(); say('Anfrage vorgemerkt.'); render({keepFocus:true}); });
+    const btn=document.getElementById('cmCopy'); const done=()=>{ btn.textContent='Kopiert'; say('E-Mail-Adresse kopiert.'); setTimeout(()=>{ if(btn.isConnected) btn.textContent='Adresse kopieren'; },1800); };
+    try{ navigator.clipboard.writeText(c.email).then(done,()=>{ sel(); say('Adresse markiert. Mit Strg+C kopieren.'); }); }catch(e){ sel(); say('Adresse markiert. Mit Strg+C kopieren.'); } });
+  const f=document.getElementById('cmForm'); if(f) f.addEventListener('submit',e=>{ e.preventDefault(); S.requested[cmCtx.key]=true; renderContact(); document.getElementById('cmTitle').focus(); say('Anfrage gesendet.'); render({keepFocus:true}); });
+  const d=document.getElementById('cmDone'); if(d) d.addEventListener('click',()=>cm.close());
 }
-function openContact(topic,key,opener){ cmCtx={topic,key,opener}; renderContact(); cm.showModal(); document.getElementById('cmClose').focus(); }
+function openContact(topic,key,opener){ cmCtx={topic,key,opener}; renderContact(); cm.showModal(); document.getElementById('cmTitle').focus(); }
 document.getElementById('cmClose').addEventListener('click',()=>cm.close());
 cm.addEventListener('click',e=>{ if(e.target===cm) cm.close(); });
 cm.addEventListener('close',()=>{ if(!cmCtx) return; const o=cmCtx.opener; const again=(o&&o.isConnected)?o:(document.querySelector('[data-req="'+cmCtx.key+'"]')||document.querySelector('[data-contact="'+cmCtx.topic+'"]')||document.getElementById('h1')); again&&again.focus&&again.focus(); });

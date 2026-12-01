@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.5 |
+| Version | 1.6 |
 | Stand | 01.12.2026 |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
 | Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
@@ -58,7 +58,7 @@ Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue
 | **SEO / GEO** | T6 | Kennwerte, Audit-Ergebnis, umgesetzte Maßnahmen | ausgeblendet, bis Inhalte freigegeben sind |
 | **Vorher / Nachher** | T3, T2, T7 | Kennzahlen-Band, Bildvergleich, Success Story, Audit-Teaser | nur nach Go-live, Bilder symmetrisch nebeneinander |
 | **Nächste Schritte** | T7, T6 | Audit-Teaser und höchstens 3 Folgemaßnahmen | sortiert nach Nutzen für den Kunden |
-| **Kontakt-Modal** | T1 | Name, Rolle und E-Mail der Projektleitung | aus Jira (verantwortliche Person des Epics) oder manuell gesetzt |
+| **Kontakt-Modal** | T1 | Anliegen, Headline und Beschreibung, Name, Rolle und E-Mail der Projektleitung, Nachricht, Button „Zum Service-Desk-Ticket“ | Ansprechpartner aus Jira (verantwortliche Person des Epics) oder manuell gesetzt; Ticket-Button nur, wenn ein Link zum Service-Desk-Ticket eingepflegt ist, ohne Ticketnummer im Text |
 
 ---
 
@@ -104,6 +104,7 @@ Entwicklung, Projektleitung, Marketing, Design und UX liefern Daten, Texte, Bild
 | SEO/GEO-Daten (Audit, Sistrix, Keywords, KI-Sichtbarkeit) | SEO/GEO-Bereich, Audit-Teaser, Folgemaßnahmen | Tool, Datum, Vergleichszeitraum |
 | Kundenzitat oder Feedback | Success Story | schriftliche Freigabe des Kunden |
 | Neuer Ansprechpartner | Kontakt-Modal | Name, Rolle, E-Mail |
+| Service-Desk-Ticket der Migration | Kontakt-Modal, Button „Zum Service-Desk-Ticket“ | Link zum Ticket im Kundenportal |
 
 **Gewichtung nach Bedeutung**, wenn Plätze knapp sind (Übersicht, je 3):
 
@@ -171,6 +172,7 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 1.6 | 01.12.2026 | Kontakt-Modal überarbeitet (Headline, Beschreibung, Anliegen, Personen-Karte); neuer Eingang „Service-Desk-Ticket“ mit Button im Modal |
 | 1.5 | 01.12.2026 | UI-Zielorte: alternatives 3D-Motiv „Brücke“ als Test im Prototyp; Kamera statt Szene schwenkt mit dem Zeiger |
 | 1.4 | 01.12.2026 | Regel 5.6: Ausnahme für die 3D-Illustration im Hero (Licht, Schattenwurf, realistische Materialien), freigegeben durch UX-Design; UI-Komponenten bleiben flach |
 | 1.3 | 01.12.2026 | UI-Zielorte nachgezogen: 3D-Hochhaus im Hero (ersetzt den Schichtkörper) |

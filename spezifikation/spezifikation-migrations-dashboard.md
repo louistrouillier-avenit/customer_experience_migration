@@ -17,6 +17,7 @@
 | 0.1 | 01.12.2026 | Erster Entwurf: Ziele, Phasen, Informationsarchitektur, Komponenten, Design-Tokens aus dem avenit Design System, Datenmodell, Beispielinhalte |
 | 0.2 | 01.12.2026 | LTS-/ELTS-Daten TYPO3 10 bis 14 aus der offiziellen TYPO3-Roadmap eingetragen |
 | 1.0 | 01.12.2026 | Neuer Abschnitt 6 „Gestaltungsprinzipien“ (Minimalismus, Gestaltgesetze), Komponenten und Navigation vereinfacht (Abschnitt 6.6), Wireframes und Layout-Skizzen entfernt (visuelle Gestaltung folgt im Designpart) |
+| 1.6 | 01.12.2026 | Kontakt-Modal K-19 neu gestaltet (Headline, Beschreibung, Personen-Karte, Button zum Service-Desk-Ticket); Datenfeld `migration.service_desk_url` |
 | 1.5 | 01.12.2026 | Test-Motiv „Brücke“ (Prototyp-Steuerung): Brücke von Ufer A (TYPO3 12) zu Ufer B (TYPO3 14) als Metapher der Migration, 10 Segmente mit derselben Meilenstein-Logik wie das Hochhaus, Pylon mit Schrägseilen ab 3 fertigen Segmenten, Teal-Vorbauwagen am laufenden Segment, Fahne am Ufer B beim Go-live. Zeigerbewegung schwenkt nur die Kamera, Sonne und Schatten bleiben fest |
 | 1.4 | 01.12.2026 | 3D-Hochhaus realistisch statt flach: Glasfassade mit Beton-Deckenbändern und Lisenen, Rohbau mit Teal-Stützen und Gerüst, Stahlkran; Licht (Himmel + Sonne) und weicher Schattenwurf auf die Hero-Fläche. Ausnahme vom flachen DS nur für diese Illustration (Regelwerk 5.6) |
 | 1.3 | 01.12.2026 | 3D-Körper im Hero als Hochhaus im Bau (three.js, WebGL): Geschosse 1–6 = Umsetzung, 7–9 = QA & Kundentest, 10 = Go-live mit Dachgeschoss und Antenne. Fertig = weiße Fassade mit Fensterband, in Arbeit = Rohbau mit Teal-Stützen und Gerüst, geplant = gestrichelte Hülle; ein Turmdrehkran hebt ein Teal-Bauteil, solange gebaut wird. Analyse-Ebene entfällt. Flach ohne Licht und Schatten (DS). Fallback ohne WebGL: CSS-Schichtkörper; bei reduzierter Bewegung statisch |
@@ -474,6 +475,7 @@ Auf Flächen Schwarz/Navy/Kapitel-Verlauf wird `.av-btn` weiß mit schwarzem Tex
 ---
 
 ### K-19 Kontakt-Modal Projektleitung
+- **Aufbau (ab 1.6):** Kopfbereich in Eiscyan mit Anliegen als Pille, Headline („Lassen Sie uns das gemeinsam umsetzen.“) und Beschreibung (was die Projektleitung klärt, wie Kontakt möglich ist); Schließen-Kreis oben rechts. Darunter Personen-Karte (Initialen, Name, Rolle, E-Mail als Link mit „Adresse kopieren“), Nachrichtenfeld (optional), Fußleiste mit „Anfrage senden“ (primär) und „Zum Service-Desk-Ticket“ (Ghost, nur wenn ein Link eingepflegt ist, öffnet das Ticket im Kundenportal). Nach dem Senden: Headline „Danke, wir melden uns.“, Bestätigung in Mint, „Schließen“. Auf dem Smartphone als Sheet von unten mit Buttons in voller Breite.
 - Öffnet sich bei jeder Kontakt-Aktion: „können wir aktivieren“ (K-10), „Anfragen“ (K-14), Audit-Teaser (K-15). Zeigt das Anliegen (Thema der auslösenden Kachel), Name und Rolle der Projektleitung mit Initialen-Kreis, die E-Mail-Adresse als markierbaren Text mit „Adresse kopieren“ und „E-Mail-Programm öffnen“ (Betreff vorbefüllt), ein optionales Nachrichtenfeld und die primäre Aktion „Anfrage senden“.
 - Danach: Bestätigung im Modal („Ihre Anfrage ist vorgemerkt …“), die Kachel zeigt „angefragt“ (K-14-Status).
 - **Datenquelle Ansprechpartner:** standardmäßig automatisch aus Jira (verantwortliche Person des Migrations-Epics, z. B. HAE-260). avenit kann den Ansprechpartner per Claude manuell überschreiben (Quelle `manuell`, Vorlage „Ansprechpartner ändern“); dann werden Jira-Änderungen ignoriert, bis wieder auf Jira umgestellt wird.
@@ -629,7 +631,7 @@ migrations-dashboard/
 
 | Entität | Wichtige Felder | Pflegt (verantwortlich) | Prüft / gibt frei |
 |---|---|---|---|
-| **Migration** | kunde, von_version, nach_version, phase, start, golive_geplant, ansprechpartner {name, rolle, email, quelle: jira \| manuell, jira_epic}, link_token | PL | PL |
+| **Migration** | kunde, von_version, nach_version, phase, start, golive_geplant, ansprechpartner {name, rolle, email, quelle: jira \| manuell, jira_epic}, service_desk_url, link_token | PL | PL |
 | **Phase/Stufe** | id, label, status, datum, sichtbar | PL | PL |
 | **Meilenstein** | id (M1…), titel, kriterium, bereich (BE/FE/QA/Go-live), gewicht_h, stories[] (Jira-Keys), kundentext, erreicht (ja/nein), datum, kunde_aktiv | BE, FE, PL | PL (Feed-Eintrag über Review-Queue) |
 | **Aufgabe** | bereich (BE/FE/QA/Content), titel, aufwand_h, status, jira_key | BE, FE, PL | PL |
