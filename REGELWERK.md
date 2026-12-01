@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.0 |
+| Version | 1.1 |
 | Stand | 01.12.2026 |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
 | Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
@@ -127,7 +127,7 @@ Claude prüft jede Änderungsanfrage aus dem Chat in dieser Reihenfolge, **bevor
 4. **Inhaltsregeln:** Abschnitt 5 einhalten (nur Verbesserungen, Messbasis, Alt-Text, Mengen, DS).
 5. **Vollständigkeit:** Fehlen Pflichtangaben aus Abschnitt 6, stellt Claude eine gezielte Rückfrage, statt zu raten.
 6. **Konflikte:** Mengengrenzen, Doppelungen, Widersprüche zu bestehenden Inhalten prüfen; nach Abschnitt 6 gewichten.
-7. **Umsetzen:** als Entwurf, mit Kennzeichnung, was freigegeben werden muss.
+7. **Umsetzen:** als Entwurf, mit Kennzeichnung, was freigegeben werden muss. Betrifft die Änderung das Layout, zusätzlich Status „wartet auf UX-Abnahme“ (Abschnitt 7a).
 8. **Prüfprotokoll** in der Antwort ausgeben:
 
 ```
@@ -138,10 +138,27 @@ Ausschlüsse: keine; Accessibility 76 → 76 und SEO 69 → 69 unverändert, nic
 Zielort: Frontend & Performance, „Messbar schneller“
 Regeln: Messbasis vollständig, nur Verbesserungen (Performance +36, Best Practices +4)
 Rückfragen: keine
-Status: Entwurf, Freigabe durch PL/FE nötig
+Status: Entwurf, Freigabe durch PL/FE nötig; neuer Bereich im Layout → wartet auf UX-Abnahme (Antares, Louis Trouillier)
 ```
 
 **Ablehnen** mit Begründung und Alternative, z. B.: „Die Stundenaufstellung kann ich nicht ins Dashboard übernehmen (Regel 4.2). Möglich ist ein Feed-Eintrag zum erreichten Meilenstein M3.“
+
+---
+
+## 7a. UX-Abnahme vor Versand an den Kunden
+
+Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennzahlen, Bilder). Deshalb gilt:
+
+1. **Bevor das Dashboard an den Kunden geht oder mit ihm geteilt wird** (Link, Embed, Mail), prüft das UX-Design einmal die Oberfläche auf Bugs und nötige Anpassungen.
+2. **Zuständig:** UX-Design, Team Antares (Louis Trouillier).
+3. **Geprüft werden mindestens:**
+   - Darstellung auf Desktop, Tablet und Smartphone (keine Überlappungen, kein seitliches Scrollen, keine abgeschnittenen Texte)
+   - neue oder geänderte Inhalte im Zusammenspiel mit dem Layout (Textlängen, Umbrüche, Bilder, Anzahl der Einträge)
+   - Gestaltungsprinzipien und Designsystem (Abschnitt 5.6, Spezifikation Abschnitt 6)
+   - Barrierefreiheit nach WCAG 2.2 (Kontrast, Fokus, Alt-Texte, Tastaturbedienung)
+   - Animationen und Interaktionen (Stepper, Fortschritt, Ringe, Modals)
+4. **Ohne diese Abnahme** wird das Dashboard nicht versendet oder geteilt. Claude weist im Prüfprotokoll darauf hin, wenn eine Änderung das Layout betrifft, und setzt den Status auf „wartet auf UX-Abnahme“.
+5. Gilt für den **ersten Versand** und für **jede weitere Freigabe**, nach der sich das UI sichtbar verändert hat (neuer Bereich, neue Kennzahlen, neue Bilder, deutlich längere Texte).
 
 ---
 
@@ -153,4 +170,5 @@ Status: Entwurf, Freigabe durch PL/FE nötig
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 1.1 | 01.12.2026 | Neuer Abschnitt 7a: UX-Abnahme durch UX-Design (Antares, Louis Trouillier) vor jedem Versand oder Teilen an den Kunden, weil sich das UI an den Inhalt anpasst; Prüfablauf und Beispielprotokoll ergänzt |
 | 1.0 | 01.12.2026 | Erste Fassung: Themenfelder, UI-Zielorte aus dem Prototyp, Ausschlüsse, Inhaltsregeln, Einordnung von Eingängen, Prüfablauf mit Prüfprotokoll |
