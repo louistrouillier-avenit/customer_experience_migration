@@ -192,8 +192,9 @@ button{font:inherit;color:inherit}
 .step.waiting{border-top-style:dashed;border-top-color:var(--av-teal-text)}
 .step.waiting .step__status{color:var(--av-black);font-weight:600}
 .step.recommended{border-top-style:dashed}
-@container main (max-width:779px){.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container main (max-width:599px){
+@container main (max-width:779px){.stepper{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container main (max-width:599px){.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container main (max-width:419px){
   .stepper{grid-template-columns:1fr;row-gap:0}
   .step{border-top:0;border-left:4px solid var(--av-grey-300);padding:var(--av-space-2) 0 var(--av-space-2) var(--av-space-4);grid-template-columns:1fr auto;align-items:baseline;gap:var(--av-space-3)}
   .step.done{border-left-color:var(--av-black)} .step.current{border-left-color:var(--av-teal-text)}
