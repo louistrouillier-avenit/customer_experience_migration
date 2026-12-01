@@ -251,7 +251,7 @@ Das UI ist **maximal aufgeräumt und minimalistisch** und folgt den Gestaltgeset
 | M-9 | **Abstand vor Linie, Linie vor Box:** Gruppen werden zuerst über Weißraum getrennt, dann über eine Fläche, erst zuletzt über Hairline. Nie Box in Box. | |
 | M-10 | **Ausblenden statt ausgrauen:** Leere, interne oder nicht relevante Inhalte erscheinen in der Kundenansicht gar nicht. | |
 | M-11 | **Zahl statt Adjektiv:** Jede Kennzahl hat genau einen Satz Kontext; keine Superlative ohne Messwert. | |
-| M-12 | **Querverweise:** Jeder Teilbereich ist zusätzlich zur Sidebar über einen Pfeil-Button an der inhaltlich passenden Stelle erreichbar (z. B. Stepper → Roadmap, Kachel „Backend“ → Backend & Redaktion). Am Seitenende führt eine Weiter-Navigation zur logisch nächsten Seite. Ziele, die in der Kundenansicht ausgeblendet sind (M-10), werden nicht verlinkt; kein Ziel zweimal pro Screen. | Findet jemand ohne Sidebar jeden Teilbereich? |
+| M-12 | **Querverweise:** Jeder Teilbereich ist zusätzlich zur Sidebar über einen Pfeil-Button an der inhaltlich passenden Stelle erreichbar (z. B. Stepper → Roadmap als letzte Spalte des Steppers, Kachel „Backend“ → Backend & Redaktion). Keine zusätzliche Weiter-Navigation am Seitenende. Ziele, die in der Kundenansicht ausgeblendet sind (M-10), werden nicht verlinkt; kein Ziel zweimal pro Screen. | Findet jemand ohne Sidebar jeden Teilbereich? |
 
 ### 6.2 Abstände als Gruppierungswerkzeug (Nähe)
 

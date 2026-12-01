@@ -215,6 +215,12 @@ button{font:inherit;color:inherit}
 .step__label svg{flex:none;width:1.05rem;height:1.05rem;margin-top:.1rem}
 .step__status{font-size:var(--av-text-meta);color:var(--av-muted);font-weight:500;line-height:1.4}
 .step{position:relative}
+.stepper__list{display:contents}
+/* Verweis als letzte Spalte des Steppers: gleiche Spur oben, Link rechts oben */
+.step-link{grid-column:auto / -1;border-top:.25rem solid var(--av-grey-300);padding-top:var(--av-space-3);display:flex;justify-content:flex-end;align-items:flex-start;min-width:0}
+.step-link .arrow-link{white-space:nowrap}
+.stepper.prep .step-link .arrow-link{opacity:0}
+.stepper.play .step-link .arrow-link{animation:fadeUp 400ms var(--av-ease-out) both;animation-delay:var(--ld,1200ms)}
 .step__head{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:.125rem}
 .step__head>.step__label{flex:none;white-space:nowrap}
 .tipwrap{position:static;flex:none;margin-top:-.125rem}
@@ -239,6 +245,7 @@ button{font:inherit;color:inherit}
   .stepper{grid-template-columns:1fr;row-gap:0}
   .step{border-top:0;border-left:.25rem solid var(--av-grey-300);padding:var(--av-space-2) 0 var(--av-space-2) var(--av-space-4);grid-template-columns:1fr auto;align-items:baseline;gap:var(--av-space-3)}
   .step::before{left:-.25rem;right:auto;top:0;bottom:0;width:.25rem;height:auto;transform-origin:center top}
+  .step-link{border-top:0;border-left:.25rem solid var(--av-grey-300);padding:var(--av-space-2) 0 var(--av-space-2) var(--av-space-4);justify-content:flex-start}
   .step.waiting{border-left-style:dashed;border-left-color:var(--av-teal-text)} .step.recommended{border-left-style:dashed}
 }
 
@@ -651,12 +658,12 @@ function hero(o){
 
 function stepper(){
   const st=stages();
-  return '<section class="section" aria-labelledby="stepH"><h2 id="stepH" class="sr-only">Phasen der Migration</h2><ol class="stepper" style="--n:'+st.length+'">'+st.map(s=>{
+  return '<section class="section" aria-labelledby="stepH"><h2 id="stepH" class="sr-only">Phasen der Migration</h2><div class="stepper"><ol class="stepper__list">'+st.map(s=>{
     const cur = (s.s==='current'||s.s==='waiting')?' aria-current="step"':'';
     const sr = {done:'erledigt',current:'aktuell',planned:'geplant',waiting:'wartet auf Sie',recommended:'empfohlen'}[s.s];
     return '<li class="step '+s.s+'"'+cur+'><span class="step__head"><span class="step__label">'+(s.s==='done'?I.check:'')+esc(s.l)+'<span class="sr-only">, '+sr+'</span></span>'+
       '<span class="tipwrap"><button type="button" class="info" aria-label="Mehr zu '+esc(s.l)+'" aria-describedby="tip-'+s.k+'" aria-expanded="false">'+I.info+'</button><span role="tooltip" id="tip-'+s.k+'" class="tip">'+STAGE_INFO[s.k]+'</span></span></span>'+(s.t?'<span class="step__status">'+(s.s==='current'?sep(esc(s.t)).replace(/(\d+) %/,'<span class="cnt num" data-to="$1">$1</span>&nbsp;%'):sep(esc(s.t)))+'</span>':'')+'</li>';
-  }).join('')+'</ol>'+(currentRoute()!=='roadmap'?'<div class="section__foot">'+go('#roadmap','Alle Phasen und die Roadmap ansehen','sm')+'</div>':'')+'</section>';
+  }).join('')+'</ol>'+(currentRoute()!=='roadmap'?'<div class="step-link">'+go('#roadmap','Roadmap ansehen','sm')+'</div>':'')+'</div></section>';
 }
 
 function progressTiles(){
@@ -897,7 +904,7 @@ function render(opts){
   const route=currentRoute();
   renderNav(route);
   const main=document.getElementById('main');
-  main.innerHTML='<div class="page">'+SCREENS[route]()+pager(route)+'</div>';
+  main.innerHTML='<div class="page">'+SCREENS[route]()+'</div>';
   const titles={uebersicht:'Übersicht',roadmap:'Roadmap & Phasen',updates:'Updates',backend:'Backend & Redaktion',frontend:'Frontend & Performance','vorher-nachher':'Vorher / Nachher','naechste-schritte':'Nächste Schritte',meilensteine:'Meilensteine pflegen'};
   document.getElementById('viewTag').textContent = S.view==='intern'?'Interne Ansicht':'Kundenansicht';
   document.title = titles[route]+' | Migrations-Dashboard CeramTec';
@@ -928,6 +935,7 @@ function playIntro(root){
     steps.forEach((s,i)=>{ s.style.setProperty('--seg',SEG+'ms'); s.style.setProperty('--sd',t+'ms');
       const c=s.querySelector('.cnt'); if(c){ c.dataset.delay=t+160; c.textContent='0'; }
       t += i<=lastLine ? SEG : 70; });
+    st.style.setProperty('--ld',(t+60)+'ms');
     st.classList.add('prep');
     whenVisible(st,()=>{ st.classList.remove('prep'); st.classList.add('play'); st.querySelectorAll('.cnt').forEach(c=>countUp(c,+c.dataset.to,800,+c.dataset.delay)); }); }
   /* 3. Fortschritt je Bereich: alle Balken gleichzeitig und langsam von links, Werte zählen mit */
