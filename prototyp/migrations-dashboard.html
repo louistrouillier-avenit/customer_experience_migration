@@ -293,10 +293,16 @@ button{font:inherit;color:inherit}
 .notice{font-size:var(--av-text-sm);max-width:44rem}
 
 /* ---------- Empfehlung / Aufwand ---------- */
-.reco{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--av-space-7);align-items:start}
-@container main (max-width:759px){.reco{grid-template-columns:1fr}}
+.reco{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:calc(var(--inset) + var(--av-space-7));align-items:start}
+.reco-effort{padding-top:var(--inset)}
+.reco-card{background:var(--av-eiscyan);padding:var(--inset);margin-inline:calc(-1 * var(--inset));display:grid;gap:var(--av-space-4);align-content:start}
+.reco-card h2{color:var(--av-dunkelviolett);font-size:1.25rem;line-height:1.2;letter-spacing:-.01em}
+.reco-card .quote-pl{font-size:var(--av-text-body);line-height:1.5}
+.reco-card .meta{margin-top:calc(-1 * var(--av-space-2))}
+.reco-card .av-btn{justify-self:start;margin-top:var(--av-space-2)}
+@container main (max-width:759px){.reco{grid-template-columns:1fr}.reco-effort{padding-top:0}}
 .quote-pl{font-size:clamp(1.1875rem,1.05rem + .5vw,1.4375rem);font-weight:600;line-height:1.4;max-width:34rem}
-.effort{border-left:4px solid var(--av-black);padding-left:var(--av-space-5);display:grid;gap:var(--av-space-3)}
+.effort{display:grid;gap:var(--av-space-3)}
 .effort .stat{margin:0}
 .effort ul{display:grid;gap:var(--av-space-2);font-size:var(--av-text-sm)}
 .effort li{display:flex;gap:.5rem}
@@ -648,11 +654,13 @@ const SCREENS = {
   roadmap(){
     const h = hero({field:'info',meta:'Roadmap · Stand 01.12.2026',h1:'Zeit für TYPO3 <span class="av-hl">14.</span>',next:'Ihr TYPO3 12 bekommt seit 30. April 2026 Sicherheitsupdates nur noch über ELTS, kostenpflichtig. TYPO3 14 ist seit April 2026 da und wird kostenlos bis Ende Juni 2029 gepflegt.'});
     return h + roadmapBlock() +
-      '<section class="section reco-sec" aria-labelledby="recoH"><div class="reco"><div class="section" style="gap:var(--av-space-5)"><h2 id="recoH">Unsere Empfehlung</h2>'+
+      '<section class="section reco-sec" aria-label="Aufwand und Empfehlung"><div class="reco">'+
+      '<div class="section reco-effort"><h2 id="effH2">Aufwand</h2>'+effort()+'</div>'+
+      '<aside class="reco-card" aria-labelledby="recoH"><h2 id="recoH">Unsere Empfehlung</h2>'+
       '<p class="quote-pl">„Wir empfehlen, jede LTS-Version mitzunehmen: kleinere Schritte, kleinerer Aufwand. Mindestens aber jede zweite.“</p>'+
       '<p class="meta">Marco S., Projektleitung avenit</p>'+
-      (S.phase==='info'?'<div><a class="av-btn" href="#roadmap" id="termBtn">Termin vereinbaren</a></div>':'')+
-      '</div><div class="section"><h2 class="sr-only">Aufwand</h2>'+effort()+'</div></div></section>'+
+      (S.phase==='info'?'<a class="av-btn" href="#roadmap" id="termBtn">Termin vereinbaren</a>':'')+
+      '</aside></div></section>'+
       whyBox(WHY_TOP,'Was mit TYPO3 14 besser wird',{link:['#backend','Alle Verbesserungen ansehen']});
   },
 
