@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.3 |
+| Version | 1.4 |
 | Stand | 01.12.2026 |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
 | Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
@@ -82,6 +82,7 @@ Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue
 4. **Mengen:** höchstens 4 Blöcke unter dem Hero, höchstens 3 Einträge pro Liste auf der Übersicht, danach Verweis „Alle …“.
 5. **Ausblenden statt leer:** Bereiche ohne freigegebene Inhalte erscheinen nicht.
 6. **Designsystem:** nur avenit-DS-Farben und -Komponenten, keine Schatten, Radius 0, Pille oder Kreis, ein Highlight-Wort pro Screen, Teal nur für „aktuell / verbessert“.
+   **Ausnahme 3D-Illustration:** Das 3D-Hochhaus im Hero darf realistisch dargestellt werden, mit Licht, Schattenwurf und Materialien (Beton, Glas, Stahl). Freigegeben durch UX-Design (Antares, Louis Trouillier) am 01.12.2026. Alle UI-Komponenten (Karten, Buttons, Kacheln, Modals) bleiben flach. Teal bleibt der laufenden Stufe vorbehalten.
 7. **Freigabe:** Was der Kunde sieht, durchläuft „Entwurf → Review → freigegeben“. Claude legt neue Inhalte als Entwurf an und kennzeichnet, was freigegeben werden muss.
 
 ---
@@ -170,6 +171,7 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 1.4 | 01.12.2026 | Regel 5.6: Ausnahme für die 3D-Illustration im Hero (Licht, Schattenwurf, realistische Materialien), freigegeben durch UX-Design; UI-Komponenten bleiben flach |
 | 1.3 | 01.12.2026 | UI-Zielorte nachgezogen: 3D-Hochhaus im Hero (ersetzt den Schichtkörper) |
 | 1.2 | 01.12.2026 | UI-Zielorte nachgezogen: In der Informationsphase entfallen Quick Facts im Hero und der Stepper samt Roadmap-Verweis; Kürzel „Vorschau“ in der Seitenleiste entfernt |
 | 1.1 | 01.12.2026 | Neuer Abschnitt 7a: UX-Abnahme durch UX-Design (Antares, Louis Trouillier) vor jedem Versand oder Teilen an den Kunden, weil sich das UI an den Inhalt anpasst; Prüfablauf und Beispielprotokoll ergänzt |
