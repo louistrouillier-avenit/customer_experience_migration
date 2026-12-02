@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.9 |
+| Version | 1.10 |
 | Stand | 02.12.2026 |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
 | Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
@@ -179,6 +179,7 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 1.10 | 02.12.2026 | Responsive-Korrekturen: Im Stepper mit 3 Spalten füllt „Roadmap ansehen“ die freien Spalten neben „Abschluss“ (keine Lücke in der Linie); die 3D-Szene im Hero füllt auf allen Breiten das farbige Feld randlos aus |
 | 1.9 | 02.12.2026 | UI-Zielort „Stepper“: Statuszeile ohne Prozentwerte, nur „läuft“, Datum oder „wartet auf Sie“ |
 | 1.8 | 02.12.2026 | UI-Zielort „Updates“: Filter-Reiter „SEO / GEO“ für Einträge aus T6, sichtbar ab dem ersten freigegebenen Eintrag |
 | 1.7 | 01.12.2026 | Keyphrase „Passe das Regelwerk an:“ als Pflicht für jede Änderung am Regelwerk, am UI und an den Features; Inhaltspflege nach Abschnitt 6 ohne Keyphrase; Prüfablauf um Schritt 0 ergänzt |

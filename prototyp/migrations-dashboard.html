@@ -216,6 +216,8 @@ button{font:inherit;color:inherit}
 
 /* ---------- 3D-Baukörper (Fortschritt als Bauwerk) ---------- */
 .stage3d{position:absolute;inset:0;display:grid;place-items:center;perspective:112.5rem}
+/* WebGL-Szene füllt das violette Feld immer randlos; die CSS-Verkleinerung gilt nur für die flache Ersatzdarstellung ohne WebGL (sonst entsteht ein Rand und der Schatten wirkt abgeschnitten) */
+.stage3d:has(.tower){transform:none!important}
 .body3d{--W:8.5rem;--D:8.5rem;--H:1.25rem;--gap:1.375rem;--tx:0deg;--tz:0deg;position:relative;width:var(--W);height:var(--D);transform-style:preserve-3d;transform:translateY(5.25rem) rotateX(calc(57deg + var(--tx))) rotateZ(calc(-45deg + var(--tz)));transition:transform var(--av-dur-slow) var(--av-ease-out)}
 .tower{position:absolute;inset:0}
 .tower__cv{display:block;width:100%;height:100%}
@@ -274,8 +276,9 @@ button{font:inherit;color:inherit}
 .step.waiting{border-top-style:dashed;border-top-color:var(--av-teal-text)}
 .step.waiting .step__status{color:var(--av-black);font-weight:600}
 .step.recommended{border-top-style:dashed}
-@container main (max-width:779px){.stepper{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@container main (max-width:599px){.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 3 Spalten: 7 Stufen lassen in der letzten Reihe 2 Spalten frei; der Roadmap-Verweis füllt beide, damit die Linie durchläuft */
+@container main (max-width:779px){.stepper{grid-template-columns:repeat(3,minmax(0,1fr))}.step-link{grid-column:span 2}}
+@container main (max-width:599px){.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}.step-link{grid-column:auto / -1}}
 @container main (max-width:419px){
   .stepper{grid-template-columns:1fr;row-gap:0}
   .step{border-top:0;border-left:.25rem solid var(--av-grey-300);padding:var(--av-space-2) 0 var(--av-space-2) var(--av-space-4);grid-template-columns:1fr auto;align-items:baseline;gap:var(--av-space-3)}
