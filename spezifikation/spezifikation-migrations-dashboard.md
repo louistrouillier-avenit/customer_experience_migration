@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Version | 1.2 (Prototyp der Kundenansicht: `prototyp/migrations-dashboard.html`; Pflege per Claude nach `REGELWERK.md`) |
-| Stand | 01.12.2026 |
+| Version | 1.7 (Prototyp der Kundenansicht: `prototyp/migrations-dashboard.html`; Pflege per Claude nach `REGELWERK.md`) |
+| Stand | 02.12.2026 |
 | Status | Stabile Grundlage für das KI-Coworking. Komponenten, Datenmodell und Erweiterungspunkte sind verbindlich; offene Fragen siehe Abschnitt 17 |
 | Auftraggeber | Louis (Design, avenit AG) |
 | Bezug | Jira-Epic [AVAP-811](https://avenit.atlassian.net/browse/AVAP-811) „Migrationen – Mehrwerte für Kunden sichtbar und erlebbar machen“ |
@@ -17,6 +17,7 @@
 | 0.1 | 01.12.2026 | Erster Entwurf: Ziele, Phasen, Informationsarchitektur, Komponenten, Design-Tokens aus dem avenit Design System, Datenmodell, Beispielinhalte |
 | 0.2 | 01.12.2026 | LTS-/ELTS-Daten TYPO3 10 bis 14 aus der offiziellen TYPO3-Roadmap eingetragen |
 | 1.0 | 01.12.2026 | Neuer Abschnitt 6 „Gestaltungsprinzipien“ (Minimalismus, Gestaltgesetze), Komponenten und Navigation vereinfacht (Abschnitt 6.6), Wireframes und Layout-Skizzen entfernt (visuelle Gestaltung folgt im Designpart) |
+| 1.7 | 02.12.2026 | Updates-Feed (S-04): Filter-Reiter „SEO / GEO“ für Einträge aus T6, sichtbar ab dem ersten freigegebenen Eintrag |
 | 1.6 | 01.12.2026 | Kontakt-Modal K-19 neu gestaltet (Headline, Beschreibung, Personen-Karte, Button zum Service-Desk-Ticket); Datenfeld `migration.service_desk_url` |
 | 1.5 | 01.12.2026 | Test-Motiv „Brücke“ (Prototyp-Steuerung): Brücke von Ufer A (TYPO3 12) zu Ufer B (TYPO3 14) als Metapher der Migration, 10 Segmente mit derselben Meilenstein-Logik wie das Hochhaus, Pylon mit Schrägseilen ab 3 fertigen Segmenten, Teal-Vorbauwagen am laufenden Segment, Fahne am Ufer B beim Go-live. Zeigerbewegung schwenkt nur die Kamera, Sonne und Schatten bleiben fest |
 | 1.4 | 01.12.2026 | 3D-Hochhaus realistisch statt flach: Glasfassade mit Beton-Deckenbändern und Lisenen, Rohbau mit Teal-Stützen und Gerüst, Stahlkran; Licht (Himmel + Sonne) und weicher Schattenwurf auf die Hero-Fläche. Ausnahme vom flachen DS nur für diese Illustration (Regelwerk 5.6) |
@@ -159,7 +160,7 @@ Die gesamte Oberfläche ist Frontend für den Kunden (eigenes Hosting, Claude-Li
 |---|---|---|---|
 | Migration TYPO3 12 → 14 | Übersicht | S-01 | Status, nächster Schritt, Stepper, Fortschritt je Bereich, letzte Updates |
 | | Roadmap & Phasen | S-02 | LTS-Roadmap, Empfehlung, Aufwand |
-| | Updates | S-04 | vollständiger Feed |
+| | Updates | S-04 | vollständiger Feed mit Filter Alle, Backend, Frontend, Projekt, SEO / GEO (Letzterer nur mit freigegebenem T6-Eintrag) |
 | Was sich verbessert | Backend & Redaktion | S-05 | Backend-Verbesserungen, TYPO3-Neuerungen für die Redaktion |
 | | Frontend & Performance | S-06 | FE-Verbesserungen, Performance-Kennzahlen |
 | | SEO / GEO | S-08 | Kennwerte, Audit-Ergebnis |

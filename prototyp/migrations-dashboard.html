@@ -615,6 +615,7 @@ const FEATURES = [
 const FEED = [
   {id:'f1', date:'Heute', area:'Frontend', who:'Frontend-Entwicklung', text:'Slider und Auswahlfelder laufen jetzt ohne jQuery. Weniger Ballast im Browser, die Startseite lädt schneller.', isNew:true, phases:['migration','customer','live']},
   {id:'f2', date:'28.11.2026', area:'Backend', who:'Backend-Entwicklung', text:'Alle 23 Inhaltselemente laufen auf TYPO3 14.', milestone:true, phases:['migration','customer','live']},
+  {id:'f6', date:'20.11.2026', area:'SEO / GEO', who:'Online-Marketing', text:'Alle bisherigen Adressen Ihrer Website leiten auf die passenden neuen Seiten weiter. So bleiben Ihre Google-Rankings beim Livegang erhalten.', phases:['migration','customer','live']},
   {id:'f3', date:'10.11.2026', area:'Backend', who:'Backend-Entwicklung', text:'Stage, Banner, Textbox-Media, Galerie und Slider laufen auf TYPO3 14. Dabei haben wir Felder entfernt, die im Frontend nie etwas bewirkt haben.', img:'after', phases:['migration','customer','live']},
   {id:'f4', date:'03.11.2026', area:'Projekt', who:'Projektleitung', text:'Analyse abgeschlossen: 23 Inhaltselemente, 3 eigene Erweiterungen, keine kritischen Altlasten.', phases:['migration','customer','live']},
   {id:'f5', date:'05.10.2026', area:'Projekt', who:'Projektleitung', text:'Kickoff mit Ihrem Team. Start der Migration auf TYPO3 14.', milestone:true, phases:['migration','customer','live']}
@@ -1000,8 +1001,9 @@ const SCREENS = {
 
   updates(){
     const list = feedList();
-    const areas=['alle','Backend','Frontend','Projekt'];
-    const f=S.feedFilter;
+    /* Der Reiter „SEO / GEO“ (T6) erscheint erst, wenn mindestens ein freigegebener Eintrag dazu existiert (Regelwerk 3) */
+    const areas=['alle','Backend','Frontend','Projekt'].concat(list.some(x=>x.area==='SEO / GEO')?['SEO / GEO']:[]);
+    const f=areas.includes(S.feedFilter)?S.feedFilter:'alle';
     return '<div class="page-head"><p class="meta">Migration TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14</p><h1 id="h1">Was zuletzt <span class="av-hl">passiert</span> ist.</h1></div>'+
       '<section class="section" aria-labelledby="h1"><div class="filters" role="group" aria-label="Updates filtern">'+areas.map(a=>'<button type="button" class="chip" data-filter="'+a+'" aria-pressed="'+(f===a)+'">'+(a==='alle'?'Alle':a)+'</button>').join('')+'</div>'+
       '<ul class="feed">'+list.filter(x=>f==='alle'||x.area===f).map(x=>feedItem(x,true)).join('')+'</ul></section>';

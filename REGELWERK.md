@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Version | 1.7 |
-| Stand | 01.12.2026 |
+| Version | 1.8 |
+| Stand | 02.12.2026 |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
 | Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
 | Pflege-Anleitung für das Team | `prototyp/pflege-anleitung.html` |
@@ -53,7 +53,7 @@ Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue
 | **Übersicht, Letzte Updates** | T1–T6 | Feed-Einträge (Text, Text mit Bild, Meilenstein, „Sie sind dran“) | höchstens 3 auf der Übersicht, max. 280 Zeichen pro Eintrag |
 | **Übersicht, Was Ihr TYPO3 besser macht** | T2–T4 | projektspezifische Verbesserungen (avenit-Mehrwert) | höchstens 3 auf der Übersicht, ohne Tags |
 | **Roadmap & Phasen** | T5, T1 | Versionsbalken (aktuelle, Zwischen-, Zielversion), Hinweistext zur Lage, Aufwand S/M/L mit Begründung, Empfehlung der Projektleitung | höchstens 3 Versionen, ELTS nie in Rot, keine Euro-Beträge |
-| **Updates** | T1–T6 | vollständiger Feed mit Filter (Backend, Frontend, Projekt) | nur freigegebene Einträge |
+| **Updates** | T1–T6 | vollständiger Feed mit Filter (Backend, Frontend, Projekt, SEO / GEO) | nur freigegebene Einträge; der Reiter „SEO / GEO“ (T6) erscheint erst, wenn mindestens ein freigegebener Eintrag dazu existiert |
 | **Backend & Redaktion** | T2, T4 | Verbesserungen Backend, Kacheln „Neu in TYPO3 x“ mit Relevanz („für Sie aktiv“ / „können wir aktivieren“) | nur Neuerungen mit Relevanz A oder B, C nur als Folgemaßnahme |
 | **Frontend & Performance, Messbar schneller** | T3 | große Zahlenwerte als Ringe (Score vorher → nachher, Delta) mit Messbasis-Zeile | nur verbesserte Werte, Messbasis Pflicht |
 | **Frontend & Performance, Verbesserungen** | T3, T4 | Verbesserungen Frontend und Technik | gruppiert nach Bereich |
@@ -179,6 +179,7 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 1.8 | 02.12.2026 | UI-Zielort „Updates“: Filter-Reiter „SEO / GEO“ für Einträge aus T6, sichtbar ab dem ersten freigegebenen Eintrag |
 | 1.7 | 01.12.2026 | Keyphrase „Passe das Regelwerk an:“ als Pflicht für jede Änderung am Regelwerk, am UI und an den Features; Inhaltspflege nach Abschnitt 6 ohne Keyphrase; Prüfablauf um Schritt 0 ergänzt |
 | 1.6 | 01.12.2026 | Kontakt-Modal überarbeitet (Headline, Beschreibung, Anliegen, Personen-Karte); neuer Eingang „Service-Desk-Ticket“ mit Button im Modal |
 | 1.5 | 01.12.2026 | UI-Zielorte: alternatives 3D-Motiv „Brücke“ als Test im Prototyp; Kamera statt Szene schwenkt mit dem Zeiger |
