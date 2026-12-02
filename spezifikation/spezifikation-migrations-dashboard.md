@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.7 (Prototyp der Kundenansicht: `prototyp/migrations-dashboard.html`; Pflege per Claude nach `REGELWERK.md`) |
+| Version | 1.8 (Prototyp der Kundenansicht: `prototyp/migrations-dashboard.html`; Pflege per Claude nach `REGELWERK.md`) |
 | Stand | 02.12.2026 |
 | Status | Stabile Grundlage für das KI-Coworking. Komponenten, Datenmodell und Erweiterungspunkte sind verbindlich; offene Fragen siehe Abschnitt 17 |
 | Auftraggeber | Louis (Design, avenit AG) |
@@ -17,6 +17,7 @@
 | 0.1 | 01.12.2026 | Erster Entwurf: Ziele, Phasen, Informationsarchitektur, Komponenten, Design-Tokens aus dem avenit Design System, Datenmodell, Beispielinhalte |
 | 0.2 | 01.12.2026 | LTS-/ELTS-Daten TYPO3 10 bis 14 aus der offiziellen TYPO3-Roadmap eingetragen |
 | 1.0 | 01.12.2026 | Neuer Abschnitt 6 „Gestaltungsprinzipien“ (Minimalismus, Gestaltgesetze), Komponenten und Navigation vereinfacht (Abschnitt 6.6), Wireframes und Layout-Skizzen entfernt (visuelle Gestaltung folgt im Designpart) |
+| 1.8 | 02.12.2026 | Phasen-Stepper K-03: Statuszeile ohne Prozentwerte; Tooltips liegen wieder über den folgenden Stufen und Bereichen |
 | 1.7 | 02.12.2026 | Updates-Feed (S-04): Filter-Reiter „SEO / GEO“ für Einträge aus T6, sichtbar ab dem ersten freigegebenen Eintrag |
 | 1.6 | 01.12.2026 | Kontakt-Modal K-19 neu gestaltet (Headline, Beschreibung, Personen-Karte, Button zum Service-Desk-Ticket); Datenfeld `migration.service_desk_url` |
 | 1.5 | 01.12.2026 | Test-Motiv „Brücke“ (Prototyp-Steuerung): Brücke von Ufer A (TYPO3 12) zu Ufer B (TYPO3 14) als Metapher der Migration, 10 Segmente mit derselben Meilenstein-Logik wie das Hochhaus, Pylon mit Schrägseilen ab 3 fertigen Segmenten, Teal-Vorbauwagen am laufenden Segment, Fahne am Ufer B beim Go-live. Zeigerbewegung schwenkt nur die Kamera, Sonne und Schatten bleiben fest |
@@ -375,7 +376,7 @@ Für alle interaktiven Komponenten gelten die DS-Zustände: Fokus `outline: 3px 
 | Zustand | Linie | Label | Statuszeile |
 |---|---|---|---|
 | erledigt | Schwarz | Schwarz | keine, Haken-Icon vor dem Label (Text nur für Screenreader) |
-| aktuell | `--av-teal-text` | `--av-teal-text`, 700 | „läuft · 55 %“ |
+| aktuell | `--av-teal-text` | `--av-teal-text`, 700 | „läuft“ (ohne Prozentwert, ab 1.8) |
 | geplant | `--av-grey-300` | Schwarz | Datum („ab 12.01.“) |
 | wartet auf Kunde | `--av-teal-text` gestrichelt | Schwarz | „wartet auf Sie“ + Icon |
 | empfohlen (optional) | `--av-grey-300` gestrichelt | Schwarz | „empfohlen“ |

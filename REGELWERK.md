@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.8 |
+| Version | 1.9 |
 | Stand | 02.12.2026 |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
 | Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
@@ -48,7 +48,7 @@ Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue
 | Zielort im UI | Themenfeld | Was hinein darf | Grenzen |
 |---|---|---|---|
 | **Übersicht, Hero** | T1 | Gesamtfortschritt in %, ein „Als Nächstes“-Satz, Quick Facts (Phase, Version, Start, Go-live; nicht in der Informationsphase), Kundenlogo, 3D-Hochhaus (Geschosse 1–6 Umsetzung, 7–9 QA & Kundentest, 10 Go-live; berechnet aus den Meilensteinen, nicht frei setzbar; nicht in der Informationsphase); im Prototyp alternativ als Test-Motiv Brücke von Ufer A (TYPO3 12) zu Ufer B (TYPO3 14) mit derselben Logik (10 Segmente) | genau ein Highlight-Wort, höchstens ein Button (nur wenn der Kunde etwas tun muss) |
-| **Übersicht, Stepper** | T1 | 7 Stufen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss) mit Status, Info-Tooltip und Verweis „Roadmap ansehen“; in der Informationsphase ausgeblendet | Status berechnet sich aus den Meilensteinen, keine eigenen Stufen ohne Spezifikationsänderung |
+| **Übersicht, Stepper** | T1 | 7 Stufen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss) mit Status in Worten oder Datum (ohne Prozentwerte), Info-Tooltip und Verweis „Roadmap ansehen“; in der Informationsphase ausgeblendet | Status berechnet sich aus den Meilensteinen, keine eigenen Stufen ohne Spezifikationsänderung |
 | **Übersicht, Fortschritt je Bereich** | T1 | Backend, Frontend, QA in % mit „x von y Meilensteinen erreicht“ | Werte nur aus Meilensteinen berechnet, nie frei gesetzt; Stand-Datum pflegen |
 | **Übersicht, Letzte Updates** | T1–T6 | Feed-Einträge (Text, Text mit Bild, Meilenstein, „Sie sind dran“) | höchstens 3 auf der Übersicht, max. 280 Zeichen pro Eintrag |
 | **Übersicht, Was Ihr TYPO3 besser macht** | T2–T4 | projektspezifische Verbesserungen (avenit-Mehrwert) | höchstens 3 auf der Übersicht, ohne Tags |
@@ -179,6 +179,7 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 1.9 | 02.12.2026 | UI-Zielort „Stepper“: Statuszeile ohne Prozentwerte, nur „läuft“, Datum oder „wartet auf Sie“ |
 | 1.8 | 02.12.2026 | UI-Zielort „Updates“: Filter-Reiter „SEO / GEO“ für Einträge aus T6, sichtbar ab dem ersten freigegebenen Eintrag |
 | 1.7 | 01.12.2026 | Keyphrase „Passe das Regelwerk an:“ als Pflicht für jede Änderung am Regelwerk, am UI und an den Features; Inhaltspflege nach Abschnitt 6 ohne Keyphrase; Prüfablauf um Schritt 0 ergänzt |
 | 1.6 | 01.12.2026 | Kontakt-Modal überarbeitet (Headline, Beschreibung, Anliegen, Personen-Karte); neuer Eingang „Service-Desk-Ticket“ mit Button im Modal |

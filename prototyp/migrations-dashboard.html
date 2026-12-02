@@ -477,9 +477,9 @@ dialog.lb::backdrop{background:rgb(0 0 0 / 82%)}
 .stepper.prep .step::before{transform:scaleX(0)}
 .stepper.prep .step__head,.stepper.prep .step__status{opacity:0}
 .stepper.play .step::before{animation:lineX var(--seg,320ms) linear both;animation-delay:var(--sd)}
-.stepper.play .step__head,.stepper.play .step__status{animation:fadeUp 400ms var(--av-ease-out) both;animation-delay:var(--sd)}
+.stepper.play .step__head,.stepper.play .step__status{animation:fadeUp 400ms var(--av-ease-out) backwards;animation-delay:var(--sd)}
 .stepper.play .step.done .step__label svg path{stroke-dasharray:24;animation:draw 360ms var(--av-ease-out) both;animation-delay:calc(var(--sd) + var(--seg,320ms) - 40ms)}
-.stepper.play .step.current .step__label{animation:fadeUp 400ms var(--av-ease-out) both,toTeal 400ms ease both;animation-delay:var(--sd),calc(var(--sd) + 160ms)}
+.stepper.play .step.current .step__label{animation:fadeUp 400ms var(--av-ease-out) backwards,toTeal 400ms ease both;animation-delay:var(--sd),calc(var(--sd) + 160ms)}
 @keyframes lineX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes lineY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
@@ -650,10 +650,10 @@ function stages(){
   } else {
     ['info','order','ana'].forEach(k=>st[k]={s:'done'});
     const implDone=p.be>=100&&p.fe>=100;
-    st.impl = implDone?{s:'done'}:{s:'current',t:'läuft · '+implPct(p)+' %'};
+    st.impl = implDone?{s:'done'}:{s:'current',t:'läuft'};
     if(p.qa>=100) st.qa={s:'done'};
     else if(ph==='customer') st.qa={s:'waiting',t:'wartet auf Sie'};
-    else if(implDone) st.qa={s:'current',t:'läuft · '+p.qa+' %'};
+    else if(implDone) st.qa={s:'current',t:'läuft'};
     else st.qa={s:'planned',t:'ab 12.01.'};
     st.go = ph==='live'?{s:'done'}:{s:'planned',t:'26.01.2027'};
     st.end = ph==='live'?{s:'current',t:'läuft'}:{s:'planned',t:'Februar 2027'};
