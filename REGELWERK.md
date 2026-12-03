@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.10 |
+| Version | 1.11 |
 | Stand | 02.12.2026 |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
 | Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
@@ -179,6 +179,7 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 1.11 | 03.12.2026 | Ersatzdarstellung ohne WebGL (z. B. Chrome unter Linux ohne Grafikbeschleunigung): Hochhaus bzw. Brücke als isometrische Zeichnung, ein Geschoss/Feld je Meilenstein, gleiche Farben wie die 3D-Szene |
 | 1.10 | 02.12.2026 | Responsive-Korrekturen: Im Stepper mit 3 Spalten füllt „Roadmap ansehen“ die freien Spalten neben „Abschluss“ (keine Lücke in der Linie); die 3D-Szene im Hero füllt auf allen Breiten das farbige Feld randlos aus |
 | 1.9 | 02.12.2026 | UI-Zielort „Stepper“: Statuszeile ohne Prozentwerte, nur „läuft“, Datum oder „wartet auf Sie“ |
 | 1.8 | 02.12.2026 | UI-Zielort „Updates“: Filter-Reiter „SEO / GEO“ für Einträge aus T6, sichtbar ab dem ersten freigegebenen Eintrag |

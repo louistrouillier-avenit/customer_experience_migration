@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.9 (Prototyp der Kundenansicht: `prototyp/migrations-dashboard.html`; Pflege per Claude nach `REGELWERK.md`) |
+| Version | 1.10 (Prototyp der Kundenansicht: `prototyp/migrations-dashboard.html`; Pflege per Claude nach `REGELWERK.md`) |
 | Stand | 02.12.2026 |
 | Status | Stabile Grundlage für das KI-Coworking. Komponenten, Datenmodell und Erweiterungspunkte sind verbindlich; offene Fragen siehe Abschnitt 17 |
 | Auftraggeber | Louis (Design, avenit AG) |
@@ -17,6 +17,7 @@
 | 0.1 | 01.12.2026 | Erster Entwurf: Ziele, Phasen, Informationsarchitektur, Komponenten, Design-Tokens aus dem avenit Design System, Datenmodell, Beispielinhalte |
 | 0.2 | 01.12.2026 | LTS-/ELTS-Daten TYPO3 10 bis 14 aus der offiziellen TYPO3-Roadmap eingetragen |
 | 1.0 | 01.12.2026 | Neuer Abschnitt 6 „Gestaltungsprinzipien“ (Minimalismus, Gestaltgesetze), Komponenten und Navigation vereinfacht (Abschnitt 6.6), Wireframes und Layout-Skizzen entfernt (visuelle Gestaltung folgt im Designpart) |
+| 1.10 | 03.12.2026 | Ersatzdarstellung ohne WebGL neu: isometrisches SVG des gewählten Motivs (10 Geschosse bzw. Brückenfelder = M1–M10, laufendes Element teal, offene gestrichelt), statt der früheren Schichten-Box |
 | 1.9 | 02.12.2026 | Responsive: Stepper-Verweis „Roadmap ansehen“ füllt im 3-Spalten-Layout die freien Spalten; 3D-Szene (WebGL) wird nicht per CSS skaliert und füllt das Hero-Feld randlos |
 | 1.8 | 02.12.2026 | Phasen-Stepper K-03: Statuszeile ohne Prozentwerte; Tooltips liegen wieder über den folgenden Stufen und Bereichen |
 | 1.7 | 02.12.2026 | Updates-Feed (S-04): Filter-Reiter „SEO / GEO“ für Einträge aus T6, sichtbar ab dem ersten freigegebenen Eintrag |

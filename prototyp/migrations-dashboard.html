@@ -218,6 +218,13 @@ button{font:inherit;color:inherit}
 .stage3d{position:absolute;inset:0;display:grid;place-items:center;perspective:112.5rem}
 /* WebGL-Szene füllt das violette Feld immer randlos; die CSS-Verkleinerung gilt nur für die flache Ersatzdarstellung ohne WebGL (sonst entsteht ein Rand und der Schatten wirkt abgeschnitten) */
 .stage3d:has(.tower){transform:none!important}
+/* Ersatzdarstellung ohne WebGL (SVG) */
+.fb3d{position:absolute;inset:6% 4%}
+.fb3d .fb-svg{width:100%;height:100%;overflow:visible}
+.fb-ghost{stroke:var(--av-dunkelviolett);stroke-opacity:.45;stroke-width:1;stroke-dasharray:3 3}
+html.anim .fb3d .fl--solid,html.anim .fb3d .fl--build{animation:flIn 650ms var(--av-ease-out) both;animation-delay:calc(250ms + var(--i) * 90ms)}
+@keyframes flIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.anim .fb3d .fl--solid,html.anim .fb3d .fl--build{animation:none}}
 .body3d{--W:8.5rem;--D:8.5rem;--H:1.25rem;--gap:1.375rem;--tx:0deg;--tz:0deg;position:relative;width:var(--W);height:var(--D);transform-style:preserve-3d;transform:translateY(5.25rem) rotateX(calc(57deg + var(--tx))) rotateZ(calc(-45deg + var(--tz)));transition:transform var(--av-dur-slow) var(--av-ease-out)}
 .tower{position:absolute;inset:0}
 .tower__cv{display:block;width:100%;height:100%}
@@ -875,19 +882,60 @@ const Tower=(function(){
 
 function body3d(){
   if(Tower.ok()) return '<div class="stage3d" aria-hidden="true"><div class="tower" id="tower"></div></div>';
-  /* Eine Schicht je Stufe der Migrationsphase (wie im Stepper): Analyse, Umsetzung, QA & Kundentest, Go-live.
-     Die Geister-Schicht deckt nur den offenen Rest ab, damit sich keine Flächen überlagern (sonst flackern Linien durch). */
-  const st = stages(); const p=S.pct;
-  const keys=['impl','qa','go'];
-  const frac = {impl: implPct(p)/100, qa: p.qa/100, go: MS.find(m=>m.id==='m10').done?1:0};
-  const F=(names)=>names.map(n=>'<div class="face '+n+'"></div>').join('');
-  const solidFaces=F(['top','back','left','front','right']);
-  return '<div class="stage3d" aria-hidden="true"><div class="body3d" id="body3d">'+keys.map((k,i)=>{
-    const s = st.find(x=>x.k===k)||{}; const f=Math.max(0,Math.min(1,frac[k]));
-    const cls = f>=1?'done':'current';
-    const ghost = f<1 ? '<div class="box ghost'+(s.s==='waiting'?' waiting':'')+'" style="--f:1;left:calc(var(--W) * '+f+');width:calc(var(--W) * '+(1-f).toFixed(4)+')">'+F(f>0?['top','front']:['top','left','front'])+'</div>' : '';
-    return '<div class="slab" style="--i:'+i+'">'+ghost+'<div class="box '+cls+'" data-k="'+k+'" style="--f:'+f+'"'+(f<=0?' data-zero':'')+'>'+solidFaces+'</div></div>';
-  }).join('')+'</div></div>';
+  /* Ersatzdarstellung ohne WebGL: dasselbe Motiv als isometrische SVG-Zeichnung (ein Geschoss bzw. Brückenfeld je Meilenstein).
+     Läuft in jedem Browser, auch ohne Grafikbeschleunigung (z. B. Chrome unter Linux). */
+  const done=MS.filter(m=>m.done).length;
+  const mo=(document.querySelector('input[name="motif"]:checked')||{}).value||'tower';
+  return '<div class="stage3d" aria-hidden="true"><div class="fb3d'+(mo==='bridge'?' fb3d--bridge':'')+'" id="fb3d">'+(mo==='bridge'?fbBridge(done):fbTower(done))+'</div></div>';
+}
+/* Isometrie: x nach rechts unten, y nach links unten, z nach oben */
+function isoP(x,y,z){ const c=0.8660254; return ((x-y)*c).toFixed(1)+','+((x+y)*0.5-z).toFixed(1); }
+function isoPoly(pts,attr){ return '<polygon points="'+pts.map(q=>isoP(q[0],q[1],q[2])).join(' ')+'" '+attr+'/>'; }
+function isoBox(x0,y0,z0,dx,dy,dz,c){
+  /* sichtbar: Deckfläche, linke Front (y=y0+dy), rechte Front (x=x0+dx) */
+  const x1=x0+dx,y1=y0+dy,z1=z0+dz; let o='';
+  o+=isoPoly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],c.l);
+  o+=isoPoly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],c.r);
+  o+=isoPoly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],c.t);
+  return o;
+}
+const FB_SOLID={t:'fill="#EEF0F7" stroke="#fff" stroke-width="1"',l:'fill="#25305C" stroke="#fff" stroke-width="1.2"',r:'fill="#3A4C8F" stroke="#fff" stroke-width="1.2"'};
+const FB_GHOST={t:'fill="none" class="fb-ghost"',l:'fill="none" class="fb-ghost"',r:'fill="none" class="fb-ghost"'};
+const FB_BUILD={t:'fill="#fff" stroke="#0C847F" stroke-width="2"',l:'fill="rgb(12 132 127 / 10%)" stroke="#0C847F" stroke-width="2"',r:'fill="rgb(12 132 127 / 14%)" stroke="#0C847F" stroke-width="2"'};
+function fbTower(done){
+  const A=96,H=24,N=10; let g='';
+  /* Schatten am Boden, fällt nach rechts (Licht von links oben) */
+  const sh=Math.max(1,done)*H*0.9;
+  g+=isoPoly([[A,0,0],[A+sh,sh*0.15,0],[A+sh,A+sh*0.15,0],[A,A,0]],'fill="rgb(58 49 112 / 18%)"');
+  for(let i=0;i<N;i++){
+    const z=i*H, crown=i===N-1, a=crown?A*0.8:A, off=(A-a)/2;
+    const type=i<done?'solid':(i===done?'build':'ghost');
+    let fl=isoBox(off,off,z,a,a,H,type==='solid'?FB_SOLID:type==='build'?FB_BUILD:FB_GHOST);
+    if(type==='solid'){ /* Fensterteilung */
+      for(let k=1;k<5;k++){ const x=off+a*k/5; fl+=isoPoly([[x,off+a,z+3],[x,off+a,z+H-3]],'stroke="#fff" stroke-opacity=".55" stroke-width="1" fill="none"'); fl+=isoPoly([[off+a,off+a-a*k/5,z+3],[off+a,off+a-a*k/5,z+H-3]],'stroke="#fff" stroke-opacity=".55" stroke-width="1" fill="none"'); }
+    }
+    g+='<g class="fl fl--'+type+'" style="--i:'+i+'">'+fl+'</g>';
+  }
+  if(done>=N){ const t=N*H; g+='<g class="fl" style="--i:'+N+'"><line x1="0" y1="'+(A/2*1-t).toFixed(1)+'" x2="0" y2="'+(A/2-t-34).toFixed(1)+'" stroke="#000" stroke-width="2"/><polygon points="0,'+(A/2-t-34).toFixed(1)+' 16,'+(A/2-t-29).toFixed(1)+' 0,'+(A/2-t-24).toFixed(1)+'" fill="#0C847F"/></g>'; }
+  return '<svg class="fb-svg" viewBox="-165 -250 330 396" role="presentation">'+g+'</svg>';
+}
+function fbBridge(done){
+  const S=28,W=40,D=36,T=7,N=10; let g='';
+  const X0=-S*N/2-30, Y0=-W/2-40;
+  /* Wasser */
+  g+=isoPoly([[X0+30,Y0-30,0],[X0+30+S*N,Y0-30,0],[X0+30+S*N,Y0+W+40,0],[X0+30,Y0+W+40,0]],'fill="#AFDBFF" fill-opacity=".55"');
+  /* Widerlager A (TYPO3 12) und B (TYPO3 14) */
+  g+=isoBox(X0,Y0,0,30,W,D+T,{t:'fill="#fff"',l:'fill="#E6E6EE" stroke="#fff"',r:'fill="#D7D7E3" stroke="#fff"'});
+  for(let i=0;i<N;i++){
+    const x=X0+30+i*S, type=i<done?'solid':(i===done?'build':'ghost');
+    const c=type==='solid'?{t:'fill="#3B3B45" stroke="#fff" stroke-width="1"',l:'fill="#F2F2F6" stroke="#fff"',r:'fill="#E2E2EA" stroke="#fff"'}:type==='build'?FB_BUILD:FB_GHOST;
+    let seg=isoBox(x,Y0,D,S,W,T,c);
+    if(type==='solid'&&i%3===1) seg=isoBox(x+S/2-3,Y0+W/2-3,0,6,6,D,{t:'fill="#fff"',l:'fill="#E6E6EE"',r:'fill="#D7D7E3"'})+seg;
+    g+='<g class="fl fl--'+type+'" style="--i:'+i+'">'+seg+'</g>';
+  }
+  g+=isoBox(X0+30+S*N,Y0,0,30,W,D+T,{t:'fill="#fff"',l:'fill="#E6E6EE" stroke="#fff"',r:'fill="#D7D7E3" stroke="#fff"'});
+  if(done>=N) g+='<g class="fl" style="--i:'+N+'"><polygon points="'+isoP(X0+30+S*N+15,Y0+W/2,D+T)+' '+isoP(X0+30+S*N+15,Y0+W/2,D+T+34)+'" stroke="#000" stroke-width="2"/><polygon points="'+isoP(X0+30+S*N+15,Y0+W/2,D+T+34)+' '+isoP(X0+30+S*N+30,Y0+W/2,D+T+29)+' '+isoP(X0+30+S*N+15,Y0+W/2,D+T+24)+'" fill="#0C847F"/></g>';
+  return '<svg class="fb-svg" viewBox="-185 -190 420 300" role="presentation">'+g+'</svg>';
 }
 
 function hero(o){
