@@ -1,18 +1,19 @@
-# Regelwerk Migrations-Dashboard
+# Regelwerk Migrationsbericht (Version 1.0, linearer Bericht)
 
 | | |
 |---|---|
-| Version | 1.11 |
-| Stand | 02.12.2026 |
+| Version | 2.0 |
+| Stand | 03.12.2026 |
+| Produktstufe | **Version 1.0 „Linearer Bericht“** (Branch `claude/abschlussbericht-v1`). Das Dashboard mit Updates, Roadmap und Datenanbindungen (`prototyp/migrations-dashboard.html`) ist die spätere Version 2.0, Ideen dazu in `BACKLOG-v2.md`. |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
-| Quelle der Wahrheit | UI `prototyp/migrations-dashboard.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
+| Quelle der Wahrheit | UI `prototyp/linearer-bericht.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
 | Pflege-Anleitung für das Team | `prototyp/pflege-anleitung.html` |
 
-**Grundsatz:** Das Dashboard ist eine vereinfachte Fortschrittsanzeige für Kundinnen und Kunden einer TYPO3-Migration. Es zeigt nur, was diese Frage beantwortet: *Wo steht meine Migration, was wird besser und was kommt als Nächstes?* Alles andere gehört nicht hinein.
+**Grundsatz:** Der Bericht löst das statische PDF ab. Er wird in Claude befüllt, gepusht und je Kunde auf einer eigenen, nicht erratbaren Subdomain der avenit AG gehostet (nicht indexiert). Keine Datenanbindungen, kein Druck-Layout: Der Bericht ist die Ablage, kein PDF-Ersatz zum Ausdrucken. Er ist eine vereinfachte Fortschrittsanzeige für Kundinnen und Kunden einer TYPO3-Migration. Es zeigt nur, was diese Frage beantwortet: *Wo steht meine Migration, was wird besser und was kommt als Nächstes?* Alles andere gehört nicht hinein.
 
 **Vorrang:** Regelwerk vor Chat-Anweisung. Widerspricht eine Anweisung dem Regelwerk, setzt Claude sie nicht um, nennt die verletzte Regel und schlägt eine regelkonforme Alternative vor.
 
-**Keyphrase:** Änderungen am Regelwerk, am UI (Layout, Komponenten, Zielorte, Gestaltung) und an den Features des Dashboards setzt Claude **nur** um, wenn die Nachricht ausdrücklich mit der Keyphrase **„Passe das Regelwerk an:“** beginnt. Ohne Keyphrase lehnt Claude solche Änderungen ab und verweist auf die Keyphrase. Die normale Inhaltspflege nach Abschnitt 6 (Meilensteine, Updates, Messungen, Bilder, Links, TYPO3-Zyklen, SEO/GEO, Ansprechpartner) braucht keine Keyphrase; sie bewegt sich innerhalb des Regelwerks. Details in Abschnitt 8.
+**Keyphrase:** Änderungen am Regelwerk, am UI (Layout, Komponenten, Zielorte, Gestaltung) und an den Features des Dashboards setzt Claude **nur** um, wenn die Nachricht ausdrücklich mit der Keyphrase **„Passe das Regelwerk an:“** beginnt. Ohne Keyphrase lehnt Claude solche Änderungen ab und verweist auf die Keyphrase. Die normale Inhaltspflege nach Abschnitt 6 (Meilensteine, Aktueller Stand, Messungen, Bilder, Links, TYPO3-Zyklen, SEO/GEO, Ansprechpartner) braucht keine Keyphrase; sie bewegt sich innerhalb des Regelwerks. Details in Abschnitt 8.
 
 ---
 
@@ -48,18 +49,15 @@ Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue
 | Zielort im UI | Themenfeld | Was hinein darf | Grenzen |
 |---|---|---|---|
 | **Übersicht, Hero** | T1 | Gesamtfortschritt in %, ein „Als Nächstes“-Satz, Quick Facts (Phase, Version, Start, Go-live; nicht in der Informationsphase), Kundenlogo, 3D-Hochhaus (Geschosse 1–6 Umsetzung, 7–9 QA & Kundentest, 10 Go-live; berechnet aus den Meilensteinen, nicht frei setzbar; nicht in der Informationsphase); im Prototyp alternativ als Test-Motiv Brücke von Ufer A (TYPO3 12) zu Ufer B (TYPO3 14) mit derselben Logik (10 Segmente) | genau ein Highlight-Wort, höchstens ein Button (nur wenn der Kunde etwas tun muss) |
-| **Übersicht, Stepper** | T1 | 7 Stufen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss) mit Status in Worten oder Datum (ohne Prozentwerte), Info-Tooltip und Verweis „Roadmap ansehen“; in der Informationsphase ausgeblendet | Status berechnet sich aus den Meilensteinen, keine eigenen Stufen ohne Spezifikationsänderung |
-| **Übersicht, Fortschritt je Bereich** | T1 | Backend, Frontend, QA in % mit „x von y Meilensteinen erreicht“ | Werte nur aus Meilensteinen berechnet, nie frei gesetzt; Stand-Datum pflegen |
-| **Übersicht, Letzte Updates** | T1–T6 | Feed-Einträge (Text, Text mit Bild, Meilenstein, „Sie sind dran“) | höchstens 3 auf der Übersicht, max. 280 Zeichen pro Eintrag |
+| **Übersicht, Stepper** | T1 | 7 Stufen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss) mit Status in Worten oder Datum (ohne Prozentwerte) und Info-Tooltip, ohne Roadmap-Verweis; in der Informationsphase ausgeblendet | Status berechnet sich aus den Meilensteinen, keine eigenen Stufen ohne Spezifikationsänderung |
+| **Übersicht, Aktueller Stand** | T1 | genau eine Nachricht bzw. ein Hinweis der Projektleitung an den Kunden: Datum, Überschrift („Aktueller Stand“, „Sie sind dran“ als Hinweis), Text, Absender | max. 400 Zeichen; ersetzt die Updates-Liste; wird bei jedem Push aktualisiert, ältere Stände entfallen |
+| **Übersicht, Kontakt** | T1 | Name, Rolle und E-Mail-Adresse der zuständigen Projektleitung, Button „Nachricht schreiben“ (Kontakt-Modal), Link zum Service Desk | auch am Ende von „Empfehlungen“; keine Ticketnummer im Text |
 | **Übersicht, Was Ihr TYPO3 besser macht** | T2–T4 | projektspezifische Verbesserungen (avenit-Mehrwert) | höchstens 3 auf der Übersicht, ohne Tags |
-| **Roadmap & Phasen** | T5, T1 | Versionsbalken (aktuelle, Zwischen-, Zielversion), Hinweistext zur Lage, Aufwand S/M/L mit Begründung, Empfehlung der Projektleitung | höchstens 3 Versionen, ELTS nie in Rot, keine Euro-Beträge |
-| **Updates** | T1–T6 | vollständiger Feed mit Filter (Backend, Frontend, Projekt, SEO / GEO) | nur freigegebene Einträge; der Reiter „SEO / GEO“ (T6) erscheint erst, wenn mindestens ein freigegebener Eintrag dazu existiert |
 | **Backend & Redaktion** | T2, T4 | Verbesserungen Backend, Kacheln „Neu in TYPO3 x“ mit Relevanz („für Sie aktiv“ / „können wir aktivieren“) | nur Neuerungen mit Relevanz A oder B, C nur als Folgemaßnahme |
 | **Frontend & Performance, Messbar schneller** | T3 | große Zahlenwerte als Ringe (Score vorher → nachher, Delta) mit Messbasis-Zeile | nur verbesserte Werte, Messbasis Pflicht |
 | **Frontend & Performance, Verbesserungen** | T3, T4 | Verbesserungen Frontend und Technik | gruppiert nach Bereich |
-| **SEO / GEO** | T6 | Kennwerte, Audit-Ergebnis, umgesetzte Maßnahmen | ausgeblendet, bis Inhalte freigegeben sind |
-| **Vorher / Nachher** | T3, T2, T7 | Kennzahlen-Band, Bildvergleich, Success Story, Audit-Teaser | nur nach Go-live, Bilder symmetrisch nebeneinander |
-| **Nächste Schritte** | T7, T6 | Audit-Teaser und höchstens 3 Folgemaßnahmen | sortiert nach Nutzen für den Kunden |
+| **SEO / GEO** | T6 | umgesetzte Maßnahmen, Kennwerte und KI-Sichtbarkeit (Auszüge vom Marketing), Audit-Teaser | nur Verbesserungen; solange keine Daten freigegeben sind, steht ein gekennzeichneter Platzhalter (nur im Prototyp) |
+| **Empfehlungen** (Empfehlungen und nächste Schritte) | T7, T6 | Audit-Teaser, höchstens 3 Folgemaßnahmen (z. B. KI-Kennzeichnung, GEO-Check, Schulung), Kontakt | sortiert nach Nutzen für den Kunden; in jeder Phase sichtbar |
 | **Kontakt-Modal** | T1 | Anliegen, Headline und Beschreibung, Name, Rolle und E-Mail der Projektleitung, Nachricht, Button „Zum Service-Desk-Ticket“ | Ansprechpartner aus Jira (verantwortliche Person des Epics) oder manuell gesetzt; Ticket-Button nur, wenn ein Link zum Service-Desk-Ticket eingepflegt ist, ohne Ticketnummer im Text |
 
 ---
@@ -95,14 +93,14 @@ Entwicklung, Projektleitung, Marketing, Design und UX liefern Daten, Texte, Bild
 
 | Eingang | Ziel im UI | Pflichtangaben (sonst Rückfrage) |
 |---|---|---|
-| „M5 erreicht“ oder „Frontend modernisiert ist fertig“ | Meilenstein mit Datum → Fortschritt, Stepper, Feed-Eintrag mit Kundentext | Meilenstein-ID oder eindeutige Beschreibung, Datum |
-| Freitext-Update („Slider laufen ohne jQuery“) | Feed-Eintrag, ggf. Verbesserung in „Was Ihr TYPO3 besser macht“ | Bereich, Rolle, Datum |
+| „M5 erreicht“ oder „Frontend modernisiert ist fertig“ | Meilenstein mit Datum → Fortschritt, Stepper, ggf. neuer Text in „Aktueller Stand“ | Meilenstein-ID oder eindeutige Beschreibung, Datum |
+| Freitext („Slider laufen ohne jQuery“) | neuer Text in „Aktueller Stand“, ggf. Verbesserung in „Was Ihr TYPO3 besser macht“ | Datum |
 | PageSpeed- oder Lighthouse-Screenshot | „Messbar schneller“ (Ringe), Vorher/Nachher-Kennzahlen | Seite, Gerät, Datum, Umgebung, Zuordnung vorher/nachher |
 | Backend-Screenshots vorher/nachher | Bildvergleich (Vorher/Nachher) und Verbesserung unter Backend & Redaktion | Inhaltselement, Alt-Text, Nutzen in einem Satz |
 | Dokument (PDF, Word, Tabelle) | nur die relevanten Fakten an den passenden Zielort, Rest verwerfen | Quelle |
 | Confluence-Link (inkl. Bilder), z. B. „TYPO3 14 – Neuerungen im Backend“ | Kacheln „Neu in TYPO3 x“ mit Relevanz A/B/C, passende Bilder | Relevanz für diesen Kunden |
 | Jira-Link (Epic oder Story) | Meilensteine, Termine, Ansprechpartner; keine Ticketinhalte | Zuordnung Story → Meilenstein |
-| Neue TYPO3-Zyklusdaten (neue LTS, geänderte ELTS-Termine) | Roadmap-Daten und Hinweistext | Quelle (typo3.com Roadmap) und Abrufdatum |
+| Neue TYPO3-Zyklusdaten (neue LTS, geänderte ELTS-Termine) | Hinweistext in „Backend & Redaktion“ bzw. „Empfehlungen“ (Roadmap-Seite erst ab Version 2.0) | Quelle (typo3.com Roadmap) und Abrufdatum |
 | SEO/GEO-Daten (Audit, Sistrix, Keywords, KI-Sichtbarkeit) | SEO/GEO-Bereich, Audit-Teaser, Folgemaßnahmen | Tool, Datum, Vergleichszeitraum |
 | Kundenzitat oder Feedback | Success Story | schriftliche Freigabe des Kunden |
 | Neuer Ansprechpartner | Kontakt-Modal | Name, Rolle, E-Mail |
@@ -147,7 +145,7 @@ Rückfragen: keine
 Status: Entwurf, Freigabe durch PL/FE nötig; neuer Bereich im Layout → wartet auf UX-Abnahme (Antares, Louis Trouillier)
 ```
 
-**Ablehnen** mit Begründung und Alternative, z. B.: „Die Stundenaufstellung kann ich nicht ins Dashboard übernehmen (Regel 4.2). Möglich ist ein Feed-Eintrag zum erreichten Meilenstein M3.“
+**Ablehnen** mit Begründung und Alternative, z. B.: „Die Stundenaufstellung kann ich nicht ins Dashboard übernehmen (Regel 4.2). Möglich ist ein Satz zum erreichten Meilenstein M3 im „Aktuellen Stand“.“
 
 ---
 
@@ -179,6 +177,7 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 2.0 | 03.12.2026 | Produktstufe 1.0 „Linearer Bericht“: löst das PDF ab, ohne Druck-Layout und ohne Datenanbindungen; Seitenleiste reduziert (Übersicht; Backend & Redaktion, Frontend & Performance, SEO / GEO; Empfehlungen); Updates und Roadmap entfallen, dafür „Aktueller Stand“ und Kontakt-Block (E-Mail der PL, Service Desk) auf der Übersicht; Fortschritt je Bereich und Vorher/Nachher-Seite entfallen; 3D-Motiv bleibt |
 | 1.11 | 03.12.2026 | Ersatzdarstellung ohne WebGL (z. B. Chrome unter Linux ohne Grafikbeschleunigung): Hochhaus bzw. Brücke als isometrische Zeichnung, ein Geschoss/Feld je Meilenstein, gleiche Farben wie die 3D-Szene |
 | 1.10 | 02.12.2026 | Responsive-Korrekturen: Im Stepper mit 3 Spalten füllt „Roadmap ansehen“ die freien Spalten neben „Abschluss“ (keine Lücke in der Linie); die 3D-Szene im Hero füllt auf allen Breiten das farbige Feld randlos aus |
 | 1.9 | 02.12.2026 | UI-Zielort „Stepper“: Statuszeile ohne Prozentwerte, nur „läuft“, Datum oder „wartet auf Sie“ |

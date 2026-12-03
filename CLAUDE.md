@@ -11,11 +11,13 @@ Dieses Repository enthält das Migrations-Dashboard der avenit AG: eine vereinfa
 1. Lies `REGELWERK.md`.
 2. Prüfe jede Änderungsanfrage nach dem Prüfablauf in Abschnitt 7 des Regelwerks, **bevor** du Dateien änderst.
 3. Gib das Prüfprotokoll in deiner Antwort aus. Lehne regelwidrige Inhalte mit Regelverweis und Alternative ab.
-4. Ändert sich das UI (`prototyp/migrations-dashboard.html`), ziehe Abschnitt 3 „UI-Zielorte“ im Regelwerk im selben Schritt nach.
+4. Ändert sich das UI (auf diesem Branch `prototyp/linearer-bericht.html`), ziehe Abschnitt 3 „UI-Zielorte“ im Regelwerk im selben Schritt nach.
 
 ## Dateien
 
-- `prototyp/migrations-dashboard.html`: Kunden-Oberfläche (die einzige Oberfläche für Kunden)
+- `prototyp/linearer-bericht.html`: **Version 1.0**, linearer Migrationsbericht (die Kunden-Oberfläche; löst das PDF ab, je Kunde auf eigener, nicht erratbarer Subdomain)
+- `prototyp/migrations-dashboard.html`: Konzept für Version 2.0 mit Updates, Roadmap und Datenanbindungen (nicht für Kunden freigegeben)
+- `BACKLOG-v2.md`: gesammelte Anforderungen und offene Fragen für Version 2.0
 - `prototyp/pflege-anleitung.html`: Anleitung und Prompt-Vorlagen für das avenit-Team
 - `spezifikation/spezifikation-migrations-dashboard.md`: Spezifikation (Komponenten, Datenmodell, Gestaltungsprinzipien)
 - `REGELWERK.md`: verbindliche Regeln für Inhalte und Änderungen
