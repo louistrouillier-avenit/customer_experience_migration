@@ -1389,7 +1389,7 @@ document.addEventListener('focusin',e=>{ const w=e.target.closest&&e.target.clos
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.info'); document.querySelectorAll('.tipwrap.open').forEach(w=>{ if(!b||w!==b.parentElement){ w.classList.remove('open'); w.querySelector('.info').setAttribute('aria-expanded','false'); } }); if(b){ const w=b.parentElement, o=!w.classList.contains('open'); w.classList.toggle('open',o); w.classList.remove('dismissed'); b.setAttribute('aria-expanded',String(o)); placeTip(w); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.tipwrap').forEach(w=>{ if(w===activeTip||w.contains(document.activeElement)||w.classList.contains('open')){ w.classList.add('dismissed'); w.classList.remove('open'); const b=w.querySelector('.info'); b&&b.setAttribute('aria-expanded','false'); } }); } });
 /* ---------- Kontakt-Modal: Projektleitung (aus Jira oder manuell gepflegt) ---------- */
-const CONTACT={name:'Sebastian Hund', role:'Projektleitung', email:'projektleitung@avenit.de', source:'jira', epic:'HAE-260',
+const CONTACT={name:'Sebastian Hund', role:'Projektleitung', email:'sebastian.hund@avenit.de', source:'jira', epic:'HAE-260',
   /* Link zum Service-Desk-Ticket der Migration im Kundenportal; nur wenn eingepflegt wird der Button gezeigt (Platzhalter im Prototyp) */
   sdUrl:'https://avenit.atlassian.net/servicedesk/customer/portals'};
 const cm=document.getElementById('cm'); let cmCtx=null;
