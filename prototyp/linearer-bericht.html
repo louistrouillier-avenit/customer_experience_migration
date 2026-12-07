@@ -249,22 +249,22 @@ button{font:inherit;color:inherit}
 .hs__noodles{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hs__noodles path{fill:none;stroke:var(--av-black);stroke-width:1.5;stroke-linecap:round}
 .hs__noodles circle{fill:var(--av-white);stroke:var(--av-black);stroke-width:1.5}
-.hs__noodles circle.end{fill:#3DBE8B}
+.hs__noodles circle.end{fill:var(--av-mint)}
 .hs__m{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:.5rem;padding:.375rem .75rem .375rem .375rem;background:var(--av-white);border:1.5px solid var(--av-black);border-radius:999px;font-size:var(--av-text-meta);font-weight:600;white-space:nowrap;box-shadow:0 .25rem .75rem rgb(58 49 112 / 16%);will-change:transform}
 .hs__m b{display:inline-grid;place-items:center;width:1.375rem;height:1.375rem;border-radius:50%;background:var(--av-teal-text);color:var(--av-white)}
 .hs__m b svg{width:.875rem;height:.875rem}
-.hs__m--end{background:#3DBE8B}
+.hs__m--end{background:var(--av-mint)}
 .hs__m--end b{background:var(--av-black)}
 .hs__m b i{display:none;font-style:normal;font-size:.75rem;font-weight:700}
 .hs--narrow .hs__m{padding:.125rem;gap:0}
 .hs--narrow .hs__m b{width:1.5rem;height:1.5rem}
 .hs--narrow .hs__m b svg,.hs--narrow .hs__l{display:none}
 .hs--narrow .hs__m b i{display:block}
-.hs--narrow .hs__m--end{background:none;border-color:transparent;box-shadow:none}.hs--narrow .hs__m--end b{background:#3DBE8B;color:var(--av-black);box-shadow:0 0 0 1.5px var(--av-black)}
+.hs--narrow .hs__m--end{background:none;border-color:transparent;box-shadow:none}.hs--narrow .hs__m--end b{background:var(--av-mint);color:var(--av-black);box-shadow:0 0 0 1.5px var(--av-black)}
 .hs-legend{display:none;list-style:none;margin:0 calc(-1 * var(--inset));padding:var(--av-space-4) var(--inset);background:var(--av-grey-50);gap:.5rem 1rem;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));font-size:var(--av-text-meta);font-weight:600}
 .hs-legend li{display:flex;align-items:center;gap:.5rem}
 .hs-legend b{display:inline-grid;place-items:center;flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--av-teal-text);color:var(--av-white);font-size:.75rem}
-.hs-legend .end b{background:#3DBE8B;color:var(--av-black)}
+.hs-legend .end b{background:var(--av-mint);color:var(--av-black)}
 @container main (max-width:999px){.hs-legend{display:grid}}
 html.anim .hs__m,html.anim .hs__noodles{animation:hsIn 500ms var(--av-ease-out) backwards;animation-delay:calc(900ms + var(--i,0) * 70ms)}
 @keyframes hsIn{from{opacity:0}to{opacity:1}}
@@ -697,7 +697,7 @@ const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
    geplant = gestrichelte Hülle. Solange gebaut wird, hebt ein Turmdrehkran ein Teal-Bauteil.
    Realistische Darstellung mit Licht und Schattenwurf (Ausnahme vom flachen DS nur für diese Illustration, Regelwerk 5.6). */
 const Tower=(function(){
-  const C={white:0xffffff,concrete:0xF2F2F0,g100:0xEBEBEB,g300:0xCCCCCC,g700:0x595959,black:0x000000,glass:0x4a5870,teal:0x0C847F,green:0x3DBE8B};
+  const C={white:0xffffff,concrete:0xF2F2F0,g100:0xEBEBEB,g300:0xCCCCCC,g700:0x595959,black:0x000000,glass:0x4a5870,teal:0x0C847F,green:0xA0E5CF};
   const ZONES=[['impl',6],['qa',3],['go',1]];
   const FH=1;
   let R=null,scene,cam,world,bld,crane,jib,hook,host=null,ro=null,io=null,raf=0,visible=true;
@@ -950,13 +950,13 @@ function fbBridgeFinal(){
   g+=isoBox(X0,Y0,0,30,W,D+T,ab);
   for(let i=0;i<N;i++){
     const x=X0+30+i*S, last=i===N-1;
-    let sg=isoBox(x+1,Y0,D,S-2,W,T,{t:'fill="'+(last?'#3DBE8B':'#3B3B45')+'" stroke="#fff" stroke-width="1.5"',l:'fill="#F2F2F6" stroke="#fff"',r:'fill="#E2E2EA" stroke="#fff"'});
+    let sg=isoBox(x+1,Y0,D,S-2,W,T,{t:'fill="'+(last?'#A0E5CF':'#3B3B45')+'" stroke="#fff" stroke-width="1.5"',l:'fill="#F2F2F6" stroke="#fff"',r:'fill="#E2E2EA" stroke="#fff"'});
     if(i%2===1) sg=isoBox(x+S/2-3,Y0+W/2-3,0,6,6,D,{t:'fill="#fff"',l:'fill="#E6E6EE"',r:'fill="#D7D7E3"'})+sg;
     g+=sg; const a=isoP(x+S/2,Y0+W/2,D+T).split(','); an+='<circle class="fb-a" r="0" cx="'+a[0]+'" cy="'+a[1]+'"/>';
   }
-  g+=isoBox(X0+30+S*N,Y0,0,30,W,D+T,{t:'fill="#3DBE8B"',l:ab.l,r:ab.r});
+  g+=isoBox(X0+30+S*N,Y0,0,30,W,D+T,{t:'fill="#A0E5CF"',l:ab.l,r:ab.r});
   const fx=X0+30+S*N+15, fy=Y0+W/2;
-  g+='<polygon points="'+isoP(fx,fy,D+T)+' '+isoP(fx,fy,D+T+34)+'" stroke="#000" stroke-width="2"/><polygon points="'+isoP(fx,fy,D+T+34)+' '+isoP(fx+15,fy,D+T+29)+' '+isoP(fx,fy,D+T+24)+'" fill="#3DBE8B"/>';
+  g+='<polygon points="'+isoP(fx,fy,D+T)+' '+isoP(fx,fy,D+T+34)+'" stroke="#000" stroke-width="2"/><polygon points="'+isoP(fx,fy,D+T+34)+' '+isoP(fx+15,fy,D+T+29)+' '+isoP(fx,fy,D+T+24)+'" fill="#A0E5CF"/>';
   return '<svg class="fb-svg" viewBox="-205 -255 460 365" role="presentation">'+g+an+'</svg>';
 }
 

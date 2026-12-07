@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 2.1 |
+| Version | 2.2 |
 | Stand | 07.12.2026 |
 | Produktstufe | **Version 1.0 „Linearer Bericht“** (Branch `claude/abschlussbericht-v1`). Das Dashboard mit Updates, Roadmap und Datenanbindungen (`prototyp/migrations-dashboard.html`) ist die spätere Version 2.0, Ideen dazu in `BACKLOG-v2.md`. |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
@@ -48,7 +48,7 @@ Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue
 
 | Zielort im UI | Themenfeld | Was hinein darf | Grenzen |
 |---|---|---|---|
-| **Übersicht, Hero (3D-Brücke)** | T1 | Zeile 1, randlos: 3D-Brücke **immer im Endzustand** (fertig gebaut, Ufer mit Fähnchen und letzter Abschnitt grün). Die Fahrbahn ist in 7 Abschnitte geteilt = 7 Phasen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss); je Abschnitt ein schwebender Marker mit Häkchen und Phasenname, per Verbindungslinie („Node Noodle“) auf seinen Abschnitt zeigend; unter 1000 px Breite nur Nummern plus Legende. Ohne WebGL dieselbe Brücke als Zeichnung | keine Bauzustände, keine Teilschritte, keine Prozentwerte, kein Hochhaus-Motiv; Phasennamen fest, nicht pro Kunde änderbar |
+| **Übersicht, Hero (3D-Brücke)** | T1 | Zeile 1, randlos: 3D-Brücke **immer im Endzustand** (fertig gebaut, Ufer mit Fähnchen und letzter Abschnitt in Mint `--av-mint`, kein Grün außerhalb des Design Systems). Die Fahrbahn ist in 7 Abschnitte geteilt = 7 Phasen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss); je Abschnitt ein schwebender Marker mit Häkchen und Phasenname, per Verbindungslinie („Node Noodle“) auf seinen Abschnitt zeigend; unter 1000 px Breite nur Nummern plus Legende. Ohne WebGL dieselbe Brücke als Zeichnung | keine Bauzustände, keine Teilschritte, keine Prozentwerte, kein Hochhaus-Motiv; Phasennamen fest, nicht pro Kunde änderbar |
 | **Übersicht, Hero (Textzeile)** | T1 | Zeile 2: Kundenlogo, Meta, Headline (z. B. „Live seit …“), ein Einleitungssatz, ein Button; rechts die Quick-Info-Box „Auf einen Blick“ (Version, Start, Go-live, Abschlussgespräch) | max. 4 Einträge in der Quick-Info-Box; keine Phase oder Statusangabe |
 | **Übersicht, Nachricht der Projektleitung** | T1 | genau eine Abschluss-Nachricht der Projektleitung an den Kunden: Datum, Überschrift, Text, Absender | max. 400 Zeichen; ersetzt die Updates-Liste; keine Zwischenstände oder „Sie sind dran“-Hinweise (der Bericht kennt nur den Endzustand) |
 | **Übersicht, Kontakt** | T1 | Name, Rolle und E-Mail-Adresse der zuständigen Projektleitung, Button „Nachricht schreiben“ (Kontakt-Modal), Link zum Service Desk | auch am Ende von „Empfehlungen“; keine Ticketnummer im Text |
@@ -177,6 +177,7 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 2.2 | 07.12.2026 | Grünton der 3D-Brücke (Abschluss-Abschnitt, Ufer, Fähnchen, Marker „Abschluss“) auf DS-Mint `#A0E5CF` umgestellt |
 | 2.1 | 07.12.2026 | Abschlussbericht ohne Teilschritte: Stepper, Fortschrittsprozent, Phasen-Umschalter und Hochhaus-Motiv entfallen; Hero einspaltig mit randloser 3D-Brücke im Endzustand, 7 Phasen-Marker mit Verbindungslinien auf den Fahrbahnabschnitten, grüner Abschluss-Abschnitt mit Fähnchen; darunter Text mit Kundenlogo und Quick-Info-Box; „Aktueller Stand“ wird zur Abschluss-Nachricht der Projektleitung |
 | 2.0 | 03.12.2026 | Produktstufe 1.0 „Linearer Bericht“: löst das PDF ab, ohne Druck-Layout und ohne Datenanbindungen; Seitenleiste reduziert (Übersicht; Backend & Redaktion, Frontend & Performance, SEO / GEO; Empfehlungen); Updates und Roadmap entfallen, dafür „Aktueller Stand“ und Kontakt-Block (E-Mail der PL, Service Desk) auf der Übersicht; Fortschritt je Bereich und Vorher/Nachher-Seite entfallen; 3D-Motiv bleibt |
 | 1.11 | 03.12.2026 | Ersatzdarstellung ohne WebGL (z. B. Chrome unter Linux ohne Grafikbeschleunigung): Hochhaus bzw. Brücke als isometrische Zeichnung, ein Geschoss/Feld je Meilenstein, gleiche Farben wie die 3D-Szene |
