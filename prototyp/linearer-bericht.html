@@ -232,6 +232,43 @@ button{font:inherit;color:inherit}
 .contact-card__actions{display:flex;flex-wrap:wrap;gap:var(--av-space-3)}
 @container main (max-width:759px){.contact-card{grid-template-columns:auto minmax(0,1fr)}.contact-card__actions{grid-column:1 / -1}}
 .ph-box{border:2px dashed var(--av-grey-300);padding:var(--inset);color:var(--av-grey-700)}
+
+/* ---------- Abschlussbericht: Hero einspaltig, 3D-Brücke randlos, Phasen-Hotspots ---------- */
+.hero--final{display:block;min-height:0}
+.hero--final .hero__field{min-height:0;height:clamp(20rem,42cqi,34rem);margin:calc(-1 * var(--av-space-6)) calc(-1 * var(--inset)) 0}
+.hero__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,22rem);gap:var(--av-space-7);align-items:start;padding-top:var(--av-space-7)}
+.hero--final .hero__content{padding:0;justify-content:flex-start}
+.qi{background:var(--av-grey-50);padding:var(--av-space-5) var(--inset);display:grid;gap:var(--av-space-4)}
+.qi__h{font-size:var(--av-text-meta);font-weight:600;color:var(--av-muted);letter-spacing:.02em}
+.qi__list{display:grid;gap:var(--av-space-4);margin:0}
+.qi__list div{display:grid;gap:.125rem}
+.qi__list dt{font-size:var(--av-text-meta);color:var(--av-muted);font-weight:500}
+.qi__list dd{margin:0;font-size:var(--av-text-body);font-weight:600}
+@container main (max-width:759px){.hero__row{grid-template-columns:1fr;padding-top:var(--av-space-6)}.hero--final .hero__field{height:clamp(17rem,70cqi,22rem)}.qi{margin-inline:calc(-1 * var(--inset))}.qi__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hs{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hs__noodles{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hs__noodles path{fill:none;stroke:var(--av-black);stroke-width:1.5;stroke-linecap:round}
+.hs__noodles circle{fill:var(--av-white);stroke:var(--av-black);stroke-width:1.5}
+.hs__noodles circle.end{fill:#3DBE8B}
+.hs__m{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:.5rem;padding:.375rem .75rem .375rem .375rem;background:var(--av-white);border:1.5px solid var(--av-black);border-radius:999px;font-size:var(--av-text-meta);font-weight:600;white-space:nowrap;box-shadow:0 .25rem .75rem rgb(58 49 112 / 16%);will-change:transform}
+.hs__m b{display:inline-grid;place-items:center;width:1.375rem;height:1.375rem;border-radius:50%;background:var(--av-teal-text);color:var(--av-white)}
+.hs__m b svg{width:.875rem;height:.875rem}
+.hs__m--end{background:#3DBE8B}
+.hs__m--end b{background:var(--av-black)}
+.hs__m b i{display:none;font-style:normal;font-size:.75rem;font-weight:700}
+.hs--narrow .hs__m{padding:.125rem;gap:0}
+.hs--narrow .hs__m b{width:1.5rem;height:1.5rem}
+.hs--narrow .hs__m b svg,.hs--narrow .hs__l{display:none}
+.hs--narrow .hs__m b i{display:block}
+.hs--narrow .hs__m--end{background:none;border-color:transparent;box-shadow:none}.hs--narrow .hs__m--end b{background:#3DBE8B;color:var(--av-black);box-shadow:0 0 0 1.5px var(--av-black)}
+.hs-legend{display:none;list-style:none;margin:0 calc(-1 * var(--inset));padding:var(--av-space-4) var(--inset);background:var(--av-grey-50);gap:.5rem 1rem;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));font-size:var(--av-text-meta);font-weight:600}
+.hs-legend li{display:flex;align-items:center;gap:.5rem}
+.hs-legend b{display:inline-grid;place-items:center;flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--av-teal-text);color:var(--av-white);font-size:.75rem}
+.hs-legend .end b{background:#3DBE8B;color:var(--av-black)}
+@container main (max-width:999px){.hs-legend{display:grid}}
+html.anim .hs__m,html.anim .hs__noodles{animation:hsIn 500ms var(--av-ease-out) backwards;animation-delay:calc(900ms + var(--i,0) * 70ms)}
+@keyframes hsIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html.anim .hs__m,html.anim .hs__noodles{animation:none}}
 /* Ersatzdarstellung ohne WebGL (SVG) */
 .fb3d{position:absolute;inset:6% 4%}
 .fb3d .fb-svg{width:100%;height:100%;overflow:visible}
@@ -559,25 +596,6 @@ html.anim .hero__field.rv{transform:none}
   <div class="cm__body" id="cmBody"></div>
 </dialog>
 
-<details class="proto" id="proto">
-  <summary>Prototyp-Steuerung</summary>
-  <div class="proto__body">
-    <p class="meta" style="margin:0">Nur zum Durchspielen, nicht Teil des Produkts.</p>
-    <fieldset>
-      <legend>Stand der Migration</legend>
-      <label><input type="radio" name="phase" id="ph-info" value="info"> Informationsphase</label>
-      <label><input type="radio" name="phase" id="ph-migration" value="migration" checked> Migration läuft</label>
-      <label><input type="radio" name="phase" id="ph-customer" value="customer"> Wartet auf Kundentest</label>
-      <label><input type="radio" name="phase" id="ph-live" value="live"> Live und Abschluss</label>
-    </fieldset>
-    <fieldset>
-      <legend>3D-Motiv</legend>
-      <label><input type="radio" name="motif" id="mo-tower" value="tower" checked> Hochhaus</label>
-      <label><input type="radio" name="motif" id="mo-bridge" value="bridge"> Brücke (Test)</label>
-    </fieldset>
-    <button class="av-btn" id="simBtn" type="button">Nächsten Meilenstein erreichen</button>
-  </div>
-</details>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -613,8 +631,9 @@ const HOURS={}; ['be','fe','qa'].forEach(a=>HOURS[a]=MS.filter(m=>m.area===a).re
 const PRESET_DONE={info:0, migration:5, customer:8, live:10};
 function pctFromMilestones(){ const r={}; ['be','fe','qa'].forEach(a=>{ const all=MS.filter(m=>m.area===a); const tot=all.reduce((x,m)=>x+m.h,0); const d=all.filter(m=>m.done).reduce((x,m)=>x+m.h,0); r[a]=tot?Math.round(d/tot*100):0; }); return r; }
 function applyPreset(ph){ MS.forEach((m,i)=>{ m.done=i<PRESET_DONE[ph]; m.date=m.done?m.plan:null; }); }
-applyPreset('migration');
-const S = { phase:'migration', pct:pctFromMilestones(), extraFeed:[], requested:{}, feedFilter:'alle' };
+applyPreset('live');
+/* Abschlussbericht: immer der Endzustand, keine Zwischenstände */
+const S = { phase:'live', pct:pctFromMilestones(), extraFeed:[], requested:{}, feedFilter:'alle' };
 const prev = { overall:null, pct:null };
 
 const WHY = [
@@ -650,43 +669,13 @@ const FEED = [
 const FEED_CUSTOMER = {id:'fc', date:'Heute', area:'Projekt', who:'Projektleitung', text:'Sie sind dran: Die neue Website ist bereit für Ihren Test. Der Testleitfaden zeigt Ihnen in 20 Minuten, worauf Sie achten sollten.', yourturn:true, isNew:true};
 const FEED_LIVE = {id:'fl', date:'26.01.2027', area:'Projekt', who:'Projektleitung', text:'Ihre neue Website ist live.', milestone:true, isNew:true};
 
-const STAGE_INFO = {
-  info:'Wir zeigen Ihnen, warum ein Update jetzt sinnvoll ist, wie lange Ihre Version gepflegt wird und wie aufwendig der Umstieg wird.',
-  order:'Nach Ihrer Freigabe legen wir Starttermin, geplanten Go-live und Ihre Ansprechpartner fest.',
-  ana:'Wir prüfen Inhaltselemente, Erweiterungen und Altlasten. Daraus ergibt sich der genaue Umfang der Migration.',
-  impl:'Backend und Frontend werden parallel umgestellt: Inhaltselemente, Funktionen, Schnittstellen und Seitenvorlagen. Jeder erreichte Meilenstein erscheint in den Updates.',
-  be:'Wir heben Inhaltselemente und Eingabemasken auf TYPO3 14 und entfernen dabei Felder, die nichts bewirken.',
-  fe:'Seitenvorlagen, Skripte und Styles werden umgestellt. Dabei entfernen wir Ballast wie jQuery, damit Seiten schneller laden.',
-  qa:'Erst testen wir intern, dann prüfen Sie die neue Website mit unserem Leitfaden. Gefundene Punkte beheben wir vor dem Go-live.',
-  go:'Die neue Website geht live. Danach messen wir die Ladezeiten erneut, damit Sie die Verbesserung schwarz auf weiß sehen.',
-  end:'Im Abschlussgespräch zeigen wir Ihnen die Ergebnisse und empfehlen sinnvolle nächste Schritte, etwa ein SEO/GEO-Audit.'
-};
 
 /* ---------- Ableitungen (Abschnitt 10) ---------- */
 function overall(p){ const h=HOURS; return Math.round((h.be*p.be + h.fe*p.fe + h.qa*p.qa)/(h.be+h.fe+h.qa)); }
 function implPct(p){ const h=HOURS; return Math.round((h.be*p.be + h.fe*p.fe)/(h.be+h.fe)); }
 
-function stages(){
-  const p=S.pct, ph=S.phase;
-  const L=[['info','Information'],['order','Beauftragung'],['ana','Analyse'],['impl','Umsetzung'],['qa','QA & Kundentest'],['go','Go-live'],['end','Abschluss']];
-  const st={};
-  if(ph==='info'){
-    st.info={s:'current',t:'läuft'}; st.order={s:'planned',t:'nach Ihrer Freigabe'};
-    ['ana','impl','qa','go','end'].forEach(k=>st[k]={s:'planned',t:''});
-    st.ana.t='ca. 2 Wochen'; st.go.t='empfohlen bis Q2 2027'; st.go.s='recommended';
-  } else {
-    ['info','order','ana'].forEach(k=>st[k]={s:'done'});
-    const implDone=p.be>=100&&p.fe>=100;
-    st.impl = implDone?{s:'done'}:{s:'current',t:'läuft'};
-    if(p.qa>=100) st.qa={s:'done'};
-    else if(ph==='customer') st.qa={s:'waiting',t:'wartet auf Sie'};
-    else if(implDone) st.qa={s:'current',t:'läuft'};
-    else st.qa={s:'planned',t:'ab 12.01.'};
-    st.go = ph==='live'?{s:'done'}:{s:'planned',t:'26.01.2027'};
-    st.end = ph==='live'?{s:'current',t:'läuft'}:{s:'planned',t:'Februar 2027'};
-  }
-  return L.map(([k,l])=>({k,l,...st[k]}));
-}
+
+const PHASES=[['info','Information'],['order','Beauftragung'],['ana','Analyse'],['impl','Umsetzung'],['qa','QA & Kundentest'],['go','Go-live'],['end','Abschluss']];
 
 function routesVisible(){
   const ph=S.phase;
@@ -708,11 +697,11 @@ const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
    geplant = gestrichelte Hülle. Solange gebaut wird, hebt ein Turmdrehkran ein Teal-Bauteil.
    Realistische Darstellung mit Licht und Schattenwurf (Ausnahme vom flachen DS nur für diese Illustration, Regelwerk 5.6). */
 const Tower=(function(){
-  const C={white:0xffffff,concrete:0xF2F2F0,g100:0xEBEBEB,g300:0xCCCCCC,g700:0x595959,black:0x000000,glass:0x4a5870,teal:0x0C847F};
+  const C={white:0xffffff,concrete:0xF2F2F0,g100:0xEBEBEB,g300:0xCCCCCC,g700:0x595959,black:0x000000,glass:0x4a5870,teal:0x0C847F,green:0x3DBE8B};
   const ZONES=[['impl',6],['qa',3],['go',1]];
   const FH=1;
   let R=null,scene,cam,world,bld,crane,jib,hook,host=null,ro=null,io=null,raf=0,visible=true;
-  let anims=[],prev={},tilt={x:0,y:0,tx:0,ty:0},t0=performance.now(),topY=0,craneOn=false,lastW=0,lastH=0,motif='tower';
+  let anims=[],prev={},tilt={x:0,y:0,tx:0,ty:0},t0=performance.now(),topY=0,craneOn=false,lastW=0,lastH=0,motif='bridge',anchors3=[],onFrame=null;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let okC=null; function ok(){ if(okC===null){ try{ okC=!!window.THREE && !!document.createElement('canvas').getContext('webgl'); }catch(e){ okC=false; } } return okC; }
   const std=(c,o)=>{ const m=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0,transparent:true,opacity:1},o||{})); m.color.convertSRGBToLinear(); return m; }; /* DS-Farben exakt wiedergeben */
@@ -815,6 +804,37 @@ const Tower=(function(){
     topY=DECK+5.6; craneOn=false;
   }
 
+
+  /* Abschlussbericht: Brücke im fertigen Endzustand. Die Fahrbahn ist in 7 Abschnitte geteilt = 7 Phasen (Information bis Abschluss).
+     Der letzte Abschnitt und die Straße am Ufer mit dem Fähnchen sind grün. Keine Bauzustände, kein Kran. */
+  const PN=7, PSEG=12/PN;
+  function segFinal(w,last){ const g=new THREE.Group(), conc=std(C.concrete), steel=std(0xDADADA,{roughness:.45,metalness:.4});
+    g.add(mesh(new THREE.BoxGeometry(w,.26,2.2),conc));
+    g.add(mesh(new THREE.BoxGeometry(w,.34,1.2),conc,0,-.3,0));
+    g.add(mesh(new THREE.BoxGeometry(w,.03,1.5),last?std(C.green,{roughness:.8}):std(0x3a3f47,{roughness:.9}),0,.145,0));
+    [-1.04,1.04].forEach(z=>{ g.add(mesh(new THREE.BoxGeometry(w,.04,.05),steel,0,.42,z)); [-.5,0,.5].forEach(x=>g.add(mesh(new THREE.BoxGeometry(.04,.3,.04),steel,x*w/1.2*.8,.28,z))); });
+    return g; }
+  function buildBridgeFinal(intro){
+    const conc=std(C.concrete), green=std(C.green,{roughness:.8}), asph=std(0x3a3f47,{roughness:.9}), white=std(C.white,{roughness:.6});
+    [-1,1].forEach(sd=>{ bld.add(mesh(new THREE.BoxGeometry(3.6,DECK,3.6),conc,sd*7.8,DECK/2-.13,0)); bld.add(mesh(new THREE.BoxGeometry(3.6,.03,1.5),sd>0?green:asph,sd*7.8,DECK-.11,0)); });
+    const water=new THREE.Mesh(new THREE.PlaneGeometry(12,3.6),std(0xAFDBFF,{roughness:.25,metalness:.1})); water.rotation.x=-Math.PI/2; water.position.y=.02; water.receiveShadow=true; bld.add(water);
+    [-3,3].forEach(x=>bld.add(mesh(new THREE.BoxGeometry(.5,DECK-.45,.9),conc,x,(DECK-.45)/2,0)));
+    [-1.2,1.2].forEach(z=>bld.add(beam([0,DECK-.4,z],[0,DECK+5.2,z*.25],.22,conc))); bld.add(mesh(new THREE.BoxGeometry(.3,.3,.9),conc,0,DECK+5.2,0));
+    const cables=[]; anchors3=[];
+    for(let i=0;i<PN;i++){
+      const x=X0+PSEG*(i+.5), o=segFinal(PSEG-.12,i===PN-1); o.position.set(x,DECK,0); bld.add(o);
+      if(Math.abs(x)>.7) [-1.04,1.04].forEach(z=>cables.push([0,DECK+5.1,z*.25],[x,DECK+.3,z]));
+      if(i>0) bld.add(mesh(new THREE.BoxGeometry(.06,.05,1.5),white,X0+PSEG*i,DECK+.16,0));  /* Fuge = Phasengrenze */
+      anchors3.push([x,DECK+.17,0]);
+    }
+    bld.add(seg(cables,0x555555,.9));
+    bld.add(mesh(new THREE.CylinderGeometry(.03,.04,1.4,8),std(C.g700,{metalness:.6,roughness:.35}),7.6,DECK+.6,1.2));
+    bld.add(mesh(new THREE.PlaneGeometry(.6,.36),std(C.green,{side:THREE.DoubleSide}),7.92,DECK+1.1,1.2));
+    if(!reduce.matches&&intro){ anims.push({o:bld,y0:1.2,y1:0,delay:150,dur:900}); setOpacity(bld,0); bld.position.y=1.2; }
+    topY=DECK+5.6; craneOn=false;
+  }
+  function project(){ if(!cam||!lastW) return []; return anchors3.map(a=>{ const v=new THREE.Vector3(a[0],a[1]+(bld?bld.position.y:0),a[2]).project(cam); return {x:(v.x+1)/2*lastW,y:(1-v.y)/2*lastH}; }); }
+
   function plan(st){
     const out=[]; let y=0;
     ZONES.forEach(([k,n])=>{
@@ -829,7 +849,7 @@ const Tower=(function(){
   function build(st,intro){
     if(bld){ world.remove(bld); disposeTree(bld); } if(crane){ world.remove(crane); disposeTree(crane); crane=null; }
     bld=new THREE.Group(); world.add(bld); anims=[];
-    if(motif==='bridge'){ buildBridge(st,intro); t0=performance.now(); fit(); kick(); return; }
+    if(motif==='bridge'){ buildBridgeFinal(intro); t0=performance.now(); fit(); kick(); return; }
     const fl=plan(st); let k=0, buildTop=0;
     fl.forEach((f,fi)=>{
       const o=f.type==='solid'?solidFloor():f.type==='frame'?frameFloor():f.type==='ghost'?ghostFloor():crownFloor(f.type==='crown');
@@ -853,12 +873,12 @@ const Tower=(function(){
   function fit(){
     if(!host||!R) return; const w=host.clientWidth||1, h=host.clientHeight||1;
     if(w!==lastW||h!==lastH){ R.setSize(w,h,false); lastW=w; lastH=h; }
-    const asp=w/h, hh=motif==='bridge'?Math.max(4.8,10.6/asp):Math.max(7.6,(topY+3)/2*1.02), hw=hh*asp, s=Math.max(hw,motif==='bridge'?10.6:7.2)/hw;
+    const asp=w/h, hh=motif==='bridge'?Math.max(4.9,9.6/asp):Math.max(7.6,(topY+3)/2*1.02), hw=hh*asp, s=Math.max(hw,motif==='bridge'?10.6:7.2)/hw;
     cam.left=-hw*s; cam.right=hw*s; cam.top=hh*s; cam.bottom=-hh*s; cam.updateProjectionMatrix();
     placeCam();
   }
   /* Nur die Kamera schwenkt mit dem Zeiger; Szene und Sonne bleiben fest, Schatten wandern also nicht */
-  function placeCam(){ const a=Math.PI/4-tilt.x*.5, r=42.43; cam.position.set(r*Math.sin(a),24-tilt.y*6,r*Math.cos(a)); cam.lookAt(0,motif==='bridge'?3:topY/2+.6,0); }
+  function placeCam(){ const a=(motif==='bridge'?.6:Math.PI/4)-tilt.x*.35, r=42.43; cam.position.set(r*Math.sin(a),(motif==='bridge'?20:24)-tilt.y*5,r*Math.cos(a)); cam.lookAt(0,motif==='bridge'?5:topY/2+.6,0); }
   function frame(now){
     raf=0; if(!R||!visible) return;
     let busy=false;
@@ -867,7 +887,7 @@ const Tower=(function(){
     placeCam();
     if(craneOn&&jib){ const sw=reduce.matches?0:Math.sin(now/2600); jib.rotation.y=.25+sw*.35; const d=hook.userData.drop||2, bob=reduce.matches?0:Math.sin(now/1300)*.25;
       hook.position.y=-(d+bob); const pos=hook.userData.line.geometry.attributes.position; pos.setY(1,-(d+bob)); pos.needsUpdate=true; if(!reduce.matches) busy=true; }
-    R.render(scene,cam);
+    R.render(scene,cam); if(onFrame) onFrame();
     if(busy) raf=requestAnimationFrame(frame);
   }
   function kick(){ if(!raf&&visible) raf=requestAnimationFrame(frame); }
@@ -895,16 +915,17 @@ const Tower=(function(){
   }
   function setTilt(px,py){ tilt.tx=px; tilt.ty=py; kick(); }
   function setMotif(m){ motif=m; prev={}; }
-  return {ok,mount,setTilt,setMotif};
+  function setOnFrame(fn){ onFrame=fn; }
+  return {ok,mount,setTilt,setMotif,project,setOnFrame};
 })();
 
 function body3d(){
-  if(Tower.ok()) return '<div class="stage3d" aria-hidden="true"><div class="tower" id="tower"></div></div>';
-  /* Ersatzdarstellung ohne WebGL: dasselbe Motiv als isometrische SVG-Zeichnung (ein Geschoss bzw. Brückenfeld je Meilenstein).
-     Läuft in jedem Browser, auch ohne Grafikbeschleunigung (z. B. Chrome unter Linux). */
-  const done=MS.filter(m=>m.done).length;
-  const mo=(document.querySelector('input[name="motif"]:checked')||{}).value||'tower';
-  return '<div class="stage3d" aria-hidden="true"><div class="fb3d'+(mo==='bridge'?' fb3d--bridge':'')+'" id="fb3d">'+(mo==='bridge'?fbBridge(done):fbTower(done))+'</div></div>';
+  /* 3D-Brücke im Endzustand + schwebende Phasen-Marker, die mit „Node Noodles“ auf ihren Fahrbahnabschnitt zeigen */
+  const stage = Tower.ok() ? '<div class="stage3d" aria-hidden="true"><div class="tower" id="tower"></div></div>'
+    : '<div class="stage3d" aria-hidden="true"><div class="fb3d fb3d--bridge" id="fb3d">'+fbBridgeFinal()+'</div></div>';
+  return stage + '<div class="hs" id="hs" aria-hidden="true"><svg class="hs__noodles"></svg>'+
+    PHASES.map((p,i)=>'<span class="hs__m'+(i===PHASES.length-1?' hs__m--end':'')+'" style="--i:'+i+'"><b>'+I.check+'<i>'+(i+1)+'</i></b><span class="hs__l">'+p[1]+'</span></span>').join('')+'</div>'+
+    '<p class="sr-only">Alle sieben Phasen der Migration sind abgeschlossen: '+PHASES.map(p=>p[1]).join(', ')+'.</p>';
 }
 /* Isometrie: x nach rechts unten, y nach links unten, z nach oben */
 function isoP(x,y,z){ const c=0.8660254; return ((x-y)*c).toFixed(1)+','+((x+y)*0.5-z).toFixed(1); }
@@ -920,73 +941,68 @@ function isoBox(x0,y0,z0,dx,dy,dz,c){
 const FB_SOLID={t:'fill="#EEF0F7" stroke="#fff" stroke-width="1"',l:'fill="#25305C" stroke="#fff" stroke-width="1.2"',r:'fill="#3A4C8F" stroke="#fff" stroke-width="1.2"'};
 const FB_GHOST={t:'fill="none" class="fb-ghost"',l:'fill="none" class="fb-ghost"',r:'fill="none" class="fb-ghost"'};
 const FB_BUILD={t:'fill="#fff" stroke="#0C847F" stroke-width="2"',l:'fill="rgb(12 132 127 / 10%)" stroke="#0C847F" stroke-width="2"',r:'fill="rgb(12 132 127 / 14%)" stroke="#0C847F" stroke-width="2"'};
-function fbTower(done){
-  const A=96,H=24,N=10; let g='';
-  /* Schatten am Boden, fällt nach rechts (Licht von links oben) */
-  const sh=Math.max(1,done)*H*0.9;
-  g+=isoPoly([[A,0,0],[A+sh,sh*0.15,0],[A+sh,A+sh*0.15,0],[A,A,0]],'fill="rgb(58 49 112 / 18%)"');
-  for(let i=0;i<N;i++){
-    const z=i*H, crown=i===N-1, a=crown?A*0.8:A, off=(A-a)/2;
-    const type=i<done?'solid':(i===done?'build':'ghost');
-    let fl=isoBox(off,off,z,a,a,H,type==='solid'?FB_SOLID:type==='build'?FB_BUILD:FB_GHOST);
-    if(type==='solid'){ /* Fensterteilung */
-      for(let k=1;k<5;k++){ const x=off+a*k/5; fl+=isoPoly([[x,off+a,z+3],[x,off+a,z+H-3]],'stroke="#fff" stroke-opacity=".55" stroke-width="1" fill="none"'); fl+=isoPoly([[off+a,off+a-a*k/5,z+3],[off+a,off+a-a*k/5,z+H-3]],'stroke="#fff" stroke-opacity=".55" stroke-width="1" fill="none"'); }
-    }
-    g+='<g class="fl fl--'+type+'" style="--i:'+i+'">'+fl+'</g>';
-  }
-  if(done>=N){ const t=N*H; g+='<g class="fl" style="--i:'+N+'"><line x1="0" y1="'+(A/2*1-t).toFixed(1)+'" x2="0" y2="'+(A/2-t-34).toFixed(1)+'" stroke="#000" stroke-width="2"/><polygon points="0,'+(A/2-t-34).toFixed(1)+' 16,'+(A/2-t-29).toFixed(1)+' 0,'+(A/2-t-24).toFixed(1)+'" fill="#0C847F"/></g>'; }
-  return '<svg class="fb-svg" viewBox="-165 -250 330 396" role="presentation">'+g+'</svg>';
-}
-function fbBridge(done){
-  const S=28,W=40,D=36,T=7,N=10; let g='';
+function fbBridgeFinal(){
+  /* Ersatzdarstellung ohne WebGL: dieselbe fertige Brücke als isometrische Zeichnung, 7 Abschnitte = 7 Phasen */
+  const N=7,S=40,W=40,D=36,T=7; let g='', an='';
   const X0=-S*N/2-30, Y0=-W/2-40;
-  /* Wasser */
+  const ab={t:'fill="#fff"',l:'fill="#E6E6EE" stroke="#fff"',r:'fill="#D7D7E3" stroke="#fff"'};
   g+=isoPoly([[X0+30,Y0-30,0],[X0+30+S*N,Y0-30,0],[X0+30+S*N,Y0+W+40,0],[X0+30,Y0+W+40,0]],'fill="#AFDBFF" fill-opacity=".55"');
-  /* Widerlager A (TYPO3 12) und B (TYPO3 14) */
-  g+=isoBox(X0,Y0,0,30,W,D+T,{t:'fill="#fff"',l:'fill="#E6E6EE" stroke="#fff"',r:'fill="#D7D7E3" stroke="#fff"'});
+  g+=isoBox(X0,Y0,0,30,W,D+T,ab);
   for(let i=0;i<N;i++){
-    const x=X0+30+i*S, type=i<done?'solid':(i===done?'build':'ghost');
-    const c=type==='solid'?{t:'fill="#3B3B45" stroke="#fff" stroke-width="1"',l:'fill="#F2F2F6" stroke="#fff"',r:'fill="#E2E2EA" stroke="#fff"'}:type==='build'?FB_BUILD:FB_GHOST;
-    let seg=isoBox(x,Y0,D,S,W,T,c);
-    if(type==='solid'&&i%3===1) seg=isoBox(x+S/2-3,Y0+W/2-3,0,6,6,D,{t:'fill="#fff"',l:'fill="#E6E6EE"',r:'fill="#D7D7E3"'})+seg;
-    g+='<g class="fl fl--'+type+'" style="--i:'+i+'">'+seg+'</g>';
+    const x=X0+30+i*S, last=i===N-1;
+    let sg=isoBox(x+1,Y0,D,S-2,W,T,{t:'fill="'+(last?'#3DBE8B':'#3B3B45')+'" stroke="#fff" stroke-width="1.5"',l:'fill="#F2F2F6" stroke="#fff"',r:'fill="#E2E2EA" stroke="#fff"'});
+    if(i%2===1) sg=isoBox(x+S/2-3,Y0+W/2-3,0,6,6,D,{t:'fill="#fff"',l:'fill="#E6E6EE"',r:'fill="#D7D7E3"'})+sg;
+    g+=sg; const a=isoP(x+S/2,Y0+W/2,D+T).split(','); an+='<circle class="fb-a" r="0" cx="'+a[0]+'" cy="'+a[1]+'"/>';
   }
-  g+=isoBox(X0+30+S*N,Y0,0,30,W,D+T,{t:'fill="#fff"',l:'fill="#E6E6EE" stroke="#fff"',r:'fill="#D7D7E3" stroke="#fff"'});
-  if(done>=N) g+='<g class="fl" style="--i:'+N+'"><polygon points="'+isoP(X0+30+S*N+15,Y0+W/2,D+T)+' '+isoP(X0+30+S*N+15,Y0+W/2,D+T+34)+'" stroke="#000" stroke-width="2"/><polygon points="'+isoP(X0+30+S*N+15,Y0+W/2,D+T+34)+' '+isoP(X0+30+S*N+30,Y0+W/2,D+T+29)+' '+isoP(X0+30+S*N+15,Y0+W/2,D+T+24)+'" fill="#0C847F"/></g>';
-  return '<svg class="fb-svg" viewBox="-185 -190 420 300" role="presentation">'+g+'</svg>';
+  g+=isoBox(X0+30+S*N,Y0,0,30,W,D+T,{t:'fill="#3DBE8B"',l:ab.l,r:ab.r});
+  const fx=X0+30+S*N+15, fy=Y0+W/2;
+  g+='<polygon points="'+isoP(fx,fy,D+T)+' '+isoP(fx,fy,D+T+34)+'" stroke="#000" stroke-width="2"/><polygon points="'+isoP(fx,fy,D+T+34)+' '+isoP(fx+15,fy,D+T+29)+' '+isoP(fx,fy,D+T+24)+'" fill="#3DBE8B"/>';
+  return '<svg class="fb-svg" viewBox="-205 -255 460 365" role="presentation">'+g+an+'</svg>';
+}
+
+/* Hotspots: Positionen aus der 3D-Projektion (bzw. aus der SVG-Zeichnung), leichtes Schweben per rAF */
+let hsRaf=0, hsPts=[];
+function hsAnchors(){
+  const hs=document.getElementById('hs'); if(!hs) return [];
+  if(document.getElementById('tower')) return Tower.project();
+  const r=hs.getBoundingClientRect();
+  return [...document.querySelectorAll('#fb3d .fb-a')].map(c=>{ const b=c.getBoundingClientRect(); return {x:b.left-r.left,y:b.top-r.top}; });
+}
+function hsDraw(now){
+  const hs=document.getElementById('hs'); if(!hs){ hsRaf=0; return; }
+  const W=hs.clientWidth, H=hs.clientHeight, narrow=W<1000;
+  hs.classList.toggle('hs--narrow',narrow);
+  const ms=[...hs.querySelectorAll('.hs__m')], pts=hsPts.length?hsPts:hsAnchors(); if(!pts.length) return;
+  const lift=narrow?[H*.13,H*.24]:[H*.17,H*.31];
+  let d='', dots='';
+  ms.forEach((m,i)=>{ const a=pts[i]; if(!a) return;
+    const bob=reduce.matches?0:Math.sin((now||0)/1500+i*1.3)*4;
+    const mx=a.x+(i%2?14:-14), my=a.y-lift[i%2]+bob;
+    m.style.transform='translate('+mx.toFixed(1)+'px,'+my.toFixed(1)+'px) translate(-50%,-100%)';
+    const k=(a.y-my)*.55;
+    d+='M'+mx.toFixed(1)+' '+my.toFixed(1)+' C'+mx.toFixed(1)+' '+(my+k).toFixed(1)+' '+a.x.toFixed(1)+' '+(a.y-k).toFixed(1)+' '+a.x.toFixed(1)+' '+a.y.toFixed(1);
+    dots+='<circle cx="'+a.x.toFixed(1)+'" cy="'+a.y.toFixed(1)+'" r="4"'+(i===ms.length-1?' class="end"':'')+'/>';
+  });
+  const svg=hs.querySelector('.hs__noodles'); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML='<path d="'+d+'"/>'+dots;
+}
+function hsStart(){
+  hsPts=[]; Tower.setOnFrame(()=>{ hsPts=hsAnchors(); });
+  if(hsRaf) cancelAnimationFrame(hsRaf);
+  const loop=now=>{ if(!document.getElementById('hs')){ hsRaf=0; return; } if(!document.getElementById('tower')) hsPts=hsAnchors(); hsDraw(now); hsRaf=reduce.matches?0:requestAnimationFrame(loop); };
+  hsRaf=requestAnimationFrame(loop);
+  if(reduce.matches){ window.addEventListener('resize',()=>{ hsPts=hsAnchors(); hsDraw(0); }); setTimeout(()=>{ hsPts=hsAnchors(); hsDraw(0); },300); }
 }
 
 function hero(o){
-  return '<section class="hero" data-field="'+o.field+'" aria-labelledby="h1">'+
-    '<div class="hero__field">'+(o.visual||'')+'</div><div class="hero__dots" aria-hidden="true"></div>'+
-    '<div class="hero__content"><div class="client-logo" role="img" aria-label="Logo CeramTec"><span aria-hidden="true">Kundenlogo</span></div>'+(o.meta?'<p class="meta">'+sep(o.meta)+'</p>':'')+'<h1 id="h1">'+o.h1+'</h1>'+
-    (o.next?'<p class="hero__next">'+o.next+'</p>':'')+
-    (o.action?'<div class="hero__actions">'+o.action+'</div>':'')+
-    (o.facts?'<div class="facts-wrap"><dl class="facts" aria-label="Kurzinfos">'+o.facts.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>').join('')+'</dl></div>':'')+'</div></section>';
-}
-
-function stepper(){
-  const st=stages();
-  return '<section class="section" aria-labelledby="stepH"><h2 id="stepH" class="sr-only">Phasen der Migration</h2><div class="stepper"><ol class="stepper__list">'+st.map(s=>{
-    const cur = (s.s==='current'||s.s==='waiting')?' aria-current="step"':'';
-    const sr = {done:'erledigt',current:'aktuell',planned:'geplant',waiting:'wartet auf Sie',recommended:'empfohlen'}[s.s];
-    return '<li class="step '+s.s+'"'+cur+'><span class="step__head"><span class="step__label">'+(s.s==='done'?I.check:'')+esc(s.l)+'<span class="sr-only">, '+sr+'</span></span>'+
-      '<span class="tipwrap"><button type="button" class="info" aria-label="Mehr zu '+esc(s.l)+'" aria-describedby="tip-'+s.k+'" aria-expanded="false">'+I.info+'</button><span role="tooltip" id="tip-'+s.k+'" class="tip">'+STAGE_INFO[s.k]+'</span></span></span>'+(s.t?'<span class="step__status">'+(s.s==='current'?sep(esc(s.t)).replace(/(\d+) %/,'<span class="cnt num" data-to="$1">$1</span>&nbsp;%'):sep(esc(s.t)))+'</span>':'')+'</li>';
-  }).join('')+'</ol>'+'</div></section>';
-}
-
-function progressTiles(){
-  const p=S.pct, pv=prev.pct||p;
-  const T=[
-    {k:'be',t:'Backend'},{k:'fe',t:'Frontend'},{k:'qa',t:'QA & Kundentest'}
-  ].map(x=>{ const ms=MS.filter(m=>m.area===x.k), d=ms.filter(m=>m.done).length, nx=ms.find(m=>!m.done);
-    x.ctx=d+' von '+ms.length+' Meilenstein'+(ms.length>1?'en':'')+' erreicht'+(nx?'<br><span class="meta">Als Nächstes: '+esc(nx.t)+'</span>':''); return x; });
-  const TL={be:['#backend','Was sich für die Redaktion ändert'],fe:['#frontend','Was im Frontend besser wird']};
-  return '<section class="section" aria-labelledby="progH"><div class="section__head"><h2 id="progH">Fortschritt je Bereich</h2><p class="meta">'+sep('Stand 01.12.2026 · wird zu geeigneten Zeitpunkten aktualisiert, etwa nach Meilensteinen')+'</p></div><div class="band" style="--band:var(--av-himmelblau)">'+T.map(x=>
-    '<div class="tile"><h3 class="tile__title">'+(p[x.k]>=100?I.check:'')+x.t+'</h3>'+
-    '<p class="stat num"><span data-count data-from="'+pv[x.k]+'" data-to="'+p[x.k]+'">'+pv[x.k]+'</span><small>%</small></p>'+
-    '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p[x.k]+'" aria-valuetext="'+p[x.k]+' Prozent, '+x.t+'"><span style="--p:'+pv[x.k]+'%" data-p="'+p[x.k]+'%"></span></div>'+
-    '<p class="tile__ctx">'+x.ctx+'</p>'+(TL[x.k]&&routesVisible()[TL[x.k][0].slice(1)]?go(TL[x.k][0],TL[x.k][1],'sm'):'')+'</div>').join('')+'</div></section>';
+  if(!o.visual) return '<section class="hero hero--split" data-field="'+o.field+'" aria-labelledby="h1"><div class="hero__field"></div><div class="hero__dots" aria-hidden="true"></div>'+
+    '<div class="hero__content">'+(o.meta?'<p class="meta">'+sep(o.meta)+'</p>':'')+'<h1 id="h1">'+o.h1+'</h1>'+(o.next?'<p class="hero__next">'+o.next+'</p>':'')+'</div></section>';
+  /* Abschlussbericht: einspaltig. Zeile 1 = 3D-Brücke randlos, Zeile 2 = Text mit Kundenlogo und Quick-Info-Box */
+  return '<section class="hero hero--final" data-field="'+o.field+'" aria-labelledby="h1">'+
+    '<div class="hero__field">'+o.visual+'</div>'+
+    '<ol class="hs-legend" aria-hidden="true">'+PHASES.map((p,i)=>'<li'+(i===PHASES.length-1?' class="end"':'')+'><b>'+(i+1)+'</b>'+p[1]+'</li>').join('')+'</ol>'+
+    '<div class="hero__row"><div class="hero__content"><div class="client-logo" role="img" aria-label="Logo CeramTec"><span aria-hidden="true">Kundenlogo</span></div>'+(o.meta?'<p class="meta">'+sep(o.meta)+'</p>':'')+'<h1 id="h1">'+o.h1+'</h1>'+
+    (o.next?'<p class="hero__next">'+o.next+'</p>':'')+(o.action?'<div class="hero__actions">'+o.action+'</div>':'')+'</div>'+
+    (o.facts?'<aside class="qi" aria-labelledby="qiH"><h2 id="qiH" class="qi__h">Auf einen Blick</h2><dl class="qi__list">'+o.facts.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>').join('')+'</dl></aside>':'')+'</div></section>';
 }
 
 function whyBox(keys, title, opts){
@@ -1034,21 +1050,9 @@ function feedList(){
 /* ---------- Screens ---------- */
 const SCREENS = {
   uebersicht(){
-    const ph=S.phase, o=overall(S.pct), po=prev.overall==null?o:prev.overall;
-    const pctSpan = '<span class="av-hl num"><span data-count data-from="'+po+'" data-to="'+o+'">'+po+'</span> %</span>';
-    let h;
-    if(ph==='info') h=hero({field:'info',h1:'Zeit für TYPO3 <span class="av-hl">14.</span>',next:'<strong>Als Nächstes:</strong> Wir besprechen gemeinsam Zeitraum und Umfang. Damit Ihre Website sicher bleibt und Updates günstig bleiben.',action:'<button class="av-btn" type="button" data-contact="Termin vereinbaren">Termin vereinbaren</button>'});
-    else if(ph==='customer') h=hero({field:'migration',visual:body3d(),facts:[['Phase','Migration'],['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Start','05.10.2026'],['Go-live','26.01.2027']],h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Sie testen die neue Website bis 19. Januar. Der Leitfaden führt Sie in rund 20 Minuten durch alle wichtigen Seiten.'});
-    else if(ph==='live') h=hero({field:'done',visual:body3d(),facts:[['Phase','Abschluss'],['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Go-live','26.01.2027'],['Abschlussgespräch','09.02.2027']],h1:'Live seit <span class="av-hl">26.01.2027.</span>',next:'<strong>Als Nächstes:</strong> Im Abschlussgespräch am 9. Februar schauen wir auf die Ergebnisse und die nächsten Schritte.',action:'<a class="av-btn" href="#frontend">Ergebnisse ansehen</a>'});
-    else h=hero({field:'migration',visual:body3d(),facts:[['Phase','Migration'],['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Start','05.10.2026'],['Go-live','26.01.2027']],h1:'Ihre Migration ist zu '+pctSpan+' fertig.',next:'<strong>Als Nächstes:</strong> Ab 12. Januar testen Sie die neue Website. Den Testleitfaden bekommen Sie eine Woche vorher.'});
-    let blocks = ph==='info' ? '' : stepper();
-    if(ph==='info'){
-      blocks += '<div class="split21">'+whyBox(WHY_TOP,'Was mit TYPO3 14 besser wird',{link:['#backend','Alle Verbesserungen ansehen']})+
-        '<section class="section" aria-labelledby="effH"><h2 id="effH">Aufwand</h2>'+effort()+'</section></div>';
-    } else {
-      blocks += '<div class="split21">'+statusMsg()+whyBox(WHY_TOP,'Was Ihr TYPO3 besser macht',{link:['#backend','Alle Verbesserungen ansehen']})+'</div>'+contactBlock();
-    }
-    return h+blocks;
+    const h=hero({field:'migration',visual:body3d(),meta:'Migrationsbericht · Abgeschlossen',h1:'Live seit <span class="av-hl">26.01.2027.</span>',next:'Ihre Website läuft auf TYPO3 14. Hier finden Sie, was sich verbessert hat, welche Werte wir gemessen haben und was wir Ihnen als Nächstes empfehlen.',action:'<a class="av-btn" href="#frontend">Ergebnisse ansehen</a>',
+      facts:[['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Start','05.10.2026'],['Go-live','26.01.2027'],['Abschlussgespräch','09.02.2027']]});
+    return h+'<div class="split21">'+statusMsg()+whyBox(WHY_TOP,'Was Ihr TYPO3 besser macht',{link:['#backend','Alle Verbesserungen ansehen']})+'</div>'+contactBlock();
   },
   roadmap(){
     const h = hero({field:'info',meta:'Roadmap · Stand 01.12.2026',h1:'Zeit für TYPO3 <span class="av-hl">14.</span>',next:'Ihr TYPO3 12 bekommt seit 30. April 2026 Sicherheitsupdates nur noch über ELTS, kostenpflichtig. TYPO3 14 ist seit April 2026 da und wird kostenlos bis Ende Juni 2029 gepflegt.'});
@@ -1135,10 +1139,10 @@ const SCREENS = {
 const STATUS={
   migration:{date:'03.12.2026',title:'Aktueller Stand',text:'Backend und Frontend laufen auf TYPO3 14. Gerade bauen wir die Testumgebung mit Ihren echten Inhalten auf. Ab 12. Januar sind Sie dran: Dann testen Sie die neue Website. Den Testleitfaden schicken wir Ihnen eine Woche vorher.'},
   customer:{date:'12.01.2027',title:'Sie sind dran',hint:true,text:'Bitte testen Sie die neue Website bis 19. Januar. Der Testleitfaden führt Sie in rund 20 Minuten durch alle wichtigen Seiten. Fragen beantworten wir gern per E-Mail oder im Service Desk.'},
-  live:{date:'26.01.2027',title:'Ihre neue Website ist live',text:'Seit 26. Januar läuft Ihre Website auf TYPO3 14. Im Abschlussgespräch am 9. Februar zeigen wir Ihnen die Ergebnisse und unsere Empfehlungen für die nächsten Schritte.'}
+  live:{date:'09.02.2027',title:'Ihre neue Website ist live',text:'Seit 26. Januar läuft Ihre Website auf TYPO3 14. Im Abschlussgespräch am 9. Februar zeigen wir Ihnen die Ergebnisse und unsere Empfehlungen für die nächsten Schritte.'}
 };
 function statusMsg(){
-  const m=STATUS[S.phase]||STATUS.migration;
+  const m=STATUS.live;
   return '<section class="status-msg'+(m.hint?' status-msg--hint':'')+'" aria-labelledby="stH"><p class="meta">'+sep(esc(m.date)+' · Nachricht Ihrer Projektleitung')+'</p><h2 id="stH">'+esc(m.title)+'</h2><p>'+esc(m.text)+'</p><p class="status-msg__from">'+esc(CONTACT.name)+', '+esc(CONTACT.role)+'</p></section>';
 }
 function contactBlock(){
@@ -1215,7 +1219,7 @@ const NAV=[
   {label:'Was sich verbessert',items:[['backend','Backend & Redaktion'],['frontend','Frontend & Performance'],['seo','SEO / GEO']]},
   {label:'Ausblick',items:[['naechste-schritte','Empfehlungen']]}
 ];
-const PROTO=document.getElementById('proto');
+const PROTO=document.getElementById('proto'); /* entfällt im Abschlussbericht */
 function renderNav(route){
   const vis=routesVisible();
   document.getElementById('sidebar').innerHTML = NAV.map((g,gi)=>{
@@ -1224,7 +1228,7 @@ function renderNav(route){
     return '<div class="nav-group">'+(g.label?'<span class="nav-label" id="ng'+gi+'">'+g.label+'</span><ul class="nav" aria-labelledby="ng'+gi+'">':'<ul class="nav" aria-label="'+g.aria+'">')+its.map(i=>
       '<li><a href="#'+i[0]+'"'+(i[0]===route?' aria-current="page"':'')+'>'+i[1]+''+'</a></li>').join('')+'</ul></div>';
   }).join('');
-  document.getElementById('sidebar').appendChild(PROTO);
+  if(PROTO) document.getElementById('sidebar').appendChild(PROTO);
 }
 
 function currentRoute(){
@@ -1247,7 +1251,8 @@ function render(opts){
   closeMenu();
   wire();
   animate();
-  const tw=document.getElementById('tower'); if(tw) Tower.mount(tw,{impl:implPct(S.pct)/100, qa:S.pct.qa/100, go:MS.find(m=>m.id==='m10').done?1:0}, !opts.keepFocus||!!opts.intro3d);
+  const tw=document.getElementById('tower'); if(tw) Tower.mount(tw,{}, !opts.keepFocus||!!opts.intro3d);
+  if(document.getElementById('hs')) hsStart();
   if(!opts.keepFocus){ reveal(main); playIntro(main); }
 }
 
@@ -1435,31 +1440,12 @@ applyCollapse();
 ov.addEventListener('click',closeMenu);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sb.classList.contains('open')){closeMenu();mb.focus();} });
 
-/* Prototyp-Steuerung */
 function setMilestone(m,done){
   m.done=done; m.date=done?'Heute':null;
   S.extraFeed=S.extraFeed.filter(f=>f.ms!==m.id);
   if(done){ const area={be:'Backend',fe:'Frontend'}[m.area]||'Projekt'; S.extraFeed.push({id:'x'+m.id,ms:m.id,date:'Gerade eben',area,who:{be:'Backend-Entwicklung',fe:'Frontend-Entwicklung'}[m.area]||'Projektleitung',text:m.cust,milestone:true,isNew:true}); }
   S.pct=pctFromMilestones();
 }
-document.querySelectorAll('input[name="motif"]').forEach(r=>r.addEventListener('change',()=>{
-  if(typeof Tower!=='undefined'&&Tower.ok()) Tower.setMotif(r.value);
-  if(currentRoute()!=='uebersicht') location.hash='uebersicht';
-  render({keepFocus:true,intro3d:true}); say('3D-Motiv: '+r.parentElement.textContent.trim());
-}));
-document.querySelectorAll('input[name="phase"]').forEach(r=>r.addEventListener('change',()=>{
-  S.phase=r.value; applyPreset(r.value); S.pct=pctFromMilestones(); S.extraFeed=[]; prev.overall=null; prev.pct=null;
-  render({keepFocus:true}); say('Ansicht: '+r.parentElement.textContent.trim());
-}));
-document.getElementById('simBtn').addEventListener('click',()=>{
-  if(S.phase==='info'){ document.getElementById('ph-migration').click(); return; }
-  const m=MS.find(x=>!x.done); if(!m){ say('Alle Meilensteine sind erreicht.'); return; }
-  setMilestone(m,true);
-  if(location.hash && !['uebersicht','updates'].includes(currentRoute())){ location.hash='uebersicht'; }
-  render({keepFocus:true});
-  say(m.n+' '+m.t+' erreicht. Fortschritt '+overall(S.pct)+' Prozent.');
-});
-
 window.addEventListener('hashchange',()=>render());
 render();
 })();

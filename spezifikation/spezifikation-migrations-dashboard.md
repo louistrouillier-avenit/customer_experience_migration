@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Version | 1.11 (Version 1.0 für Kunden: `prototyp/linearer-bericht.html`; Konzept 2.0: `prototyp/migrations-dashboard.html`; Pflege per Claude nach `REGELWERK.md`) |
-| Stand | 03.12.2026 |
+| Version | 1.12 (Version 1.0 für Kunden: `prototyp/linearer-bericht.html`; Konzept 2.0: `prototyp/migrations-dashboard.html`; Pflege per Claude nach `REGELWERK.md`) |
+| Stand | 07.12.2026 |
 | Status | Stabile Grundlage für das KI-Coworking. Komponenten, Datenmodell und Erweiterungspunkte sind verbindlich; offene Fragen siehe Abschnitt 17 |
 | Auftraggeber | Louis (Design, avenit AG) |
 | Bezug | Jira-Epic [AVAP-811](https://avenit.atlassian.net/browse/AVAP-811) „Migrationen – Mehrwerte für Kunden sichtbar und erlebbar machen“ |
@@ -17,6 +17,7 @@
 | 0.1 | 01.12.2026 | Erster Entwurf: Ziele, Phasen, Informationsarchitektur, Komponenten, Design-Tokens aus dem avenit Design System, Datenmodell, Beispielinhalte |
 | 0.2 | 01.12.2026 | LTS-/ELTS-Daten TYPO3 10 bis 14 aus der offiziellen TYPO3-Roadmap eingetragen |
 | 1.0 | 01.12.2026 | Neuer Abschnitt 6 „Gestaltungsprinzipien“ (Minimalismus, Gestaltgesetze), Komponenten und Navigation vereinfacht (Abschnitt 6.6), Wireframes und Layout-Skizzen entfernt (visuelle Gestaltung folgt im Designpart) |
+| 1.12 | 07.12.2026 | Linearer Bericht als reiner Abschlussbericht: Hero einspaltig (Zeile 1 randlose 3D-Brücke im Endzustand mit 7 Phasen-Hotspots und Verbindungslinien, Abschluss-Abschnitt grün; Zeile 2 Text, Kundenlogo, Quick-Info „Auf einen Blick“); K-03 Stepper, Fortschrittsanzeige und Prototyp-Steuerung entfallen im Bericht |
 | 1.11 | 03.12.2026 | **Version 1.0 „Linearer Bericht“** (`prototyp/linearer-bericht.html`, Branch `claude/abschlussbericht-v1`): löst das PDF ab; Seitenleiste Übersicht / Was sich verbessert (Backend & Redaktion, Frontend & Performance, SEO / GEO) / Ausblick (Empfehlungen); Übersicht mit Hero (3D unverändert), Stepper ohne Roadmap-Link, K-neu „Aktueller Stand“ (eine Nachricht bzw. ein Hinweis der PL) und Kontakt-Block (PL-E-Mail, Nachricht schreiben, Service Desk); entfallen: Updates, Roadmap, Vorher/Nachher, Fortschritt je Bereich; `noindex`, kein Druck-Layout. Weiteres in `BACKLOG-v2.md` |
 | 1.10 | 03.12.2026 | Ersatzdarstellung ohne WebGL neu: isometrisches SVG des gewählten Motivs (10 Geschosse bzw. Brückenfelder = M1–M10, laufendes Element teal, offene gestrichelt), statt der früheren Schichten-Box |
 | 1.9 | 02.12.2026 | Responsive: Stepper-Verweis „Roadmap ansehen“ füllt im 3-Spalten-Layout die freien Spalten; 3D-Szene (WebGL) wird nicht per CSS skaliert und füllt das Hero-Feld randlos |

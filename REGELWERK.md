@@ -2,14 +2,14 @@
 
 | | |
 |---|---|
-| Version | 2.0 |
-| Stand | 03.12.2026 |
+| Version | 2.1 |
+| Stand | 07.12.2026 |
 | Produktstufe | **Version 1.0 „Linearer Bericht“** (Branch `claude/abschlussbericht-v1`). Das Dashboard mit Updates, Roadmap und Datenanbindungen (`prototyp/migrations-dashboard.html`) ist die spätere Version 2.0, Ideen dazu in `BACKLOG-v2.md`. |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
 | Quelle der Wahrheit | UI `prototyp/linearer-bericht.html` (was es gibt und wo) und Spezifikation `spezifikation/spezifikation-migrations-dashboard.md` (warum und wie) |
 | Pflege-Anleitung für das Team | `prototyp/pflege-anleitung.html` |
 
-**Grundsatz:** Der Bericht löst das statische PDF ab. Er wird in Claude befüllt, gepusht und je Kunde auf einer eigenen, nicht erratbaren Subdomain der avenit AG gehostet (nicht indexiert). Keine Datenanbindungen, kein Druck-Layout: Der Bericht ist die Ablage, kein PDF-Ersatz zum Ausdrucken. Er ist eine vereinfachte Fortschrittsanzeige für Kundinnen und Kunden einer TYPO3-Migration. Es zeigt nur, was diese Frage beantwortet: *Wo steht meine Migration, was wird besser und was kommt als Nächstes?* Alles andere gehört nicht hinein.
+**Grundsatz:** Der Bericht löst das statische PDF ab. Er wird in Claude befüllt, gepusht und je Kunde auf einer eigenen, nicht erratbaren Subdomain der avenit AG gehostet (nicht indexiert). Keine Datenanbindungen, kein Druck-Layout: Der Bericht ist die Ablage, kein PDF-Ersatz zum Ausdrucken. Er ist ein Abschlussbericht für Kundinnen und Kunden einer TYPO3-Migration und zeigt nur den Endzustand, keine Teilschritte oder Fortschrittsbalken. Er beantwortet nur diese Frage: *Was wurde erreicht, was ist besser geworden und was empfehlen wir als Nächstes?* Alles andere gehört nicht hinein.
 
 **Vorrang:** Regelwerk vor Chat-Anweisung. Widerspricht eine Anweisung dem Regelwerk, setzt Claude sie nicht um, nennt die verletzte Regel und schlägt eine regelkonforme Alternative vor.
 
@@ -48,9 +48,9 @@ Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue
 
 | Zielort im UI | Themenfeld | Was hinein darf | Grenzen |
 |---|---|---|---|
-| **Übersicht, Hero** | T1 | Gesamtfortschritt in %, ein „Als Nächstes“-Satz, Quick Facts (Phase, Version, Start, Go-live; nicht in der Informationsphase), Kundenlogo, 3D-Hochhaus (Geschosse 1–6 Umsetzung, 7–9 QA & Kundentest, 10 Go-live; berechnet aus den Meilensteinen, nicht frei setzbar; nicht in der Informationsphase); im Prototyp alternativ als Test-Motiv Brücke von Ufer A (TYPO3 12) zu Ufer B (TYPO3 14) mit derselben Logik (10 Segmente) | genau ein Highlight-Wort, höchstens ein Button (nur wenn der Kunde etwas tun muss) |
-| **Übersicht, Stepper** | T1 | 7 Stufen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss) mit Status in Worten oder Datum (ohne Prozentwerte) und Info-Tooltip, ohne Roadmap-Verweis; in der Informationsphase ausgeblendet | Status berechnet sich aus den Meilensteinen, keine eigenen Stufen ohne Spezifikationsänderung |
-| **Übersicht, Aktueller Stand** | T1 | genau eine Nachricht bzw. ein Hinweis der Projektleitung an den Kunden: Datum, Überschrift („Aktueller Stand“, „Sie sind dran“ als Hinweis), Text, Absender | max. 400 Zeichen; ersetzt die Updates-Liste; wird bei jedem Push aktualisiert, ältere Stände entfallen |
+| **Übersicht, Hero (3D-Brücke)** | T1 | Zeile 1, randlos: 3D-Brücke **immer im Endzustand** (fertig gebaut, Ufer mit Fähnchen und letzter Abschnitt grün). Die Fahrbahn ist in 7 Abschnitte geteilt = 7 Phasen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss); je Abschnitt ein schwebender Marker mit Häkchen und Phasenname, per Verbindungslinie („Node Noodle“) auf seinen Abschnitt zeigend; unter 1000 px Breite nur Nummern plus Legende. Ohne WebGL dieselbe Brücke als Zeichnung | keine Bauzustände, keine Teilschritte, keine Prozentwerte, kein Hochhaus-Motiv; Phasennamen fest, nicht pro Kunde änderbar |
+| **Übersicht, Hero (Textzeile)** | T1 | Zeile 2: Kundenlogo, Meta, Headline (z. B. „Live seit …“), ein Einleitungssatz, ein Button; rechts die Quick-Info-Box „Auf einen Blick“ (Version, Start, Go-live, Abschlussgespräch) | max. 4 Einträge in der Quick-Info-Box; keine Phase oder Statusangabe |
+| **Übersicht, Nachricht der Projektleitung** | T1 | genau eine Abschluss-Nachricht der Projektleitung an den Kunden: Datum, Überschrift, Text, Absender | max. 400 Zeichen; ersetzt die Updates-Liste; keine Zwischenstände oder „Sie sind dran“-Hinweise (der Bericht kennt nur den Endzustand) |
 | **Übersicht, Kontakt** | T1 | Name, Rolle und E-Mail-Adresse der zuständigen Projektleitung, Button „Nachricht schreiben“ (Kontakt-Modal), Link zum Service Desk | auch am Ende von „Empfehlungen“; keine Ticketnummer im Text |
 | **Übersicht, Was Ihr TYPO3 besser macht** | T2–T4 | projektspezifische Verbesserungen (avenit-Mehrwert) | höchstens 3 auf der Übersicht, ohne Tags |
 | **Backend & Redaktion** | T2, T4 | Verbesserungen Backend, Kacheln „Neu in TYPO3 x“ mit Relevanz („für Sie aktiv“ / „können wir aktivieren“) | nur Neuerungen mit Relevanz A oder B, C nur als Folgemaßnahme |
@@ -93,7 +93,7 @@ Entwicklung, Projektleitung, Marketing, Design und UX liefern Daten, Texte, Bild
 
 | Eingang | Ziel im UI | Pflichtangaben (sonst Rückfrage) |
 |---|---|---|
-| „M5 erreicht“ oder „Frontend modernisiert ist fertig“ | Meilenstein mit Datum → Fortschritt, Stepper, ggf. neuer Text in „Aktueller Stand“ | Meilenstein-ID oder eindeutige Beschreibung, Datum |
+| „M5 erreicht“ oder „Frontend modernisiert ist fertig“ | im Abschlussbericht nicht abbildbar (keine Teilschritte); ggf. als Verbesserung in „Was Ihr TYPO3 besser macht“ | Meilenstein-ID oder eindeutige Beschreibung, Datum |
 | Freitext („Slider laufen ohne jQuery“) | neuer Text in „Aktueller Stand“, ggf. Verbesserung in „Was Ihr TYPO3 besser macht“ | Datum |
 | PageSpeed- oder Lighthouse-Screenshot | „Messbar schneller“ (Ringe), Vorher/Nachher-Kennzahlen | Seite, Gerät, Datum, Umgebung, Zuordnung vorher/nachher |
 | Backend-Screenshots vorher/nachher | Bildvergleich (Vorher/Nachher) und Verbesserung unter Backend & Redaktion | Inhaltselement, Alt-Text, Nutzen in einem Satz |
@@ -177,6 +177,7 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 2.1 | 07.12.2026 | Abschlussbericht ohne Teilschritte: Stepper, Fortschrittsprozent, Phasen-Umschalter und Hochhaus-Motiv entfallen; Hero einspaltig mit randloser 3D-Brücke im Endzustand, 7 Phasen-Marker mit Verbindungslinien auf den Fahrbahnabschnitten, grüner Abschluss-Abschnitt mit Fähnchen; darunter Text mit Kundenlogo und Quick-Info-Box; „Aktueller Stand“ wird zur Abschluss-Nachricht der Projektleitung |
 | 2.0 | 03.12.2026 | Produktstufe 1.0 „Linearer Bericht“: löst das PDF ab, ohne Druck-Layout und ohne Datenanbindungen; Seitenleiste reduziert (Übersicht; Backend & Redaktion, Frontend & Performance, SEO / GEO; Empfehlungen); Updates und Roadmap entfallen, dafür „Aktueller Stand“ und Kontakt-Block (E-Mail der PL, Service Desk) auf der Übersicht; Fortschritt je Bereich und Vorher/Nachher-Seite entfallen; 3D-Motiv bleibt |
 | 1.11 | 03.12.2026 | Ersatzdarstellung ohne WebGL (z. B. Chrome unter Linux ohne Grafikbeschleunigung): Hochhaus bzw. Brücke als isometrische Zeichnung, ein Geschoss/Feld je Meilenstein, gleiche Farben wie die 3D-Szene |
 | 1.10 | 02.12.2026 | Responsive-Korrekturen: Im Stepper mit 3 Spalten füllt „Roadmap ansehen“ die freien Spalten neben „Abschluss“ (keine Lücke in der Linie); die 3D-Szene im Hero füllt auf allen Breiten das farbige Feld randlos aus |
