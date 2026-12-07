@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 2.2 |
+| Version | 2.4 |
 | Stand | 07.12.2026 |
 | Produktstufe | **Version 1.0 „Linearer Bericht“** (Branch `claude/abschlussbericht-v1`). Das Dashboard mit Updates, Roadmap und Datenanbindungen (`prototyp/migrations-dashboard.html`) ist die spätere Version 2.0, Ideen dazu in `BACKLOG-v2.md`. |
 | Gilt für | jede Änderung am Migrations-Dashboard, die über einen Chat mit Claude angestoßen wird |
@@ -20,7 +20,8 @@
 ## 1. Zielgruppe und Ton
 
 - **Leser:** Redaktion (Was ändert sich in meiner Arbeit? Wann muss ich testen?) und Entscheider (Warum, was bringt es messbar, was ist der nächste Schritt?).
-- **Ansprache:** „Sie“, sachlich, kurz, positiv. Satzschreibung, keine Versalien.
+- **Ansprache:** global je Kunde wählbar, **„Sie“ oder „du“**. Sie wird einmal beim Anlegen des Berichts festgelegt (Einstellung `ANREDE` in der Berichtsdatei) und gilt für alle Kundentexte: Headlines, Fließtext, Buttons, Nachricht der Projektleitung, Kontaktfenster. Kein Mischen innerhalb eines Berichts. Du-Form klein („du“, „dein“), wie auf avenit.de. Ist nichts festgelegt, gilt „Sie“. **Pilotkunde CeramTec: „du“.**
+- **Ton:** sachlich, kurz, positiv. Satzschreibung, keine Versalien.
 - **Nutzen vor Technik:** Technische Begriffe nur mit Übersetzung in den Nutzen („jQuery entfernt“ → „weniger Ballast, Seiten laden schneller“).
 - **Keine Angst-Kommunikation**, keine Superlative ohne Messwert, keine Schuldzuweisungen.
 
@@ -48,7 +49,7 @@ Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue
 
 | Zielort im UI | Themenfeld | Was hinein darf | Grenzen |
 |---|---|---|---|
-| **Übersicht, Hero (3D-Brücke)** | T1 | Zeile 1, randlos: 3D-Brücke **immer im Endzustand** (fertig gebaut, Ufer mit Fähnchen und letzter Abschnitt in Mint `--av-mint`, kein Grün außerhalb des Design Systems). Die Fahrbahn ist in 7 Abschnitte geteilt = 7 Phasen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss); je Abschnitt ein schwebender Marker mit Häkchen und Phasenname, per Verbindungslinie („Node Noodle“) auf seinen Abschnitt zeigend; unter 1000 px Breite nur Nummern plus Legende. Ohne WebGL dieselbe Brücke als Zeichnung | keine Bauzustände, keine Teilschritte, keine Prozentwerte, kein Hochhaus-Motiv; Phasennamen fest, nicht pro Kunde änderbar |
+| **Übersicht, Hero (3D-Brücke)** | T1 | Zeile 1, randlos: 3D-Brücke **immer im Endzustand** (fertig gebaut, Ufer mit Fähnchen und letzter Abschnitt in Mint `--av-mint` mit feiner Teal-Kante `--av-teal-text`, kein Grün außerhalb des Design Systems). Die Fahrbahn ist in 7 Abschnitte geteilt = 7 Phasen (Information, Beauftragung, Analyse, Umsetzung, QA & Kundentest, Go-live, Abschluss); je Abschnitt ein schwebender Marker mit Häkchen und Phasenname, per Verbindungslinie („Node Noodle“) auf seinen Abschnitt zeigend; unter 1000 px Breite nur Nummern plus Legende. Ohne WebGL dieselbe Brücke als Zeichnung | keine Bauzustände, keine Teilschritte, keine Prozentwerte, kein Hochhaus-Motiv; Phasennamen fest, nicht pro Kunde änderbar |
 | **Übersicht, Hero (Textzeile)** | T1 | Zeile 2: Kundenlogo, Meta, Headline (z. B. „Live seit …“), ein Einleitungssatz, ein Button; rechts die Quick-Info-Box „Auf einen Blick“ (Version, Start, Go-live, Abschlussgespräch) | max. 4 Einträge in der Quick-Info-Box; keine Phase oder Statusangabe |
 | **Übersicht, Nachricht der Projektleitung** | T1 | genau eine Abschluss-Nachricht der Projektleitung an den Kunden: Datum, Überschrift, Text, Absender | max. 400 Zeichen; ersetzt die Updates-Liste; keine Zwischenstände oder „Sie sind dran“-Hinweise (der Bericht kennt nur den Endzustand) |
 | **Übersicht, Kontakt** | T1 | Name, Rolle und E-Mail-Adresse der zuständigen Projektleitung, Button „Nachricht schreiben“ (Kontakt-Modal), Link zum Service Desk | auch am Ende von „Empfehlungen“; keine Ticketnummer im Text |
@@ -57,7 +58,7 @@ Dieser Abschnitt speist sich aus dem UI. Ändert sich das UI (neuer Screen, neue
 | **Frontend & Performance, Messbar schneller** | T3 | große Zahlenwerte als Ringe (Score vorher → nachher, Delta) mit Messbasis-Zeile | nur verbesserte Werte, Messbasis Pflicht |
 | **Frontend & Performance, Verbesserungen** | T3, T4 | Verbesserungen Frontend und Technik | gruppiert nach Bereich |
 | **SEO / GEO** | T6 | umgesetzte Maßnahmen, Kennwerte und KI-Sichtbarkeit (Auszüge vom Marketing), Audit-Teaser | nur Verbesserungen; solange keine Daten freigegeben sind, steht ein gekennzeichneter Platzhalter (nur im Prototyp) |
-| **Empfehlungen** (Empfehlungen und nächste Schritte) | T7, T6 | Audit-Teaser, höchstens 3 Folgemaßnahmen (z. B. KI-Kennzeichnung, GEO-Check, Schulung), Kontakt | sortiert nach Nutzen für den Kunden; in jeder Phase sichtbar |
+| **Empfehlungen** (Empfehlungen und nächste Schritte) | T7, T6 | Audit-Teaser, höchstens 3 Folgemaßnahmen (z. B. KI-Kennzeichnung, GEO-Check, Schulung), Kontakt | sortiert nach Nutzen für den Kunden; in jeder Phase sichtbar; die Folgemaßnahmen laufen randlos von der Seitenleiste bis zum Fensterrand, ohne Bereichs-Haarlinie darüber und vor dem Kontakt |
 | **Kontakt-Modal** | T1 | Anliegen, Headline und Beschreibung, Name, Rolle und E-Mail der Projektleitung, Nachricht, Button „Zum Service-Desk-Ticket“ | Ansprechpartner aus Jira (verantwortliche Person des Epics) oder manuell gesetzt; Ticket-Button nur, wenn ein Link zum Service-Desk-Ticket eingepflegt ist, ohne Ticketnummer im Text |
 
 ---
@@ -177,6 +178,8 @@ Das UI passt sich an den Inhalt an (Textlängen, Anzahl der Meilensteine, Kennza
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 2.4 | 07.12.2026 | 3D-Brücke: Mint-Flächen (Abschluss-Abschnitt, Ufer) mit feiner Teal-Kante, auch in der Ersatzdarstellung; Empfehlungen: Folgemaßnahmen randlos, Haarlinien über „Weitere Folgemaßnahmen“ und „Dein Kontakt bei avenit“ entfernt |
+| 2.3 | 07.12.2026 | Ansprache global je Kunde wählbar („Sie“ oder „du“, Einstellung `ANREDE`), Standard „Sie“; Pilotkunde CeramTec auf „du“ umgestellt, alle Kundentexte des Berichts angepasst |
 | 2.2 | 07.12.2026 | Grünton der 3D-Brücke (Abschluss-Abschnitt, Ufer, Fähnchen, Marker „Abschluss“) auf DS-Mint `#A0E5CF` umgestellt |
 | 2.1 | 07.12.2026 | Abschlussbericht ohne Teilschritte: Stepper, Fortschrittsprozent, Phasen-Umschalter und Hochhaus-Motiv entfallen; Hero einspaltig mit randloser 3D-Brücke im Endzustand, 7 Phasen-Marker mit Verbindungslinien auf den Fahrbahnabschnitten, grüner Abschluss-Abschnitt mit Fähnchen; darunter Text mit Kundenlogo und Quick-Info-Box; „Aktueller Stand“ wird zur Abschluss-Nachricht der Projektleitung |
 | 2.0 | 03.12.2026 | Produktstufe 1.0 „Linearer Bericht“: löst das PDF ab, ohne Druck-Layout und ohne Datenanbindungen; Seitenleiste reduziert (Übersicht; Backend & Redaktion, Frontend & Performance, SEO / GEO; Empfehlungen); Updates und Roadmap entfallen, dafür „Aktueller Stand“ und Kontakt-Block (E-Mail der PL, Service Desk) auf der Übersicht; Fortschritt je Bereich und Vorher/Nachher-Seite entfallen; 3D-Motiv bleibt |

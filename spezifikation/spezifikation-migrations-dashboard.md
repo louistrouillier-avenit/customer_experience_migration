@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.12 (Version 1.0 für Kunden: `prototyp/linearer-bericht.html`; Konzept 2.0: `prototyp/migrations-dashboard.html`; Pflege per Claude nach `REGELWERK.md`) |
+| Version | 1.13 (Version 1.0 für Kunden: `prototyp/linearer-bericht.html`; Konzept 2.0: `prototyp/migrations-dashboard.html`; Pflege per Claude nach `REGELWERK.md`) |
 | Stand | 07.12.2026 |
 | Status | Stabile Grundlage für das KI-Coworking. Komponenten, Datenmodell und Erweiterungspunkte sind verbindlich; offene Fragen siehe Abschnitt 17 |
 | Auftraggeber | Louis (Design, avenit AG) |
@@ -17,6 +17,7 @@
 | 0.1 | 01.12.2026 | Erster Entwurf: Ziele, Phasen, Informationsarchitektur, Komponenten, Design-Tokens aus dem avenit Design System, Datenmodell, Beispielinhalte |
 | 0.2 | 01.12.2026 | LTS-/ELTS-Daten TYPO3 10 bis 14 aus der offiziellen TYPO3-Roadmap eingetragen |
 | 1.0 | 01.12.2026 | Neuer Abschnitt 6 „Gestaltungsprinzipien“ (Minimalismus, Gestaltgesetze), Komponenten und Navigation vereinfacht (Abschnitt 6.6), Wireframes und Layout-Skizzen entfernt (visuelle Gestaltung folgt im Designpart) |
+| 1.13 | 07.12.2026 | Ansprache global je Kunde wählbar („Sie“ oder „du“, Einstellung `ANREDE`); Pilotkunde CeramTec im linearen Bericht auf „du“ |
 | 1.12 | 07.12.2026 | Linearer Bericht als reiner Abschlussbericht: Hero einspaltig (Zeile 1 randlose 3D-Brücke im Endzustand mit 7 Phasen-Hotspots und Verbindungslinien, Abschluss-Abschnitt grün; Zeile 2 Text, Kundenlogo, Quick-Info „Auf einen Blick“); K-03 Stepper, Fortschrittsanzeige und Prototyp-Steuerung entfallen im Bericht |
 | 1.11 | 03.12.2026 | **Version 1.0 „Linearer Bericht“** (`prototyp/linearer-bericht.html`, Branch `claude/abschlussbericht-v1`): löst das PDF ab; Seitenleiste Übersicht / Was sich verbessert (Backend & Redaktion, Frontend & Performance, SEO / GEO) / Ausblick (Empfehlungen); Übersicht mit Hero (3D unverändert), Stepper ohne Roadmap-Link, K-neu „Aktueller Stand“ (eine Nachricht bzw. ein Hinweis der PL) und Kontakt-Block (PL-E-Mail, Nachricht schreiben, Service Desk); entfallen: Updates, Roadmap, Vorher/Nachher, Fortschritt je Bereich; `noindex`, kein Druck-Layout. Weiteres in `BACKLOG-v2.md` |
 | 1.10 | 03.12.2026 | Ersatzdarstellung ohne WebGL neu: isometrisches SVG des gewählten Motivs (10 Geschosse bzw. Brückenfelder = M1–M10, laufendes Element teal, offene gestrichelt), statt der früheren Schichten-Box |
@@ -237,7 +238,7 @@ Eigene Box auf S-01 und eigener Abschnitt auf S-05/S-06. Sie listet **projektspe
 
 ### 5.3 Tonalität (aus Designsystem und avenit.de)
 
-- **Sie-Ansprache** in der Kundenansicht (entschieden 01.12.2026, offene Frage 17.6). avenit.de nutzt „du“; für Bestandskunden, die bisher gesiezt werden, bleibt das Dashboard beim „Sie“. Interne Screens (I-01 bis I-05) dürfen duzen.
+- **Ansprache je Kunde wählbar** („Sie“ oder „du“, ab 1.13): global pro Bericht über die Einstellung `ANREDE`, Standard „Sie“. avenit.de nutzt „du“; Bestandskunden, die bisher gesiezt werden, behalten „Sie“. Pilotkunde CeramTec: „du“. Interne Screens (I-01 bis I-05) dürfen duzen.
 - **Satzschreibung, keine Versalien** in Eyebrows/Kickern (DS: „Satzschreibung, KEINE Versalien“).
 - Kurz, konkret, positiv. „Komplexes einfach und verständlich“ (avenit.de).
 - Technische Begriffe nur mit Nutzen-Übersetzung („jQuery entfernt“ → „weniger Ballast, schnellere Seiten“).
@@ -915,7 +916,7 @@ Prompt-Bausteine, die im Projekt hinterlegt werden sollten: „Erstelle ein Upda
 3. **Jira-Anbindung:** Sollen Aufgaben und Fortschritt automatisch aus Jira kommen (Labels wie `Migration-T14`, Workstream BE/FE), oder bleibt die Pflege manuell?
 4. **Aufwand und Kosten:** Zeigt die Informationsphase nur S/M/L oder auch Budgetrahmen? Wie wird ELTS-Kostenvergleich ohne „Angstmache“ dargestellt?
 5. **Messstandard:** Welches Tool, Gerät (mobil/desktop), welche Seiten und Zeitpunkte gelten verbindlich für Vorher/Nachher? Schwellenwerte für „Verbesserung“?
-6. ~~**Ansprache:** Du-Form wie auf avenit.de auch für Bestandskunden, die bisher gesiezt werden?~~ Entschieden: Kundenansicht siezt (Abschnitt 5.3).
+6. ~~**Ansprache:** Du-Form wie auf avenit.de auch für Bestandskunden, die bisher gesiezt werden?~~ Entschieden: Ansprache je Kunde wählbar, Standard „Sie“, Pilotkunde CeramTec „du“ (Abschnitt 5.3, ab 1.13).
 7. **Co-Branding:** Darf das Kundenlogo erscheinen, und wo, wenn der Header nach DS nur die avenit-Bildmarke trägt?
 8. **Freigabe-Verantwortung:** Gibt immer die PL frei, oder je nach Inhalt Fachrolle + UX?
 9. **Folgemaßnahmen-Anfrage:** Im Prototyp gelöst über das Kontakt-Modal K-19 (E-Mail-Adresse + Nachricht an die PL). Offen: Wohin geht „Anfrage senden“ technisch (Mail an PL, Jira-Story oder beides)?

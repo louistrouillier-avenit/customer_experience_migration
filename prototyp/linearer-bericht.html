@@ -496,6 +496,12 @@ html.anim .fb3d .fl--solid,html.anim .fb3d .fl--build{animation:flIn 650ms var(-
 .offer{padding:var(--inset) var(--inset) var(--inset) 0;display:grid;gap:var(--av-space-3);align-content:space-between}
 .offer+.offer{padding-left:var(--inset);box-shadow:-1px 0 0 var(--av-grey-300)}
 @container main (max-width:639px){.offer+.offer{padding-left:0;box-shadow:0 -1px 0 var(--av-grey-300)}}
+/* Empfehlungen: Folgemaßnahmen laufen randlos von der Seitenleiste bis zum Fensterrand; darüber und darunter keine Bereichs-Haarlinie */
+.offers-sec .offers{margin-inline:calc(-1 * var(--inset));border-bottom:var(--av-hairline)}
+.offers-sec .offer:first-child{padding-left:var(--inset)}
+.offers-sec .offer:last-child{padding-right:var(--inset)}
+@container main (max-width:639px){.offers-sec .offer,.offers-sec .offer+.offer{padding-inline:var(--inset)}}
+.page>.offers-sec::before,.page>.offers-sec+.contact-block::before{display:none}
 .offer h3{font-size:var(--av-text-body);font-weight:700}
 .offer p{font-size:var(--av-text-sm);line-height:1.55}
 .offer .status{font-size:var(--av-text-meta);font-weight:600;display:inline-flex;align-items:center;gap:.375rem}
@@ -614,16 +620,16 @@ const I = {
 /* ---------- Daten (Beispielmigration CeramTec, Spezifikation Abschnitt 3, 5, 11) ---------- */
 /* Meilensteine der Migrationsphase (Spezifikation 3.3), abgeleitet aus der realen Struktur HAE-260. Gewicht = geschätzte Stunden */
 const MS = [
-  {id:'m1', n:'M1', t:'Projekt aufgesetzt', area:'be', h:4, crit:'Repository, Composer und Entwicklungsumgebung stehen auf TYPO3 14.', tickets:'Projektsetup & Infrastruktur', cust:'Die Arbeitsumgebung für Ihr TYPO3 14 steht.', date:'07.10.2026'},
-  {id:'m2', n:'M2', t:'TYPO3 14 lauffähig', area:'be', h:24, crit:'Das System startet auf TYPO3 14: Pakete, Site Sets, TypoScript, TCA und PHP-Code sind migriert.', tickets:'Extensions & Pakete, Site Sets & TypoScript, TCA & Flexforms, PHP-Code & Events', cust:'Ihre Website läuft technisch auf TYPO3 14.', date:'28.10.2026'},
+  {id:'m1', n:'M1', t:'Projekt aufgesetzt', area:'be', h:4, crit:'Repository, Composer und Entwicklungsumgebung stehen auf TYPO3 14.', tickets:'Projektsetup & Infrastruktur', cust:'Die Arbeitsumgebung für dein TYPO3 14 steht.', date:'07.10.2026'},
+  {id:'m2', n:'M2', t:'TYPO3 14 lauffähig', area:'be', h:24, crit:'Das System startet auf TYPO3 14: Pakete, Site Sets, TypoScript, TCA und PHP-Code sind migriert.', tickets:'Extensions & Pakete, Site Sets & TypoScript, TCA & Flexforms, PHP-Code & Events', cust:'Deine Website läuft technisch auf TYPO3 14.', date:'28.10.2026'},
   {id:'m3', n:'M3', t:'Funktionen & Schnittstellen migriert', area:'be', h:19, crit:'Plugins, Importe, Scheduler und Commands funktionieren.', tickets:'Plugins (projektspezifisch), Commands, Scheduler & Import', cust:'Produktdaten, Importe und Sonderfunktionen laufen wieder.', date:'09.11.2026'},
   {id:'m4', n:'M4', t:'Inhalte & Redaktion migriert', area:'be', h:18, crit:'Inhaltselemente, Fluid-Templates und Texteditor (RTE) sind umgestellt.', tickets:'Inhaltselemente, Fluid & RTE, RTE-Konfiguration', cust:'Alle Inhaltselemente und der Texteditor sind umgestellt.', date:'28.11.2026'},
-  {id:'m5', n:'M5', t:'Frontend modernisiert', area:'fe', h:34.5, crit:'Toolchain, jQuery-Ausbau, Sicherheitsupdates und Template-Umbau sind erledigt.', tickets:'FE-Toolchain, Ausbau jQuery, Sicherheitsupdates, Templates', cust:'Ihre Seiten sind technisch erneuert und laden schneller.', date:'01.12.2026'},
-  {id:'m6', n:'M6', t:'Testmigration mit echten Daten', area:'be', h:3, crit:'Der Migrationsserver mit aktuellem Datenstand ist erreichbar.', tickets:'Setup Migrationsserver & Testmigration', cust:'Ihre neue Website ist mit Ihren echten Inhalten aufgebaut.', date:'15.12.2026'},
+  {id:'m5', n:'M5', t:'Frontend modernisiert', area:'fe', h:34.5, crit:'Toolchain, jQuery-Ausbau, Sicherheitsupdates und Template-Umbau sind erledigt.', tickets:'FE-Toolchain, Ausbau jQuery, Sicherheitsupdates, Templates', cust:'Deine Seiten sind technisch erneuert und laden schneller.', date:'01.12.2026'},
+  {id:'m6', n:'M6', t:'Testmigration mit echten Daten', area:'be', h:3, crit:'Der Migrationsserver mit aktuellem Datenstand ist erreichbar.', tickets:'Setup Migrationsserver & Testmigration', cust:'Deine neue Website ist mit deinen echten Inhalten aufgebaut.', date:'15.12.2026'},
   {id:'m7', n:'M7', t:'Interne Qualitätssicherung abgeschlossen', area:'qa', h:22, crit:'Code-Prüfung, Log-Analyse und QS-Timeboxes Backend und Frontend sind durch.', tickets:'Code Quality & Log-Analyse, Error-Log-Scraper, QS-Timeboxes', cust:'Wir haben alles intern geprüft.', date:'08.01.2027'},
-  {id:'m8', n:'M8', t:'Übergabe zum Kundentest', area:'qa', h:0, crit:'Testzugang und Testleitfaden sind beim Kunden.', tickets:'Ereignis (Projektleitung)', cust:'Sie sind dran: Bitte testen Sie die neue Website.', date:'12.01.2027', customer:true},
-  {id:'m9', n:'M9', t:'Rückmeldungen umgesetzt, Livegang freigegeben', area:'qa', h:5, crit:'Die QA-Schleife ist abgeschlossen und der Kunde hat den Livegang freigegeben.', tickets:'QA-Schleife', cust:'Ihre Rückmeldungen sind umgesetzt.', date:'22.01.2027'},
-  {id:'m10', n:'M10', t:'Livegang', area:'go', h:8, crit:'Die Live-Migration ist erfolgt, die neue Website ist live.', tickets:'Livemigration, Livegang', cust:'Ihre neue Website ist live.', date:'26.01.2027'}
+  {id:'m8', n:'M8', t:'Übergabe zum Kundentest', area:'qa', h:0, crit:'Testzugang und Testleitfaden sind beim Kunden.', tickets:'Ereignis (Projektleitung)', cust:'Du bist dran: Bitte teste die neue Website.', date:'12.01.2027', customer:true},
+  {id:'m9', n:'M9', t:'Rückmeldungen umgesetzt, Livegang freigegeben', area:'qa', h:5, crit:'Die QA-Schleife ist abgeschlossen und der Kunde hat den Livegang freigegeben.', tickets:'QA-Schleife', cust:'Deine Rückmeldungen sind umgesetzt.', date:'22.01.2027'},
+  {id:'m10', n:'M10', t:'Livegang', area:'go', h:8, crit:'Die Live-Migration ist erfolgt, die neue Website ist live.', tickets:'Livemigration, Livegang', cust:'Deine neue Website ist live.', date:'26.01.2027'}
 ];
 MS.forEach(m=>m.plan=m.date);
 const AREA_LABEL={be:'Backend',fe:'Frontend',qa:'QA & Kundentest',go:'Go-live'};
@@ -637,9 +643,9 @@ const S = { phase:'live', pct:pctFromMilestones(), extraFeed:[], requested:{}, f
 const prev = { overall:null, pct:null };
 
 const WHY = [
-  {k:'masken', area:'Backend', t:'Aufgeräumte Eingabemasken', s:'Felder, die im Frontend nichts bewirkt haben, sind weg. Sie pflegen nur noch, was auch erscheint.', proof:true},
+  {k:'masken', area:'Backend', t:'Aufgeräumte Eingabemasken', s:'Felder, die im Frontend nichts bewirkt haben, sind weg. Du pflegst nur noch, was auch erscheint.', proof:true},
   {k:'vorschau', area:'Backend', t:'Bessere Vorschau', s:'Inhaltselemente zeigen im Backend eine aussagekräftige Vorschau.'},
-  {k:'branding', area:'Backend', t:'Backend im Unternehmensbranding', s:'Login, Farben und Favicon im Backend tragen Ihre Marke.'},
+  {k:'branding', area:'Backend', t:'Backend im Unternehmensbranding', s:'Login, Farben und Favicon im Backend tragen deine Marke.'},
   {k:'ballast', area:'Frontend', t:'Weniger Ballast im Browser', s:'jQuery entfernt, Auswahlfelder und Slider erneuert. Seiten laden schneller.'},
   {k:'aufgeraeumt', area:'Technik und Qualität', t:'Aufgeräumt', s:'Veraltete Erweiterungen und nie genutzte Einstellungen entfernt. Künftige Updates werden günstiger.'},
   {k:'fehler', area:'Technik und Qualität', t:'Fehler gleich mitbehoben', s:'Kleinere Fehler, die uns beim Testen aufgefallen sind, haben wir direkt behoben.'},
@@ -651,23 +657,23 @@ const WHY_TOP = ['masken','ballast','technik'];
 
 const FEATURES = [
   {v:14, t:'Klareres Backend', s:'Das neue Theme „Fresh“ wirkt ruhiger und moderner.', rel:'aktiv'},
-  {v:14, t:'Verständliche Modulnamen', s:'Aus „Web“ wird „Content“, aus „List“ wird „Records“. Wir zeigen Ihnen die neuen Begriffe in der Schulung.', rel:'aktiv'},
-  {v:14, t:'Bearbeiten im Context Panel', s:'Sie bearbeiten Inhalte, ohne die Seite zu verlassen.', rel:'aktiv'},
+  {v:14, t:'Verständliche Modulnamen', s:'Aus „Web“ wird „Content“, aus „List“ wird „Records“. Wir zeigen dir die neuen Begriffe in der Schulung.', rel:'aktiv'},
+  {v:14, t:'Bearbeiten im Context Panel', s:'Du bearbeitest Inhalte, ohne die Seite zu verlassen.', rel:'aktiv'},
   {v:14, t:'Seiten-Assistent', s:'Neue Seiten entstehen Schritt für Schritt. Keine halb fertigen Seiten mehr.', rel:'aktiv'},
   {v:13, t:'Inhalte per Drag & Drop', s:'Seiten und Inhalte im neuen Seitenbaum einfach verschieben.', rel:'aktiv'},
-  {v:14, t:'Übersetzen mit DeepL', s:'Der Übersetzungs-Assistent führt Sie, auf Wunsch mit DeepL-Vorschlag.', rel:'option'}
+  {v:14, t:'Übersetzen mit DeepL', s:'Der Übersetzungs-Assistent führt dich, auf Wunsch mit DeepL-Vorschlag.', rel:'option'}
 ];
 
 const FEED = [
   {id:'f1', date:'Heute', area:'Frontend', who:'Frontend-Entwicklung', text:'Slider und Auswahlfelder laufen jetzt ohne jQuery. Weniger Ballast im Browser, die Startseite lädt schneller.', isNew:true, phases:['migration','customer','live']},
   {id:'f2', date:'28.11.2026', area:'Backend', who:'Backend-Entwicklung', text:'Alle 23 Inhaltselemente laufen auf TYPO3 14.', milestone:true, phases:['migration','customer','live']},
-  {id:'f6', date:'20.11.2026', area:'SEO / GEO', who:'Online-Marketing', text:'Alle bisherigen Adressen Ihrer Website leiten auf die passenden neuen Seiten weiter. So bleiben Ihre Google-Rankings beim Livegang erhalten.', phases:['migration','customer','live']},
+  {id:'f6', date:'20.11.2026', area:'SEO / GEO', who:'Online-Marketing', text:'Alle bisherigen Adressen deiner Website leiten auf die passenden neuen Seiten weiter. So bleiben deine Google-Rankings beim Livegang erhalten.', phases:['migration','customer','live']},
   {id:'f3', date:'10.11.2026', area:'Backend', who:'Backend-Entwicklung', text:'Stage, Banner, Textbox-Media, Galerie und Slider laufen auf TYPO3 14. Dabei haben wir Felder entfernt, die im Frontend nie etwas bewirkt haben.', img:'after', phases:['migration','customer','live']},
   {id:'f4', date:'03.11.2026', area:'Projekt', who:'Projektleitung', text:'Analyse abgeschlossen: 23 Inhaltselemente, 3 eigene Erweiterungen, keine kritischen Altlasten.', phases:['migration','customer','live']},
-  {id:'f5', date:'05.10.2026', area:'Projekt', who:'Projektleitung', text:'Kickoff mit Ihrem Team. Start der Migration auf TYPO3 14.', milestone:true, phases:['migration','customer','live']}
+  {id:'f5', date:'05.10.2026', area:'Projekt', who:'Projektleitung', text:'Kickoff mit deinem Team. Start der Migration auf TYPO3 14.', milestone:true, phases:['migration','customer','live']}
 ];
-const FEED_CUSTOMER = {id:'fc', date:'Heute', area:'Projekt', who:'Projektleitung', text:'Sie sind dran: Die neue Website ist bereit für Ihren Test. Der Testleitfaden zeigt Ihnen in 20 Minuten, worauf Sie achten sollten.', yourturn:true, isNew:true};
-const FEED_LIVE = {id:'fl', date:'26.01.2027', area:'Projekt', who:'Projektleitung', text:'Ihre neue Website ist live.', milestone:true, isNew:true};
+const FEED_CUSTOMER = {id:'fc', date:'Heute', area:'Projekt', who:'Projektleitung', text:'Du bist dran: Die neue Website ist bereit für deinen Test. Der Testleitfaden zeigt dir in 20 Minuten, worauf du achten solltest.', yourturn:true, isNew:true};
+const FEED_LIVE = {id:'fl', date:'26.01.2027', area:'Projekt', who:'Projektleitung', text:'Deine neue Website ist live.', milestone:true, isNew:true};
 
 
 /* ---------- Ableitungen (Abschnitt 10) ---------- */
@@ -812,11 +818,16 @@ const Tower=(function(){
     g.add(mesh(new THREE.BoxGeometry(w,.26,2.2),conc));
     g.add(mesh(new THREE.BoxGeometry(w,.34,1.2),conc,0,-.3,0));
     g.add(mesh(new THREE.BoxGeometry(w,.03,1.5),last?std(C.green,{roughness:.8}):std(0x3a3f47,{roughness:.9}),0,.145,0));
+    if(last) g.add(tealRim(w,1.5,0,.145,0));
     [-1.04,1.04].forEach(z=>{ g.add(mesh(new THREE.BoxGeometry(w,.04,.05),steel,0,.42,z)); [-.5,0,.5].forEach(x=>g.add(mesh(new THREE.BoxGeometry(.04,.3,.04),steel,x*w/1.2*.8,.28,z))); });
     return g; }
+  /* feine Teal-Kante um Mint-Flächen, damit der Abschluss sich trotz hellem Licht absetzt */
+  function tealRim(w,d,x,y,z){ const r=new THREE.Group(), m=std(C.teal,{roughness:.6}), t=.05, h=.04;
+    r.add(mesh(new THREE.BoxGeometry(w,h,t),m,x,y+.005,z-d/2)); r.add(mesh(new THREE.BoxGeometry(w,h,t),m,x,y+.005,z+d/2));
+    r.add(mesh(new THREE.BoxGeometry(t,h,d+t),m,x-w/2,y+.005,z)); r.add(mesh(new THREE.BoxGeometry(t,h,d+t),m,x+w/2,y+.005,z)); return r; }
   function buildBridgeFinal(intro){
     const conc=std(C.concrete), green=std(C.green,{roughness:.8}), asph=std(0x3a3f47,{roughness:.9}), white=std(C.white,{roughness:.6});
-    [-1,1].forEach(sd=>{ bld.add(mesh(new THREE.BoxGeometry(3.6,DECK,3.6),conc,sd*7.8,DECK/2-.13,0)); bld.add(mesh(new THREE.BoxGeometry(3.6,.03,1.5),sd>0?green:asph,sd*7.8,DECK-.11,0)); });
+    [-1,1].forEach(sd=>{ bld.add(mesh(new THREE.BoxGeometry(3.6,DECK,3.6),conc,sd*7.8,DECK/2-.13,0)); bld.add(mesh(new THREE.BoxGeometry(3.6,.03,1.5),sd>0?green:asph,sd*7.8,DECK-.11,0)); if(sd>0) bld.add(tealRim(3.6,1.5,sd*7.8,DECK-.11,0)); });
     const water=new THREE.Mesh(new THREE.PlaneGeometry(12,3.6),std(0xAFDBFF,{roughness:.25,metalness:.1})); water.rotation.x=-Math.PI/2; water.position.y=.02; water.receiveShadow=true; bld.add(water);
     [-3,3].forEach(x=>bld.add(mesh(new THREE.BoxGeometry(.5,DECK-.45,.9),conc,x,(DECK-.45)/2,0)));
     [-1.2,1.2].forEach(z=>bld.add(beam([0,DECK-.4,z],[0,DECK+5.2,z*.25],.22,conc))); bld.add(mesh(new THREE.BoxGeometry(.3,.3,.9),conc,0,DECK+5.2,0));
@@ -950,11 +961,11 @@ function fbBridgeFinal(){
   g+=isoBox(X0,Y0,0,30,W,D+T,ab);
   for(let i=0;i<N;i++){
     const x=X0+30+i*S, last=i===N-1;
-    let sg=isoBox(x+1,Y0,D,S-2,W,T,{t:'fill="'+(last?'#A0E5CF':'#3B3B45')+'" stroke="#fff" stroke-width="1.5"',l:'fill="#F2F2F6" stroke="#fff"',r:'fill="#E2E2EA" stroke="#fff"'});
+    let sg=isoBox(x+1,Y0,D,S-2,W,T,{t:'fill="'+(last?'#A0E5CF':'#3B3B45')+'" stroke="'+(last?'#0C847F':'#fff')+'" stroke-width="1.5"',l:'fill="#F2F2F6" stroke="#fff"',r:'fill="#E2E2EA" stroke="#fff"'});
     if(i%2===1) sg=isoBox(x+S/2-3,Y0+W/2-3,0,6,6,D,{t:'fill="#fff"',l:'fill="#E6E6EE"',r:'fill="#D7D7E3"'})+sg;
     g+=sg; const a=isoP(x+S/2,Y0+W/2,D+T).split(','); an+='<circle class="fb-a" r="0" cx="'+a[0]+'" cy="'+a[1]+'"/>';
   }
-  g+=isoBox(X0+30+S*N,Y0,0,30,W,D+T,{t:'fill="#A0E5CF"',l:ab.l,r:ab.r});
+  g+=isoBox(X0+30+S*N,Y0,0,30,W,D+T,{t:'fill="#A0E5CF" stroke="#0C847F" stroke-width="1.5"',l:ab.l,r:ab.r});
   const fx=X0+30+S*N+15, fy=Y0+W/2;
   g+='<polygon points="'+isoP(fx,fy,D+T)+' '+isoP(fx,fy,D+T+34)+'" stroke="#000" stroke-width="2"/><polygon points="'+isoP(fx,fy,D+T+34)+' '+isoP(fx+15,fy,D+T+29)+' '+isoP(fx,fy,D+T+24)+'" fill="#A0E5CF"/>';
   return '<svg class="fb-svg" viewBox="-205 -255 460 365" role="presentation">'+g+an+'</svg>';
@@ -1014,7 +1025,7 @@ function whyBox(keys, title, opts){
 }
 
 function whyGrouped(areas){
-  return '<section class="why" aria-labelledby="whyH"><h2 id="whyH">Was Ihr TYPO3 besser macht als Standard-TYPO3</h2>'+areas.map(a=>
+  return '<section class="why" aria-labelledby="whyH"><h2 id="whyH">Was dein TYPO3 besser macht als Standard-TYPO3</h2>'+areas.map(a=>
     '<div class="why__group"><h3 class="group">'+a+'</h3><ul class="why__list">'+WHY.filter(w=>w.area===a).map(w=>
       '<li class="why__item">'+I.check+'<h3>'+w.t+'</h3><p>'+w.s+(w.proof&&routesVisible()['vorher-nachher']?' <a href="#vorher-nachher">Vorher/Nachher ansehen</a>':'')+'</p></li>').join('')+'</ul></div>').join('')+'</section>';
 }
@@ -1050,12 +1061,12 @@ function feedList(){
 /* ---------- Screens ---------- */
 const SCREENS = {
   uebersicht(){
-    const h=hero({field:'migration',visual:body3d(),meta:'Migrationsbericht · Abgeschlossen',h1:'Live seit <span class="av-hl">26.01.2027.</span>',next:'Ihre Website läuft auf TYPO3 14. Hier finden Sie, was sich verbessert hat, welche Werte wir gemessen haben und was wir Ihnen als Nächstes empfehlen.',action:'<a class="av-btn" href="#frontend">Ergebnisse ansehen</a>',
+    const h=hero({field:'migration',visual:body3d(),meta:'Migrationsbericht · Abgeschlossen',h1:'Live seit <span class="av-hl">26.01.2027.</span>',next:'Deine Website läuft auf TYPO3 14. Hier findest du, was sich verbessert hat, welche Werte wir gemessen haben und was wir dir als Nächstes empfehlen.',action:'<a class="av-btn" href="#frontend">Ergebnisse ansehen</a>',
       facts:[['Version','TYPO3 12 <svg class="arr" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12M9.5 1.5l4 4-4 4"/></svg><span class="sr-only">bis</span> 14'],['Start','05.10.2026'],['Go-live','26.01.2027'],['Abschlussgespräch','09.02.2027']]});
-    return h+'<div class="split21">'+statusMsg()+whyBox(WHY_TOP,'Was Ihr TYPO3 besser macht',{link:['#backend','Alle Verbesserungen ansehen']})+'</div>'+contactBlock();
+    return h+'<div class="split21">'+statusMsg()+whyBox(WHY_TOP,'Was dein TYPO3 besser macht',{link:['#backend','Alle Verbesserungen ansehen']})+'</div>'+contactBlock();
   },
   roadmap(){
-    const h = hero({field:'info',meta:'Roadmap · Stand 01.12.2026',h1:'Zeit für TYPO3 <span class="av-hl">14.</span>',next:'Ihr TYPO3 12 bekommt seit 30. April 2026 Sicherheitsupdates nur noch über ELTS, kostenpflichtig. TYPO3 14 ist seit April 2026 da und wird kostenlos bis Ende Juni 2029 gepflegt.'});
+    const h = hero({field:'info',meta:'Roadmap · Stand 01.12.2026',h1:'Zeit für TYPO3 <span class="av-hl">14.</span>',next:'Dein TYPO3 12 bekommt seit 30. April 2026 Sicherheitsupdates nur noch über ELTS, kostenpflichtig. TYPO3 14 ist seit April 2026 da und wird kostenlos bis Ende Juni 2029 gepflegt.'});
     return h + roadmapBlock() +
       '<section class="section reco-sec" aria-label="Aufwand und Empfehlung"><div class="reco">'+
       '<div class="section reco-effort"><h2 id="effH2">Aufwand</h2>'+effort()+'</div>'+
@@ -1079,26 +1090,26 @@ const SCREENS = {
 
   backend(){
     const preview = S.phase==='info';
-    return '<div class="page-head"><p class="meta">'+sep((preview?'Vorschau · ':'')+'Was sich verbessert')+'</p><h1 id="h1">Backend und Redaktion: einfacher <span class="av-hl">pflegen.</span></h1><p>Was Sie in Ihrer täglichen Arbeit merken. Wir zeigen nur, was Sie realistisch nutzt.</p></div>'+
+    return '<div class="page-head"><p class="meta">'+sep((preview?'Vorschau · ':'')+'Was sich verbessert')+'</p><h1 id="h1">Backend und Redaktion: einfacher <span class="av-hl">pflegen.</span></h1><p>Was du in deiner täglichen Arbeit merkst. Wir zeigen nur, was dir wirklich nützt.</p></div>'+
       whyGrouped(['Backend']) +
-      '<section class="section" aria-labelledby="featH"><div class="section__head"><h2 id="featH">Neu in TYPO3 13 und 14 für Ihre Redaktion</h2></div><div class="features">'+FEATURES.map(x=>
+      '<section class="section" aria-labelledby="featH"><div class="section__head"><h2 id="featH">Neu in TYPO3 13 und 14 für deine Redaktion</h2></div><div class="features">'+FEATURES.map(x=>
         '<article class="feature"><div class="row"><span class="av-tag">Neu in TYPO3 '+x.v+'</span></div><h3>'+x.t+'</h3><p>'+x.s+'</p>'+
-        (x.rel==='aktiv'?'<span class="rel">'+I.check+'für Sie aktiv</span>':'<button type="button" class="rel rel-btn" data-contact="'+esc(x.t)+'">'+I.plus+'können wir aktivieren<span class="sr-only">: '+esc(x.t)+' anfragen</span></button>')+'</article>').join('')+'</div></section>';
+        (x.rel==='aktiv'?'<span class="rel">'+I.check+'für dich aktiv</span>':'<button type="button" class="rel rel-btn" data-contact="'+esc(x.t)+'">'+I.plus+'können wir aktivieren<span class="sr-only">: '+esc(x.t)+' anfragen</span></button>')+'</article>').join('')+'</div></section>';
   },
 
   frontend(){
     const live=S.phase==='live';
-    return '<div class="page-head"><p class="meta">'+sep((S.phase==='info'?'Vorschau · ':'')+'Was sich verbessert')+'</p><h1 id="h1">Frontend und Performance: <span class="av-hl">schneller.</span></h1><p>Was Ihre Besucherinnen und Besucher merken und was sich unter der Haube verbessert.</p></div>'+
+    return '<div class="page-head"><p class="meta">'+sep((S.phase==='info'?'Vorschau · ':'')+'Was sich verbessert')+'</p><h1 id="h1">Frontend und Performance: <span class="av-hl">schneller.</span></h1><p>Was deine Besucherinnen und Besucher merken und was sich unter der Haube verbessert.</p></div>'+
       (S.phase!=='info'?perfRings():'')+
       whyGrouped(['Frontend','Technik und Qualität']);
   },
 
   'vorher-nachher'(){
-    return hero({field:'done',meta:'Ergebnis · gemessen nach Go-live',h1:'Schneller als <span class="av-hl">vorher.</span>',next:'Ihre Startseite lädt deutlich schneller, und die Eingabemasken sind aufgeräumt. Alle Werte stammen aus denselben Messbedingungen.'})+
+    return hero({field:'done',meta:'Ergebnis · gemessen nach Go-live',h1:'Schneller als <span class="av-hl">vorher.</span>',next:'Deine Startseite lädt deutlich schneller, und die Eingabemasken sind aufgeräumt. Alle Werte stammen aus denselben Messbedingungen.'})+
       kpiBand()+
       '<section class="section" aria-labelledby="cmpH"><div class="section__head"><h2 id="cmpH">Aufgeräumte Eingabemaske „(Textbox) Media“</h2></div><div class="compare">'+
       '<figure><span class="av-tag av-tag--light" style="justify-self:start">'+sep('Vorher · TYPO3 12')+'</span><button class="shot-btn" type="button" data-lb="before" aria-label="Vorher vergrößern">'+mock('before')+'</button><figcaption>Mehrere Bilder pflegbar, ausgegeben wurde nur das erste. Link und Titel hatten keine Wirkung.</figcaption></figure>'+
-      '<figure><span class="av-tag" style="justify-self:start">'+sep('Nachher · TYPO3 14')+'</span><button class="shot-btn" type="button" data-lb="after" aria-label="Nachher vergrößern">'+mock('after')+'</button><figcaption>Genau ein Bild, wirkungslose Felder entfernt. Sie pflegen nur noch, was auch erscheint.</figcaption></figure>'+
+      '<figure><span class="av-tag" style="justify-self:start">'+sep('Nachher · TYPO3 14')+'</span><button class="shot-btn" type="button" data-lb="after" aria-label="Nachher vergrößern">'+mock('after')+'</button><figcaption>Genau ein Bild, wirkungslose Felder entfernt. Du pflegst nur noch, was auch erscheint.</figcaption></figure>'+
       '</div><p class="meta">Schematische Darstellung im Prototyp. Im Produkt stehen hier echte Screenshots aus dem Backend.</p></section>'+
       '<section class="band-2" aria-label="Stimme und nächster Schritt">'+
       '<figure class="story on-black"><blockquote><span class="q">„</span>Unsere Redaktion findet sich schneller zurecht, und die Seite fühlt sich einfach flotter an.<span class="q">“</span></blockquote><footer><b>Julia H.</b>Online-Redaktion, CeramTec</footer></figure>'+
@@ -1107,27 +1118,27 @@ const SCREENS = {
 
   'naechste-schritte'(){
     const offers=[
-      {k:'geo',t:'GEO-Sichtbarkeits-Check',s:'Wir prüfen, ob ChatGPT, Perplexity und Gemini Ihre Inhalte finden und zitieren.'},
+      {k:'geo',t:'GEO-Sichtbarkeits-Check',s:'Wir prüfen, ob ChatGPT, Perplexity und Gemini deine Inhalte finden und zitieren.'},
       {k:'deepl',t:'Übersetzen mit DeepL',s:'Der Übersetzungs-Assistent in TYPO3 14 schlägt Texte direkt mit DeepL vor.'},
       {k:'schulung',t:'Redaktionsschulung TYPO3 14',s:'90 Minuten zu neuen Modulnamen, Context Panel und Seiten-Assistent.'}
     ];
-    return '<div class="page-head"><p class="meta">Empfehlungen und nächste Schritte</p><h1 id="h1">Was als Nächstes <span class="av-hl">sinnvoll</span> ist.</h1><p>Ausgewählt nach dem, was Ihnen am meisten bringt. Eine Anfrage ist unverbindlich.</p></div>'+
+    return '<div class="page-head"><p class="meta">Empfehlungen und nächste Schritte</p><h1 id="h1">Was als Nächstes <span class="av-hl">sinnvoll</span> ist.</h1><p>Ausgewählt nach dem, was dir am meisten bringt. Eine Anfrage ist unverbindlich.</p></div>'+
       auditTeaser('h2')+
-      '<section class="section" aria-labelledby="offH"><h2 id="offH">Weitere Folgemaßnahmen</h2><div class="offers">'+offers.map(x=>{
+      '<section class="section offers-sec" aria-labelledby="offH"><h2 id="offH">Weitere Folgemaßnahmen</h2><div class="offers">'+offers.map(x=>{
         const req=S.requested[x.k];
         return '<article class="offer"><div style="display:grid;gap:.5rem"><h3>'+x.t+'</h3><p>'+x.s+'</p></div>'+
-          (req?'<p class="offer__status status" role="status">'+I.check+'Angefragt. Ihre Projektleitung meldet sich.</p>':
+          (req?'<p class="offer__status status" role="status">'+I.check+'Angefragt. Deine Projektleitung meldet sich.</p>':
           '<button class="arrow-link" type="button" data-req="'+x.k+'" data-topic="'+x.t+'" style="background:none;border:0;padding:0;cursor:pointer;justify-self:start">Anfragen<span class="av-arrow">'+I.arrow+'</span><span class="sr-only">: '+x.t+'</span></button>')+'</article>';
       }).join('')+'</div></section>'+contactBlock();
   },
 
   seo(){
     const done=[
-      ['Alle alten Adressen leiten weiter','Jede bisherige Seite führt auf die passende neue Seite. So bleiben Ihre Rankings beim Livegang erhalten.'],
+      ['Alle alten Adressen leiten weiter','Jede bisherige Seite führt auf die passende neue Seite. So bleiben deine Rankings beim Livegang erhalten.'],
       ['Strukturierte Daten erneuert','Suchmaschinen und KI-Assistenten erkennen Produkte, Ansprechpartner und Standorte eindeutig.'],
       ['Sitemap und Indexierung geprüft','Neue Seiten werden zuverlässig gefunden, Testseiten bleiben unsichtbar.']
     ];
-    return '<div class="page-head"><p class="meta">Was sich verbessert</p><h1 id="h1">Gut gefunden, auch von <span class="av-hl">KI-Suchen.</span></h1><p>Was wir für Ihre Sichtbarkeit in Google, ChatGPT, Perplexity und Gemini umgesetzt haben.</p></div>'+
+    return '<div class="page-head"><p class="meta">Was sich verbessert</p><h1 id="h1">Gut gefunden, auch von <span class="av-hl">KI-Suchen.</span></h1><p>Was wir für deine Sichtbarkeit in Google, ChatGPT, Perplexity und Gemini umgesetzt haben.</p></div>'+
       '<section class="why" aria-labelledby="seoDoneH"><h2 id="seoDoneH">Umgesetzt</h2><ul class="why__list">'+done.map(d=>'<li class="why__item">'+I.check+'<h3>'+d[0]+'</h3><p>'+d[1]+'</p></li>').join('')+'</ul></section>'+
       '<section class="section" aria-labelledby="seoKpiH"><div class="section__head"><h2 id="seoKpiH">Sichtbarkeit in Zahlen</h2></div>'+
       '<div class="ph-box"><p><strong>Platzhalter im Prototyp.</strong> Hier stehen die Sichtbarkeitswerte, Keywords und die Sichtbarkeit in KI-Suchen von CeramTec, sobald das Marketing die Auszüge liefert. Gezeigt werden nur Verbesserungen.</p></div></section>'+
@@ -1137,18 +1148,18 @@ const SCREENS = {
 
 /* Aktueller Stand: eine zentrale Nachricht bzw. ein Hinweis der Projektleitung an den Kunden (ersetzt die Updates-Liste) */
 const STATUS={
-  migration:{date:'03.12.2026',title:'Aktueller Stand',text:'Backend und Frontend laufen auf TYPO3 14. Gerade bauen wir die Testumgebung mit Ihren echten Inhalten auf. Ab 12. Januar sind Sie dran: Dann testen Sie die neue Website. Den Testleitfaden schicken wir Ihnen eine Woche vorher.'},
-  customer:{date:'12.01.2027',title:'Sie sind dran',hint:true,text:'Bitte testen Sie die neue Website bis 19. Januar. Der Testleitfaden führt Sie in rund 20 Minuten durch alle wichtigen Seiten. Fragen beantworten wir gern per E-Mail oder im Service Desk.'},
-  live:{date:'09.02.2027',title:'Ihre neue Website ist live',text:'Seit 26. Januar läuft Ihre Website auf TYPO3 14. Im Abschlussgespräch am 9. Februar zeigen wir Ihnen die Ergebnisse und unsere Empfehlungen für die nächsten Schritte.'}
+  migration:{date:'03.12.2026',title:'Aktueller Stand',text:'Backend und Frontend laufen auf TYPO3 14. Gerade bauen wir die Testumgebung mit deinen echten Inhalten auf. Ab 12. Januar bist du dran: Dann testest du die neue Website. Den Testleitfaden schicken wir dir eine Woche vorher.'},
+  customer:{date:'12.01.2027',title:'Du bist dran',hint:true,text:'Bitte teste die neue Website bis 19. Januar. Der Testleitfaden führt dich in rund 20 Minuten durch alle wichtigen Seiten. Fragen beantworten wir gern per E-Mail oder im Service Desk.'},
+  live:{date:'09.02.2027',title:'Deine neue Website ist live',text:'Seit 26. Januar läuft deine Website auf TYPO3 14. Im Abschlussgespräch am 9. Februar zeigen wir dir die Ergebnisse und unsere Empfehlungen für die nächsten Schritte.'}
 };
 function statusMsg(){
   const m=STATUS.live;
-  return '<section class="status-msg'+(m.hint?' status-msg--hint':'')+'" aria-labelledby="stH"><p class="meta">'+sep(esc(m.date)+' · Nachricht Ihrer Projektleitung')+'</p><h2 id="stH">'+esc(m.title)+'</h2><p>'+esc(m.text)+'</p><p class="status-msg__from">'+esc(CONTACT.name)+', '+esc(CONTACT.role)+'</p></section>';
+  return '<section class="status-msg'+(m.hint?' status-msg--hint':'')+'" aria-labelledby="stH"><p class="meta">'+sep(esc(m.date)+' · Nachricht deiner Projektleitung')+'</p><h2 id="stH">'+esc(m.title)+'</h2><p>'+esc(m.text)+'</p><p class="status-msg__from">'+esc(CONTACT.name)+', '+esc(CONTACT.role)+'</p></section>';
 }
 function contactBlock(){
   const c=CONTACT;
-  return '<section class="section contact-block" aria-labelledby="ctH"><div class="section__head"><h2 id="ctH">Ihr Kontakt bei avenit</h2></div>'+
-    '<div class="contact-card"><span class="cm__avatar" aria-hidden="true">'+esc(initials(c.name))+'</span><div class="contact-card__who"><p class="cm__name">'+esc(c.name)+'</p><p class="meta">'+esc(c.role)+' Ihrer Migration, avenit AG</p>'+
+  return '<section class="section contact-block" aria-labelledby="ctH"><div class="section__head"><h2 id="ctH">Dein Kontakt bei avenit</h2></div>'+
+    '<div class="contact-card"><span class="cm__avatar" aria-hidden="true">'+esc(initials(c.name))+'</span><div class="contact-card__who"><p class="cm__name">'+esc(c.name)+'</p><p class="meta">'+esc(c.role)+' deiner Migration, avenit AG</p>'+
     '<a class="contact-card__mail" href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a></div>'+
     '<div class="contact-card__actions"><button class="av-btn" type="button" data-contact="Allgemeine Anfrage">Nachricht schreiben</button>'+
     (c.sdUrl?'<a class="av-btn av-btn--secondary" href="'+esc(c.sdUrl)+'" target="_blank" rel="noopener">Zum Service Desk<span class="sr-only"> (öffnet in neuem Tab)</span></a>':'')+'</div></div></section>';
@@ -1181,9 +1192,9 @@ function kpiBand(){
 }
 
 function auditTeaser(tag){
-  return '<section class="audit" aria-labelledby="audH"><p class="meta" style="color:var(--av-black)">Empfohlener nächster Schritt</p><'+tag+' id="audH">SEO/GEO-Audit für Ihre neue Website</'+tag+'>'+
-    '<p>Neue Technik, neue Links: Wir prüfen, ob Google und KI-Suchen Ihre Seiten richtig finden. So bleibt Ihre Sichtbarkeit stabil und wächst.</p>'+
-    '<button class="av-btn" type="button" data-req="audit" data-topic="SEO/GEO-Audit für Ihre neue Website">'+(S.requested.audit?'Audit angefragt':'Audit anfragen')+'</button></section>';
+  return '<section class="audit" aria-labelledby="audH"><p class="meta" style="color:var(--av-black)">Empfohlener nächster Schritt</p><'+tag+' id="audH">SEO/GEO-Audit für deine neue Website</'+tag+'>'+
+    '<p>Neue Technik, neue Links: Wir prüfen, ob Google und KI-Suchen deine Seiten richtig finden. So bleibt deine Sichtbarkeit stabil und wächst.</p>'+
+    '<button class="av-btn" type="button" data-req="audit" data-topic="SEO/GEO-Audit für deine neue Website">'+(S.requested.audit?'Audit angefragt':'Audit anfragen')+'</button></section>';
 }
 
 function roadmapBlock(){
@@ -1191,7 +1202,7 @@ function roadmapBlock(){
   const x = d=>{const [y,m,dd]=d.split('-').map(Number);return ((Date.UTC(y,m-1,dd)-start)/(end-start)*100).toFixed(2)+'%';};
   const w = (a,b)=>((parseFloat(x(b))-parseFloat(x(a)))).toFixed(2)+'%';
   const V=[
-    {v:12,c:'--av-blauviolett',rel:'2023-04-25',free:'2026-04-30',elts:'2029-04-30',yours:true,sub:'Ihre Version'},
+    {v:12,c:'--av-blauviolett',rel:'2023-04-25',free:'2026-04-30',elts:'2029-04-30',yours:true,sub:'Deine Version'},
     {v:13,c:'--av-petrol',rel:'2024-10-15',free:'2027-12-31',elts:'2030-12-31',sub:'Zwischenversion'},
     {v:14,c:'--av-ocker',rel:'2026-04-21',free:'2029-06-30',elts:'2032-06-30',sub:'Zielversion'}
   ];
@@ -1202,14 +1213,14 @@ function roadmapBlock(){
     '<div class="rm-bar rm-elts" style="left:'+x(v.free)+';width:'+w(v.free,v.elts)+'"></div></div>').join('');
   return '<section class="section" aria-labelledby="rmH"><div class="section__head"><h2 id="rmH">Wie lange welche Version gepflegt wird</h2>'+
     '<button class="av-btn av-btn--secondary" type="button" id="tblBtn" aria-expanded="false" aria-controls="rmTable">Als Tabelle anzeigen</button></div>'+
-    '<div class="legend"><span><i class="sw free" aria-hidden="true"></i>Kostenlose Updates</span><span><i class="sw elts" aria-hidden="true"></i>ELTS, kostenpflichtig</span><span><i class="sw yours" aria-hidden="true"></i>Ihre Version</span></div>'+
+    '<div class="legend"><span><i class="sw free" aria-hidden="true"></i>Kostenlose Updates</span><span><i class="sw elts" aria-hidden="true"></i>ELTS, kostenpflichtig</span><span><i class="sw yours" aria-hidden="true"></i>Deine Version</span></div>'+
     '<div class="roadmap-wrap" role="img" aria-label="Zeitachse 2023 bis 2032. TYPO3 12: kostenlose Updates bis 30.04.2026, ELTS bis 30.04.2029. TYPO3 13: kostenlos bis 31.12.2027, ELTS bis 31.12.2030. TYPO3 14: kostenlos bis 30.06.2029, ELTS bis 30.06.2032. Heute ist der 01.12.2026."><div class="roadmap">'+
     '<div class="rm-cols"><div class="rm-today" style="left:'+x('2026-12-01')+';top:-2.25rem"><span>heute</span></div></div>'+
     rows+'<div></div><div class="rm-axis">'+years.map(y=>'<span style="left:'+x(y+'-01-01')+'">'+y+'</span>').join('')+'</div></div></div>'+
     '<div id="rmTable" hidden style="overflow-x:auto"><table class="table"><caption class="sr-only">Supportzeiten TYPO3</caption><thead><tr><th scope="col">Version</th><th scope="col">Veröffentlicht</th><th scope="col">Kostenlose Updates bis</th><th scope="col">ELTS bis</th></tr></thead><tbody>'+
-    V.map(v=>'<tr><th scope="row">TYPO3 '+v.v+(v.yours?' (Ihre Version)':'')+'</th><td class="num">'+fmt(v.rel)+'</td><td class="num">'+fmt(v.free)+'</td><td class="num">'+fmt(v.elts)+'</td></tr>').join('')+
+    V.map(v=>'<tr><th scope="row">TYPO3 '+v.v+(v.yours?' (deine Version)':'')+'</th><td class="num">'+fmt(v.rel)+'</td><td class="num">'+fmt(v.free)+'</td><td class="num">'+fmt(v.elts)+'</td></tr>').join('')+
     '</tbody></table></div>'+
-    '<p class="notice">Seit dem 30.04.2026 gibt es für TYPO3 12 Sicherheitsupdates nur noch über ELTS. Mit TYPO3 14 bekommen Sie sie wieder kostenlos, bis Ende Juni 2029.</p>'+
+    '<p class="notice">Seit dem 30.04.2026 gibt es für TYPO3 12 Sicherheitsupdates nur noch über ELTS. Mit TYPO3 14 bekommst du sie wieder kostenlos, bis Ende Juni 2029.</p>'+
     '<p class="meta">Quelle: TYPO3 CMS Development Roadmap, abgerufen am 01.12.2026</p></section>';
 }
 
@@ -1389,6 +1400,9 @@ document.addEventListener('focusin',e=>{ const w=e.target.closest&&e.target.clos
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.info'); document.querySelectorAll('.tipwrap.open').forEach(w=>{ if(!b||w!==b.parentElement){ w.classList.remove('open'); w.querySelector('.info').setAttribute('aria-expanded','false'); } }); if(b){ const w=b.parentElement, o=!w.classList.contains('open'); w.classList.toggle('open',o); w.classList.remove('dismissed'); b.setAttribute('aria-expanded',String(o)); placeTip(w); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.tipwrap').forEach(w=>{ if(w===activeTip||w.contains(document.activeElement)||w.classList.contains('open')){ w.classList.add('dismissed'); w.classList.remove('open'); const b=w.querySelector('.info'); b&&b.setAttribute('aria-expanded','false'); } }); } });
 /* ---------- Kontakt-Modal: Projektleitung (aus Jira oder manuell gepflegt) ---------- */
+/* Ansprache: global je Kunde, 'sie' oder 'du' (Regelwerk 1). Alle Kundentexte dieser Datei folgen ihr; Pilotkunde CeramTec: 'du' */
+const ANREDE='du';
+document.documentElement.dataset.anrede=ANREDE;
 const CONTACT={name:'Sebastian Hund', role:'Projektleitung', email:'sebastian.hund@avenit.de', source:'jira', epic:'HAE-260',
   /* Link zum Service-Desk-Ticket der Migration im Kundenportal; nur wenn eingepflegt wird der Button gezeigt (Platzhalter im Prototyp) */
   sdUrl:'https://avenit.atlassian.net/servicedesk/customer/portals'};
@@ -1399,14 +1413,14 @@ function renderContact(){
   const subj=encodeURIComponent('Anfrage: '+t+' (Migration TYPO3 12 → 14, CeramTec)');
   const sd=c.sdUrl?'<a class="av-btn av-btn--secondary" href="'+esc(c.sdUrl)+'" target="_blank" rel="noopener">Zum Service-Desk-Ticket<span class="sr-only"> (öffnet in neuem Tab)</span></a>':'';
   document.getElementById('cmBody').innerHTML=
-    '<header class="cm__head"><span class="cm__topic">Ihr Anliegen: '+esc(t)+'</span>'+
-    '<h2 id="cmTitle" tabindex="-1">'+(sent?'Danke, wir melden uns.':'Lassen Sie uns das gemeinsam umsetzen.')+'</h2>'+
-    '<p id="cmDesc">'+(sent?'Ihre Anfrage liegt bei '+esc(c.name)+'. Sie erhalten in der Regel innerhalb von zwei Werktagen eine Antwort mit Aufwand und einem Terminvorschlag.':'Ihre Projektleitung klärt mit Ihnen Aufwand, Zeitpunkt und nächste Schritte. Schreiben Sie direkt hier eine kurze Nachricht oder melden Sie sich per E-Mail.')+'</p></header>'+
+    '<header class="cm__head"><span class="cm__topic">Dein Anliegen: '+esc(t)+'</span>'+
+    '<h2 id="cmTitle" tabindex="-1">'+(sent?'Danke, wir melden uns.':'Lass uns das gemeinsam umsetzen.')+'</h2>'+
+    '<p id="cmDesc">'+(sent?'Deine Anfrage liegt bei '+esc(c.name)+'. Du erhältst in der Regel innerhalb von zwei Werktagen eine Antwort mit Aufwand und einem Terminvorschlag.':'Deine Projektleitung klärt mit dir Aufwand, Zeitpunkt und nächste Schritte. Schreib direkt hier eine kurze Nachricht oder melde dich per E-Mail.')+'</p></header>'+
     '<div class="cm__main">'+
       '<div class="cm__person"><span class="cm__avatar" aria-hidden="true">'+esc(initials(c.name))+'</span><div><p class="cm__name">'+esc(c.name)+'</p><p class="meta">'+esc(c.role)+', avenit AG</p></div>'+
       '<div class="cm__mail"><a class="cm__addr" id="cmAddr" href="mailto:'+esc(c.email)+'?subject='+subj+'">'+esc(c.email)+'</a><button type="button" class="cm__copy" id="cmCopy">Adresse kopieren</button></div></div>'+
-      (sent?'<div class="cm__done" role="status"><h3>'+I.check+'<span>Anfrage gesendet</span></h3><p>Weitere Rückfragen und den Stand Ihrer Anfrage finden Sie auch im Service-Desk-Ticket Ihrer Migration.</p></div>':
-       '<form class="cm__form" id="cmForm"><label for="cmMsg">Ihre Nachricht <span class="cm__hint">(optional)</span></label><textarea class="av-textarea" id="cmMsg" rows="4" placeholder="Zum Beispiel: Wann passt ein kurzer Termin?"></textarea></form>')+
+      (sent?'<div class="cm__done" role="status"><h3>'+I.check+'<span>Anfrage gesendet</span></h3><p>Weitere Rückfragen und den Stand deiner Anfrage findest du auch im Service-Desk-Ticket deiner Migration.</p></div>':
+       '<form class="cm__form" id="cmForm"><label for="cmMsg">Deine Nachricht <span class="cm__hint">(optional)</span></label><textarea class="av-textarea" id="cmMsg" rows="4" placeholder="Zum Beispiel: Wann passt ein kurzer Termin?"></textarea></form>')+
     '</div>'+
     '<div class="cm__foot">'+(sent?'<button class="av-btn" type="button" id="cmDone">Schließen</button>'+sd:'<button class="av-btn" type="submit" form="cmForm">Anfrage senden</button>'+sd)+'</div>';
   document.getElementById('cmCopy').addEventListener('click',()=>{ const el=document.getElementById('cmAddr');

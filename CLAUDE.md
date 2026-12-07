@@ -25,5 +25,5 @@ Dieses Repository enthält das Migrations-Dashboard der avenit AG: eine vereinfa
 ## Sprache
 
 - Antworten im Chat auf Deutsch.
-- Kundentexte im Dashboard in der Sie-Ansprache.
+- Kundentexte in der Ansprache, die für den Kunden festgelegt ist („Sie“ oder „du“, Einstellung `ANREDE` in der Berichtsdatei, Regelwerk Abschnitt 1). Pilotkunde CeramTec: „du“. Neue Texte immer in dieser Form schreiben, nie mischen.
 - Gestaltung nach dem avenit Design System (Link in der Spezifikation).
